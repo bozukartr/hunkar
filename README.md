@@ -6,7 +6,7 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 
 ## Oynanış
 
-- **Yeni hayat:** Rastgele hayat ya da özel hayat. Ad, doğum yeri, anne, doğum sırası, dönem (Kuruluş, Yükselme, Duraklama, Gerileme), huy, zorluk ve 12 kader puanı.
+- **Yeni hayat:** Rastgele hayat ya da adım adım ilerleyen "Kader Defteri". Ad, doğum yeri, anne, doğum sırası, dönem (Kuruluş, Yükselme, Duraklama, Gerileme), huy, zorluk ve 12 kader puanı.
 - **Evreler:** Bebeklik → Enderun (not, imtihan, hocalar, arkadaşlar) → Sancak (beyler, taht desteği) → Taht kavgası → Saltanat ya da Kafes / Sürgün.
 - **Kişiler:** Her kişinin huyu ve kişilik statları var (sadakat, hırs, dindarlık, cömertlik, huysuzluk). Sohbet (konu seçerek), iltifat, vakit geçirme, birlikte etkinlik, hediye, sarılma, sır paylaşma, nasihat isteme, akçe isteme, şaka, tartışma, hakaret, güreş, dedikodu ve role özgü eylemler. Kişiler de kendiliğinden olay başlatır.
 - **Hünkârlık:** Halka hizmet, halkı hiçe sayma, unvan seçme, kanun tasarıları, siyaset fermanı, nedimler (ünlülerle tanışma). Hepsi **itibar** göstergesini etkiler.
@@ -45,7 +45,7 @@ js/
     render.js         üst çubuk, günlük, stat paneli, avatarlar, toast
     modal.js          animasyonlu olay kartı
     minigame.js       ok atışı ve kaçış labirenti
-    create.js         Yeni Hayat ekranı
+    create.js         Yeni Hayat: giriş ekranı ve 8 adımlı Kader Defteri sihirbazı
     tomb.js           ölüm, mezar taşı, veraset
     menu.js           menü, profil, ayarlar, ilişkiler listesi
   systems/
