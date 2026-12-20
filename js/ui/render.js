@@ -2,17 +2,41 @@
 let tab='kisi',lastLen=0;
 function block(){S.log.push({a:S.p.age,y:S.year,l:[]});if(S.log.length>120)S.log.shift()}
 function L(t,c,dl){S.log[S.log.length-1].l.push([t,c||'',dl&&dl.length?dl:0])}
-function face(o){/* o: {sex,age,ph,bg} */
- const f=o.sex==='k',age=o.age||20,ph=o.ph||'';
- const skin=o.skin||'#e8b98f',bg=o.bg||'#e9edf7';
- const hat=f?`<path d="M14 36c0-14 8-22 18-22s18 8 18 22v18H14z" fill="${o.veil||'#c4302b'}" opacity=".9"/>`:
-  `<ellipse cx="32" cy="${age<14?30:28}" rx="${age<6?12:age<14?15:17}" ry="${age<6?8:age<14?10:12}" fill="${ph==='padisah'?'#fff':ph==='kafes'?'#9aa3c4':o.turban||'#f3e7c7'}" stroke="#c9b48a" stroke-width="1.4"/>`;
- const beard=!f&&age>=18?`<path d="M21 47c3 ${age>40?12:8} 19 ${age>40?12:8} 22 0-4 3-18 3-22 0z" fill="${age>55?'#d8d8d8':'#3b2a20'}"/>`:'';
- const crest=ph==='padisah'?'<path d="M32 9c3 4 2 8 0 12-2-4-3-8 0-12z" fill="#c4302b"/><circle cx="32" cy="22" r="2.6" fill="#d9a521"/>':ph==='sancak'?'<circle cx="32" cy="22" r="2" fill="#13958f"/>':'';
- return`<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="${bg}"/>${f?hat:''}<circle cx="32" cy="42" r="13" fill="${skin}"/>${beard}<circle cx="27" cy="41" r="1.6" fill="#222"/><circle cx="37" cy="41" r="1.6" fill="#222"/>${f?'':hat}${crest}</svg>`}
+function face(o){
+ const female=o.sex==='k',age=o.age??20,royal=o.ph==='padisah',baby=age<6;
+ const skin=o.skin||'#edbb8e',hair=age>55?'#dad3c4':age>42?'#785c48':'#452b23';
+ const silk=female?(o.veil||'#a42738'):royal?'#122e65':o.ph==='sancak'?'#9e3030':'#14656a';
+ const wrap=o.ph==='kafes'?'#aaaebe':o.turban||'#fff0d0';
+ const scarf=female?`<path fill="${silk}" d="M10 55Q14 44 13 31C12 2 51 2 51 31Q50 44 56 55Z"/>
+  <path fill="${hair}" d="M16 41Q11 14 32 14T48 41Z"/>`:'';
+ const head=female?`<path d="M14 31Q30 11 50 31" stroke="#f9d378" stroke-width="3" fill="none"/>`:
+  `<g transform="translate(32 29) scale(${baby?.74:royal?1.07:.95}) translate(-32 -29)" fill="${wrap}" stroke="#b7945f" stroke-width="1.2">
+   <path d="M14 31C6 18 19 12 32 10C45 12 58 18 50 31Q33 26 14 31Z"/>
+   <path d="M15 31Q16 17 38 12M18 30Q30 18 49 19M48 30Q44 21 23 13M17 26Q31 21 49 29" fill="none"/></g>`;
+ const jewel=royal?`<path fill="#ad2822" d="M32 23Q26 9 37 1L32 23Z"/>`:'';
+ const beard=!female&&age>=18?`<path fill="${hair}" d="M17 37Q20 47 26 45Q32 49 38 45Q44 47 47 37Q48 53 32 ${age>40?60:55}Q16 53 17 37Z"/>
+  <path fill="${hair}" d="M23 45Q32 37 41 45Q36 46 32 44Q28 46 23 45Z"/>`:'';
+ return `<svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%">
+  <rect width="64" height="64" fill="${o.bg||'#e9edf7'}"/>
+  <circle cx="32" cy="33" r="28" stroke="#cc9c48" opacity=".5" fill="none"/>
+  ${scarf}<path fill="${silk}" d="M3 66Q8 48 32 48T61 66Z"/>
+  <path d="M19 50L32 63L45 50M32 55V64" stroke="#efbd65" stroke-width="3" fill="none"/>
+  <rect x="17" y="19" width="30" height="33" rx="15" fill="${skin}"/>
+  <path d="M18 32Q25 27 31 28L43 30Q48 44 33 52Q48 51 47 33V23H18Z" fill="#9b492c" opacity=".24"/>
+  <g fill="#352722"><circle cx="26" cy="36" r="1.9"/><circle cx="38" cy="36" r="1.9"/></g>
+  <path d="M23 33Q26 31 29 33M35 33Q38 31 41 33M29 44q3 2 6 0" fill="none" stroke="#794831" stroke-width="1.35" stroke-linecap="round"/>
+  ${beard}${head}${jewel}
+  ${royal||female||o.ph==='sancak'?'<path d="M32 18l4 5-4 5-4-5Z" fill="#b5222b" stroke="#ffd771" stroke-width="2"/>':''}
+ </svg>`;
+}
 function avatar(){const p=S.p;return face({sex:'e',age:p.age,ph:p.phase,bg:p.phase==='padisah'?'#13958f':p.phase==='kafes'?'#59607a':p.phase==='surgun'?'#7a5a3a':'#e9edf7'})}
 function pav(x){return face({sex:x.sex,age:x.age,bg:x.alive===false?'#bbb':x.rel>=60?'#d9f2ef':x.rel<30?'#f6dcdb':'#e9edf7',veil:['#c4302b','#1b3f9a','#13958f','#7b3fa0'][(x.id||'a').charCodeAt(0)%4],turban:x.role==='hoca'?'#fff':x.role==='bey'?'#d9a521':'#f3e7c7',ph:x.status==='sultan'?'padisah':''})}
 function render(){if(!S)return;const p=S.p;
+ const city=pay(),banner=$('openAtlas');
+ if(banner.dataset.city!==city){
+  banner.dataset.city=city;
+  banner.innerHTML=`<span><small>Payitaht</small>${esc(city)}</span><b>${motif('atlas')} Harita</b>`;
+ }
  $('av').innerHTML=avatar();$('nm').textContent=title();
  $('sub').textContent=`${p.age} yaşında · ${role()} · ${S.year}`;
  const ak=$('ak');if(ak.textContent!==String(p.akce)){ak.textContent=p.akce;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}

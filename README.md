@@ -17,6 +17,20 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Mülk:** 8 kategoride 21 eşya, satış, vakıf, hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
+## Hünkâr Atlası
+
+Payitaht manzarasına dokunarak veya menüden atlası aç. Haritayı sürükle, iki parmağınla veya + ve − düğmeleriyle yakınlaştır. Masaüstünde fare tekeri ve ok tuşları da çalışır. Yakın konumların tamamına alttaki yer listesinden ulaşabilirsin.
+
+- **Eyaletler** gelir ve huzursuzluğu gösterir. Padişahken seçtiğin eyaletin yönetim ekranını açabilirsin.
+- **Devletler** ilişkileri, güç düzeyini ve fethedilebilir eyalet sayısını gösterir. Padişahken diplomasi ekranından elçi gönderebilir veya sefer ilan edebilirsin.
+- **Hanedan** payitahtı, doğduğun şehri ve sancakbeyliğin sırasında görev yerini gösterir.
+
+Atlas, oyundaki kayda göre güncellenir. İşaretler temsili merkezleri gösterir. Kesin tarihî sınırlar çizilmez. Konumu belirsiz kurgusal eyaletler yalnızca listede görünür. Şehir manzaraları dönemden esinlenen illüstrasyonlardır.
+
+Fizikî zemin [Natural Earth](https://www.naturalearthdata.com/) 1:10m kara, göl, akarsu ve gölgeli rölyef verilerinden hazırlandı. Görsel 9°–55° doğu ve 25°–53° kuzeyi kapsar. Her derece boylam 60, her derece enlem 75 pikseldir. Harita çevrimdışı çalışır.
+
+Testleri çalıştırmak için `node --test tests/atlas.test.cjs` komutunu kullan.
+
 ## Tarihi doğruluk
 
 - **Hekimler:** Saray hekimleri hekimbaşının emrinde, hazineden maaş alan görevlilerdi; muayene ücretsizdir. Hekimin ehliyeti tedaviyi ve ömrü etkiler; ihsan (ödül) isteğe bağlıdır. Hekim; çocuklukta hassa hekimi, sancakta şehzade hekimi, saltanatta senin atadığın hekimbaşıdır (hassa tabibi, Yahudi hekim, Acem tabip, 1650 sonrası Frenk hekim).
@@ -35,6 +49,7 @@ Oyun, iOS ve Android'de ana ekrana eklenebilen bir PWA'dır: `manifest.webmanife
 index.html            kabuk, PWA etiketleri ve betik sırası
 manifest.webmanifest  PWA tanımı
 sw.js                 çevrimdışı önbellek
+art/                  payitaht manzaraları ve atlas zemini
 icons/                uygulama ikonları ve iOS açılış ekranları
 style.css             tüm görünüm (native liste, ekran yığını, olay kartı, mini oyunlar)
 js/
@@ -44,12 +59,15 @@ js/
     pwa.js            service worker, ana ekrana ekleme, iOS titreşimi, kayıt güvenliği
     fx.js             efekt dili ("sm+3 hap-2 hz-10"), metin belirteçleri, şans
   data/
+    atlas.js          şehir, eyalet ve devlet konumları
     dunya.js          eyaletler, devletler, sancaklar, makamlar, dönemler, doğum seçenekleri
     huylar.js         oyuncu ve NPC huyları, zorluk, etiketler, unvanlar
     lakaplar.js       mezar taşı lakapları
     items.js          eşya kataloğu, hediyeler
     tarih.js          yıl sınırları, payitaht ve yer adları
   ui/
+    atlas.js          atlas katmanları, yakınlaştırma ve seçim
+    ornaments.js      ortak SVG simgeleri
     app.js            ekran yığını (push/pop), liste hücreleri, dokunma geri bildirimi, kenardan kaydırma
     render.js         üst çubuk, günlük, stat paneli, avatarlar, toast
     modal.js          animasyonlu olay kartı

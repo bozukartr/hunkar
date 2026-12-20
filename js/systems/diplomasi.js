@@ -3,7 +3,7 @@ function newNats(era){return NATS.filter(x=>(!x.y0||era.y>=x.y0)&&(!x.y1||era.y<
 function natYear(){S.nat.forEach((x,i)=>{x.rel+=x.rel>0?-1:x.rel<0?1:0;x.pw=Math.max(20,Math.min(95,x.pw+R(-2,3)));
  if(x.trib&&x.rel<-35){x.trib=0;L(`${x.n} haraç ödemeyi kesti.`,'b')}
  if(x.rel<-40&&!x.ally&&chance(.07))S.q.push({id:'baskin',d:{n:i}})})}
-function natsScr(){return{t:'Dış ilişkiler',note:'Düşman devletler sınıra baskın yapabilir. Haraçgüzarlar her yıl hazineye katkı yapar; müttefikler savaşta yardım eder.',items:S.nat.map((x,i)=>({t:x.n,s:`${relWord(x.rel)} (${x.rel}) · ${pwWord(x.pw)}${x.trib?' · haraç veriyor':''}${x.ally?' · müttefik':''} · ${x.p.length} eyalet`,e:relWord(x.rel),en:x.rel<-15,ic:x.n[0],icc:x.rel<-15?'var(--red)':x.rel>15?'var(--tur)':'var(--mute)',go:()=>natScr(i)}))}}
+function natsScr(){return{t:'Dış ilişkiler',note:'Düşman devletler sınıra baskın yapabilir. Haraçgüzarlar her yıl hazineye katkı yapar; müttefikler savaşta yardım eder.',items:S.nat.map((x,i)=>({t:x.n,s:`${relWord(x.rel)} (${x.rel}) · ${pwWord(x.pw)}${x.trib?' · haraç veriyor':''}${x.ally?' · müttefik':''} · ${x.p.length} eyalet`,e:relWord(x.rel),en:x.rel<-15,ic:'flag',icc:x.rel<-15?'var(--red)':x.rel>15?'var(--tur)':'var(--mute)',go:()=>natScr(i)}))}}
 function natScr(i){const x=S.nat[i],k='nt'+i,D={n:i};return{t:x.n,note:`İlişki <b>${x.rel}</b> · Güç <b>${pwWord(x.pw)}</b>${x.p.length?' · Fethedilebilir: '+x.p.join(', '):''}`,items:[
  {sec:'Barış yolu'},
  A({k:k+'e',t:'Elçi gönder',s:'İlişki iyileşir',fn:()=>{FX('nrel+'+R(6,12),D);return`${x.n} sarayına elçi gönderdin.`}}),
@@ -14,4 +14,4 @@ function natScr(i){const x=S.nat[i],k='nt'+i,D={n:i};return{t:x.n,note:`İlişki
  {sec:'Kılıç yolu'},
  A({k:k+'tr',t:'Haraç iste',s:'Ordun çok güçlüyse kabul ederler',dis:!!x.trib,fn:()=>{if(S.st.ord+R(0,30)>x.pw+15){x.trib=1;FX('nrel-15 ch+3 itb+3',D);return`${x.n} haraç ödemeyi kabul etti.`}FX('nrel-20',D);return`${x.n} haraç talebini hakaretle reddetti.`}}),
  A({k:k+'tz',t:'Tehdit mektubu gönder',s:'İlişki düşer · ordu ve itibarın güçlüyse geri adım atarlar',fn:()=>{if(S.st.ord+S.p.itb/2>x.pw+40){FX('hz+6 nrel-8',D);return`${x.n} korkup tazminat gönderdi.`}FX('nrel-15',D);return`${x.n} mektubunu yırttı.`}}),
- {t:'Sefer ilan et',s:'Hedef: '+x.n,dis:!!S.done.sefer||S.st.hz<10,ic:'S',icc:'var(--red)',fn:()=>{S.done.sefer=1;if(x.ally){x.ally=0;x.rel-=40;FX('itb-5')}S.q.push({id:'sefer',d:{n:i}});return null}}]}}
+ {t:'Sefer ilan et',s:'Hedef: '+x.n,dis:!!S.done.sefer||S.st.hz<10,ic:'sword',icc:'var(--red)',fn:()=>{S.done.sefer=1;if(x.ally){x.ally=0;x.rel-=40;FX('itb-5')}S.q.push({id:'sefer',d:{n:i}});return null}}]}}

@@ -1,7 +1,7 @@
 /* mulk.js — mülk: dükkân kategorileri, sahip olunanlar, satış, hayır, hazine-kese aktarımı */
 function mulkScr(){const p=S.p,pad=isSultan();const own=S.own.map(k=>ITEMS.find(i=>i.k===k)).filter(Boolean);
  return{t:'Mülk',right:p.akce+' akçe',note:`Kese-i hümâyun: <b>${p.akce} akçe</b>.`,items:[
- {sec:'Çarşı'},...ITEMCAT.map(c=>({t:c,s:ITEMS.filter(i=>i.c===c&&inYears(i.y0)).map(i=>i.t).join(', '),ic:c[0],icc:'var(--gold)',go:()=>shopScr(c)})),
+ {sec:'Çarşı'},...ITEMCAT.map((c,i)=>({t:c,s:ITEMS.filter(i=>i.c===c&&inYears(i.y0)).map(i=>i.t).join(', '),ic:shopIcons[i],icc:'var(--gold)',go:()=>shopScr(c)})),
  {sec:`Sahip oldukların (${own.length})`},...(own.length?own.map(i=>({t:i.t,s:i.s+(i.y?' · yıllık '+i.y:''),e:'sat: '+Math.round(i.p/2),fn:()=>{S.own=S.own.filter(k=>k!==i.k);FX('akce+'+Math.round(i.p/2)+' hap-1');return`${i.t} satıldı.`}})):[{t:'Henüz bir şeyin yok'}]),
  {sec:'Hayır'},
  A({k:'sadaka',t:'Fakirlere sadaka dağıt',s:'30 akçe',e:'30',dis:p.akce<30,fn:()=>{FX('akce-30 hap+3 itb+2 '+(pad?'halk+2':'destek+1'));return'İmarethane önünde fakirlere akçe dağıttırdın.'}}),

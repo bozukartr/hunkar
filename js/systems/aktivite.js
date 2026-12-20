@@ -3,17 +3,17 @@ function aktiviteScr(){const p=S.p,a=p.age,pad=isSultan(),kf=p.phase==='kafes';
  if(a<4)return{t:'Faaliyet',items:[{t:'Bunun için çok küçüksün',s:'Faaliyetler 4 yaşında açılır.'}]};
  return{t:'Faaliyet',items:[
  {sec:'Kendini geliştir'},
- {t:'Hünerler',s:'Kılıç, okçuluk, hat, şiir, musiki, kuyumculuk',ic:'H',icc:'var(--cob)',go:hunerScr},
- {t:'Zihin ve beden',s:'Kütüphane, tefekkür, idman, perhiz, hamam',ic:'Z',icc:'var(--cob)',go:zihinScr},
+ {t:'Hünerler',s:'Kılıç, okçuluk, hat, şiir, musiki, kuyumculuk',ic:'bow',icc:'var(--cob)',go:hunerScr},
+ {t:'Zihin ve beden',s:'Kütüphane, tefekkür, idman, perhiz, hamam',ic:'book',icc:'var(--cob)',go:zihinScr},
  {sec:'Keyif'},
- {t:'Eğlence',s:'Satranç, cirit, musiki meclisi, kayık',ic:'E',icc:'var(--tur)',go:eglenceScr},
- A({k:'av',t:'Ava çık',s:'Av yeri seç',ic:'A',icc:'var(--tur)',dis:a<12||kf,go:avScr}),
- A({k:'gezi',t:'Gezi',s:'Bursa, Edirne, Konya...',ic:'G',icc:'var(--tur)',dis:a<10||kf,go:geziScr}),
- {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'+',icc:'var(--red)',go:hekimScr},
+ {t:'Eğlence',s:'Satranç, cirit, musiki meclisi, kayık',ic:'lyre',icc:'var(--tur)',go:eglenceScr},
+ A({k:'av',t:'Ava çık',s:'Av yeri seç',ic:'bow',icc:'var(--tur)',dis:a<12||kf,go:avScr}),
+ A({k:'gezi',t:'Gezi',s:'Bursa, Edirne, Konya...',ic:'compass',icc:'var(--tur)',dis:a<10||kf,go:geziScr}),
+ {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--red)',go:hekimScr},
  {sec:'Saray hayatı'},
- {t:a<12?'Yaramazlık':'Saray entrikası',s:a<12?'Helva aşır, kalem sakla...':'Dedikodu, sahte mektup, casus, zehir',ic:'E',icc:'var(--red)',go:entrikaScr},
- A({k:'harem',t:'Harem\'i ziyaret et',s:'Yeni bir haseki?',ic:'♡',icc:'var(--red)',dis:a<16||kf,fn:()=>{if(S.harem.filter(h=>h.alive).length<5&&chance(.5)){S.q.push({id:'cariye',d:{z:pick(FN)}});return null}FX('hap+3');return'Harem\'de musiki meclisine katıldın.'}}),
- ...(pad?[A({k:'tebdil',t:'Tebdil-i kıyafet gez',s:'Kılık değiştirip halkın arasına karış',ic:'T',icc:'var(--red)',fn:()=>{const r=R(1,6);
+ {t:a<12?'Yaramazlık':'Saray entrikası',s:a<12?'Helva aşır, kalem sakla...':'Dedikodu, sahte mektup, casus, zehir',ic:'eye',icc:'var(--red)',go:entrikaScr},
+ A({k:'harem',t:'Harem\'i ziyaret et',s:'Yeni bir haseki?',ic:'heart',icc:'var(--red)',dis:a<16||kf,fn:()=>{if(S.harem.filter(h=>h.alive).length<5&&chance(.5)){S.q.push({id:'cariye',d:{z:pick(FN)}});return null}FX('hap+3');return'Harem\'de musiki meclisine katıldın.'}}),
+ ...(pad?[A({k:'tebdil',t:'Tebdil-i kıyafet gez',s:'Kılık değiştirip halkın arasına karış',ic:'coat',icc:'var(--red)',fn:()=>{const r=R(1,6);
   if(r===1){FX('halk+6 itb+3');return'Bir kadının rüşvet aldığını gördün; hemen azlettirdin.'}
   if(r===2){FX('halk+2 sm+2');return`${S.year>=1555?'Kahvehanede':'Bir hanın önünde'} halkın ekmek fiyatından şikâyet ettiğini duydun.`}
   if(r===3){FX('hap+4');return'Bir bozacıyla sohbet ettin; seni tanımadı.'}
