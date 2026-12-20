@@ -5,8 +5,8 @@ function crGrid(key,obj,desc){return`<div class="pickg">${Object.keys(obj).map(k
 function showStart(){const has=!!loadSave();const left=POOL-Object.values(CR.pts).reduce((a,b)=>a+b,0);
  const trO={Rastgele:{}};STARTTR.forEach(t=>trO[t]={});
  $('start').innerHTML=`<div class="crw">
- <svg class="tug" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M30 78c10-30 22-46 30-50 8 4 20 20 30 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 78V44M52 78V36M68 78V36M80 78V44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 84c20 10 52 10 72 0" fill="none" stroke="#c4302b" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="22" r="5" fill="#d9a521"/></svg>
- <h1>Hünkâr</h1><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>
+ <img class="appicon" src="icons/icon-192.png" alt="Hünkâr">
+ <h1>Hünkâr</h1><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>${installHint()}
  ${has?'<button class="btn" id="contBtn">Kaldığın yerden devam et</button>':''}
  <button class="btn r" id="rndBtn">Rastgele hayat</button>
  <h2 class="crh">Özel hayat</h2>

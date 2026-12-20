@@ -9,6 +9,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hünkâr">
+<meta name="application-name" content="Hünkâr">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash/splash-640x1136.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -31,16 +52,17 @@
   <button id="bAct"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8-5-2.8-5 2.8 1-5.8-4-4 5.4-.9z"/></svg>Faaliyet</button>
  </nav>
  <div id="stack"></div>
- <div class="modal" id="modal"><div class="card"><div class="ch"><b id="mT"></b><span id="mCat"></span></div><div class="cb" id="mB"></div><div class="cc" id="mC"></div></div></div>
+ <div class="modal" id="modal"><div class="card"><div class="ch"><span class="ico" id="mIco"></span><b id="mT"></b><span class="cat" id="mCat"></span></div><div class="cb" id="mB"></div><div class="cc" id="mC"></div></div></div>
  <div class="toast" id="toast"></div>
  <div class="full" id="start"></div>
  <div class="full" id="tomb"></div>
  <div class="mg" id="mg"></div>
- <div class="splash" id="splash"><svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M30 78c10-30 22-46 30-50 8 4 20 20 30 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 78V44M52 78V36M68 78V36M80 78V44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 84c20 10 52 10 72 0" fill="none" stroke="#c4302b" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="22" r="5" fill="#d9a521"/></svg><b>Hünkâr</b></div>
+ <div class="splash" id="splash"><img src="icons/icon-192.png" alt=""><b>Hünkâr</b><small>Bir şehzadenin hayatı</small></div>
 </div>
 <!-- çekirdek -->
 <script src="js/core/random.js"></script>
 <script src="js/core/state.js"></script>
+<script src="js/core/pwa.js"></script>
 <!-- veri -->
 <script src="js/data/dunya.js"></script>
 <script src="js/data/huylar.js"></script>

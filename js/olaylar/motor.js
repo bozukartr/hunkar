@@ -37,6 +37,6 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
   if(S.dead){curEv=null;modalClose();return}
   if(out)L(out,'e',dl);
   if(!out){modalClose();curEv=null;afterEvent();return}
-  modal({cat:e.cat,html:esc(out)+chips(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
+  modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
  render()}
-function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();nextEvent()}
+function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();if(S.q.length)setTimeout(()=>{if(!curEv)nextEvent()},260)}
