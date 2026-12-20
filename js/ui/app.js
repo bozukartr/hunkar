@@ -2,8 +2,8 @@
 const UI={stack:[]};
 let AC=null;
 function tap(strong){
- if(SET.vib)try{navigator.vibrate&&navigator.vibrate(strong?18:7)}catch(e){}
- if(SET.ses)try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=strong?520:880;g.gain.setValueAtTime(.035,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(strong?.12:.05));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.13)}catch(e){}}
+ if(SET.vib)try{if(navigator.vibrate)navigator.vibrate(strong?18:7);else iosTick()}catch(e){}
+ if(SET.ses)try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=strong?520:880;g.gain.setValueAtTime(.035,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(strong?.12:.05));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.13)}catch(e){}}
 const topScr=()=>UI.stack[UI.stack.length-1];
 function push(build){tap();const el=document.createElement('section');el.className='scr';const e={build,el};
  const prev=topScr();UI.stack.push(e);$('stack').appendChild(el);drawScr(e);

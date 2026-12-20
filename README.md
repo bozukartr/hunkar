@@ -17,15 +17,23 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Mülk:** 8 kategoride 21 eşya, satış, vakıf, hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
+## PWA (ana ekrana ekleme)
+
+Oyun, iOS ve Android'de ana ekrana eklenebilen bir PWA'dır: `manifest.webmanifest`, çevrimdışı önbellek (`sw.js`), iOS ana ekran ikonları ve 11 iPhone boyutu için açılış ekranları (`icons/`). iOS'ta Safari'den Paylaş → Ana Ekrana Ekle ile tam ekran açılır. Service worker yalnızca HTTPS üzerinden kendi alan adında (ör. GitHub Pages) çalışır.
+
 ## Dosya yapısı
 
 ```
-index.html            kabuk ve betik sırası
+index.html            kabuk, PWA etiketleri ve betik sırası
+manifest.webmanifest  PWA tanımı
+sw.js                 çevrimdışı önbellek
+icons/                uygulama ikonları ve iOS açılış ekranları
 style.css             tüm görünüm (native liste, ekran yığını, olay kartı, mini oyunlar)
 js/
   core/
     random.js         rastgelelik yardımcıları, isim havuzları
     state.js          oyun durumu, kayıt, ortak sorgular, olay kayıtları (EVS, SP, XACTS)
+    pwa.js            service worker, ana ekrana ekleme, iOS titreşimi, kayıt güvenliği
     fx.js             efekt dili ("sm+3 hap-2 hz-10"), metin belirteçleri, şans
   data/
     dunya.js          eyaletler, devletler, sancaklar, makamlar, dönemler, doğum seçenekleri
@@ -35,7 +43,7 @@ js/
   ui/
     app.js            ekran yığını (push/pop), liste hücreleri, dokunma geri bildirimi, kenardan kaydırma
     render.js         üst çubuk, günlük, stat paneli, avatarlar, toast
-    modal.js          olay kartı
+    modal.js          animasyonlu olay kartı
     minigame.js       ok atışı ve kaçış labirenti
     create.js         Yeni Hayat ekranı
     tomb.js           ölüm, mezar taşı, veraset

@@ -59,8 +59,9 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.phase==='padisah'){const reb=S.sibs.filter(b=>b.alive&&b.sex==='e'&&(b.status==='sancak'||b.status==='surgun'));if(reb.length&&chance(.12-(p.itb>70?.05:0)))S.q.push({id:'kardesIsyan',d:{k:pick(reb).id}})}
  const dp=p.hp<=0?1:(p.age>50?((p.age-50)**2)*.0006:0)+(p.hp<20?.08:0)+.002;
  if(chance(dp)){die(p.hp<=0?'Ağır hastalık':p.age>60?pick(['Yaşlılık','Nikris hastalığı','Kalp sektesi']):pick(['Ani bir humma','Zatürre','Kalp sektesi']));return}
- tap(true);render();nextEvent()}
+ tap(true);render();yearPop(p.age);nextEvent()}
 
+function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
 function begin(){$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};
@@ -73,7 +74,7 @@ $('av').onclick=$('whoBtn').onclick=()=>S&&!S.dead&&push(profileScr);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.stack.length)pop()});
 buildEVM();
 function start(d){if(d&&d.v===3&&d.p)S=d;
- setTimeout(()=>$('splash').classList.add('gone'),650);
+ setTimeout(()=>$('splash').classList.add('gone'),STANDALONE?350:700);
  if(S&&!S.dead){begin()}else if(S&&S.dead&&S.tomb){render();showTomb()}else{S=null;showStart()}}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);

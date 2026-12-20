@@ -27,7 +27,7 @@ function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
   else if(k==='eyalet'){for(let i=0;i<Math.abs(v);i++)v>0?addProv():loseProv()}
   else continue;
   DL.push([lb||k,v])}}
-function chips(dl){return dl&&dl.length?`<div class="chips">${dl.map(([l,v])=>`<span class="chip${typeof v==='number'&&v<0?' n':''}">${esc(l)} ${v==='+'?'':typeof v==='string'?v:v>0?'+'+v:'−'+Math.abs(v)}</span>`).join('')}</div>`:''}
+function chips(dl){return dl&&dl.length?`<div class="chips">${dl.map(([l,v],i)=>`<span style="--i:${i}" class="chip${typeof v==='number'&&v<0?' n':''}">${esc(l)} ${v==='+'?'':typeof v==='string'?v:v>0?'+'+v:'−'+Math.abs(v)}</span>`).join('')}</div>`:''}
 function T(str,d){if(str==null)return str;d=d||{};
  return String(str).replace(/\{(\w+)\}/g,(m,k)=>{
   if(k==='k'||k==='kk')return sib(d[k]).name;if(k==='h')return hrm(d.h).name;

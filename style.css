@@ -99,22 +99,52 @@ button:active{transform:scale(.97)}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:8px}
 .pstats small{font-size:11.5px;color:var(--mute);font-weight:700}.pstats .mini{width:100%}
 
-/* olay kartı */
-.modal{position:absolute;inset:0;z-index:8;display:none;align-items:flex-end;justify-content:center;padding:14px 12px calc(env(safe-area-inset-bottom) + 14px);background:#050a1cb3}
-.modal.on{display:flex}
-.card{width:100%;max-width:420px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:22px;box-shadow:0 20px 50px #0006;animation:up .32s var(--ease)}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.ch{background:var(--cob);color:#fff;padding:13px 18px;display:flex;align-items:center;gap:10px;background-image:radial-gradient(circle at 10px 10px,#ffffff1c 2px,transparent 3px);background-size:20px 20px}
+/* olay kartı — kategori rengi (--cc), yaylı giriş, sıralı seçenekler, seçim vurgusu, sonuç geçişi, kapanış */
+.modal{position:absolute;inset:0;z-index:8;display:none;align-items:flex-end;justify-content:center;padding:14px 12px calc(env(safe-area-inset-bottom) + 14px);background:#050a1cb3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal.on{display:flex;animation:mfade .25s ease both}
+.modal.closing{animation:mfadeOut .24s ease both;pointer-events:none}
+@keyframes mfade{from{background:#050a1c00;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes mfadeOut{to{background:#050a1c00;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.card{--cc:#1b3f9a;width:100%;max-width:420px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:24px;box-shadow:0 24px 60px #0007;transform-origin:50% 100%;transition:box-shadow .3s}
+.card.enter{animation:cardIn .55s cubic-bezier(.17,1.3,.4,1) both}
+@keyframes cardIn{0%{transform:translateY(105%) scale(.94);opacity:.4}60%{opacity:1}100%{transform:none}}
+.modal.closing .card{animation:cardOut .24s cubic-bezier(.5,0,.9,.4) both}
+@keyframes cardOut{to{transform:translateY(70%) scale(.96);opacity:0}}
+.card.swap .cb,.card.swap .cc{animation:swapIn .38s var(--ease) both}
+.card.swap .cc{animation-delay:.06s}
+@keyframes swapIn{from{opacity:0;transform:translateY(10px)}}
+.card.swap .ch{animation:hpulse .45s ease}
+@keyframes hpulse{40%{filter:brightness(1.25)}}
+.card.good{box-shadow:0 0 0 3px #13958f,0 24px 60px #13958f55}
+.card.bad{box-shadow:0 0 0 3px #c4302b,0 24px 60px #c4302b55;animation:shake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+.ch{background:var(--cc);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;background-image:radial-gradient(circle at 10px 10px,#ffffff1f 2px,transparent 3px),linear-gradient(135deg,#ffffff14,transparent 60%);background-size:20px 20px,100% 100%;transition:background-color .3s}
+.ico{width:34px;height:34px;flex:none;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+.ico svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.enter .ico{animation:icoIn .6s .15s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes icoIn{from{transform:scale(0) rotate(-40deg)}}
 .ch b{font:700 17px Philosopher,serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch span{font-size:12px;font-weight:800;background:#ffffff26;padding:4px 10px;border-radius:20px;white-space:nowrap}
-.cb{padding:16px 18px 6px;font-size:16.5px}
+.ch .cat{font-size:12px;font-weight:800;background:#ffffff26;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.cb{padding:16px 18px 6px;font-size:16.5px;line-height:1.5}
+.card.enter .cb{animation:swapIn .4s .12s var(--ease) both}
 .cc{padding:8px 14px 16px;display:grid;gap:8px}
-.cc button{padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:800;text-align:left;min-height:50px}
-.cc button small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.cc button{padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:800;text-align:left;min-height:50px;animation:btnIn .42s var(--ease) both;animation-delay:calc(var(--i)*65ms + 160ms);transition:transform .12s,background .2s,color .2s,opacity .2s;border:2px solid transparent}
+@keyframes btnIn{from{opacity:0;transform:translateY(16px)}}
+.cc button small{display:block;font-weight:600;font-size:12.5px;color:var(--mute);transition:color .2s}
+.cc button:active{transform:scale(.96)}
+.cc button:not([disabled]):hover{border-color:color-mix(in srgb,var(--cc) 35%,transparent)}
 .cc button[disabled]{opacity:.45}
-.cc button.p{background:var(--red);color:#fff;text-align:center}
-.toast{position:absolute;left:50%;bottom:118px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s var(--ease);z-index:9;width:max-content;max-width:90%;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.cc button.p{background:var(--cc);color:#fff;text-align:center}
+.cc.chosen button{pointer-events:none}
+.cc.chosen button:not(.picked){opacity:.25;transform:scale(.97)}
+.cc button.picked{background:var(--cc);color:#fff;transform:scale(1.02)}
+.cc button.picked small{color:#ffffffcc}
+.card .chip{animation:chipIn .4s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*70ms + 220ms)}
+@keyframes chipIn{from{opacity:0;transform:scale(.4)}}
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 112px);transform:translate(-50%,20px) scale(.96);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.3s var(--ease);z-index:9;width:max-content;max-width:90%;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.ypop{position:absolute;left:50%;top:38%;z-index:7;transform:translateX(-50%);background:var(--red);color:#fff;font:700 18px Philosopher,serif;padding:8px 18px;border-radius:30px;box-shadow:0 8px 24px #c4302b66;pointer-events:none;animation:ypop 1.25s var(--ease) both}
+@keyframes ypop{0%{opacity:0;transform:translate(-50%,30px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.05)}30%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 
 /* tam ekranlar: yeni hayat, mezar */
 .full{position:absolute;inset:0;z-index:10;background:var(--hd);color:#fff;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 24px) 18px 30px;overflow-y:auto;text-align:center;background-image:radial-gradient(circle at 15px 15px,#ffffff16 2px,transparent 3px),radial-gradient(circle at 0 0,#ffffff0c 9px,transparent 10px);background-size:30px 30px}
@@ -175,6 +205,22 @@ button:active{transform:scale(.97)}
 .dpad button{height:52px;border-radius:12px;background:var(--soft);font-size:20px;font-weight:800}
 
 /* açılış */
-.splash{position:absolute;inset:0;z-index:20;background:var(--hd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;transition:opacity .45s,visibility .45s}
-.splash b{font:700 38px Philosopher,serif}
+.splash{position:absolute;inset:0;z-index:20;background:#183b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8c45c;transition:opacity .45s,visibility .45s}
+.splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 12px 30px #0006;animation:splIn .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes splIn{from{transform:scale(.6);opacity:0}}
+.splash b{font:700 40px Philosopher,serif;margin-top:8px}
+.splash small{color:#c8d7c8;font-weight:600}
 .splash.gone{opacity:0;visibility:hidden}
+.appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 28px #0005;border:2px solid #ffffff33}
+.inst{display:flex;align-items:center;gap:10px;width:100%;background:#ffffff1f;border:1px solid #ffffff33;border-radius:16px;padding:10px 10px 10px 10px;text-align:left;margin:4px 0 6px}
+.inst img{width:44px;height:44px;border-radius:11px;flex:none}
+.inst div{flex:1}.inst b{display:block;font-size:14.5px}.inst small{display:block;font-size:12.5px;opacity:.85;line-height:1.35}
+.inst svg{vertical-align:-3px}
+.inst button{background:#fff;color:var(--cob);font-weight:800;border-radius:10px;padding:8px 12px;min-height:40px}
+.inst .ix{background:transparent;color:#fff;font-size:22px;padding:0 6px;min-width:36px}
+/* iOS ve tam ekran uygulama ayarları */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.ios body{position:fixed;inset:0;width:100%}
+html.standalone .app{box-shadow:none;max-width:none}
+@media (min-width:600px){html.standalone .app{max-width:520px}}
+img{-webkit-user-drag:none;user-select:none}
