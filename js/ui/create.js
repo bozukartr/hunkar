@@ -47,12 +47,12 @@ function stepBody(i){const s=STEPS[i];
  return`<div class="ferman"><div class="fhead"><span class="tugra">${svgI('crown')}</span><b>Kader Defteri</b><small>${ERA[CR.era].y} · Saray-ı Hümâyun</small></div><p class="fintro">İşbu defterde kaydı olan şehzadenin kaderi şöyle yazılmıştır:</p>${rows.map(([a,b,j])=>`<button class="frow" data-go="${j}"><span>${a}</span><b>${esc(b)}</b><i class="chev"></i></button>`).join('')}<div class="seal">${svgI('star')}</div></div>`}
 function showStart(){const st=$('start');const i=CR.step;
  if(i<0){const has=!!loadSave();
-  st.innerHTML=`<div class="home"><img class="appicon" src="icons/icon-192.png" alt="Hünkâr"><h1>Hünkâr</h1><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>${installHint()}
-  <div class="hbtns">${has?'<button class="btn" id="contBtn">Kaldığın yerden devam et</button>':''}
-  <button class="btn r" id="rndBtn">Rastgele hayat</button>
+  st.innerHTML=`<div class="home"><div class="title-art"></div><div class="flourish">${motif("tulip")}</div><h1>Hünkâr</h1><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>
+  <div class="hbtns">${has?`<button class="btn" id="contBtn">${motif('book')}Kaldığın yerden devam et</button>`:''}
+  <button class="btn r" id="rndBtn">${svgI("dice")}Rastgele hayat</button>
   <button class="btn gold" id="customBtn">${svgI('scroll')}Kader defterini yaz</button>
-  <button class="btn o" id="ribBtn">Lakap koleksiyonu (${Object.keys(ribs).length}/${LAKAP.length})</button></div>
-  <p class="fine">Prototip · kurgusal Âl-i Tuğrul hanedanı</p></div>`;st.classList.add('on');return}
+  <button class="btn o" id="ribBtn">${motif("star")}Lakap koleksiyonu (${Object.keys(ribs).length}/${LAKAP.length})</button></div>
+  ${installHint()}<p class="fine">Prototip · kurgusal Âl-i Tuğrul hanedanı</p></div>`;st.classList.add('on');return}
  const s=STEPS[i],last=i===STEPS.length-1;
  st.innerHTML=`<div class="wz">
   <header class="wzt"><button class="wzx" id="wzHome" aria-label="Giriş ekranına dön">${svgI('x')}</button>

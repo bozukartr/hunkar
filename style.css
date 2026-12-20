@@ -280,3 +280,85 @@ html.ios body{position:fixed;inset:0;width:100%}
 html.standalone .app{box-shadow:none;max-width:none}
 @media (min-width:600px){html.standalone .app{max-width:520px}}
 img{-webkit-user-drag:none;user-select:none}
+
+/* İznik mavisi, pirinç şeritler ve payitaht manzaraları */
+svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+.nav .motif{width:26px;height:26px;color:var(--cobt)}
+.st span{display:flex;align-items:center;gap:5px}
+.st .motif{color:var(--cobt);width:15px;height:15px}
+.cic{box-shadow:inset 0 0 0 1px #0001,inset 0 -4px 8px #0002}
+#start:has(.home){background:#0b2243;justify-content:flex-start}
+.home{max-width:none;min-height:100%;margin:0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);background:radial-gradient(ellipse at center,#153861,transparent 80%)}
+.title-art{width:100%;height:clamp(154px,36dvh,390px);flex:1 0 auto;background:linear-gradient(0deg,#112f54 0%,transparent 28%),url(art/payitaht.webp) 88% 42%/cover}
+.flourish{display:flex;gap:10px;align-items:center;color:#f8d386;margin-top:-12px}
+.flourish::before,.flourish::after{content:"";width:86px;height:1px;background:linear-gradient(90deg,transparent,#d9b15c)}
+.flourish::after{transform:rotate(180deg)}
+.home h1{color:#fff0c9;letter-spacing:.02em;margin:4px 0;font-size:clamp(44px,7dvh,64px);text-shadow:0 3px 9px #041123}
+.home .lead{font-size:15px;line-height:1.45;margin:6px 22px 16px;color:#e3eaf8}
+.hbtns,.home .inst{width:calc(100% - 48px);max-width:354px}
+.home .inst{margin:14px 0 0}
+.hbtns .btn{border-radius:12px;padding:11px;font-size:15px}
+.hbtns .btn.r{background:linear-gradient(#b03932,#8f2926);border:1px solid #db785b}
+.hbtns .btn.gold{box-shadow:0 4px 12px #0003}
+.hbtns .btn.o{border:1px solid #e5c48766;color:#f1daac}
+.home .fine{margin:16px 0 0}
+.top::after{bottom:0;height:2px;background:linear-gradient(90deg,#ae7b30,#ffe5a3,#ae7b30)}
+.panorama{display:flex;align-items:flex-end;justify-content:space-between;position:relative;flex:none;width:100%;height:min(24vw,12.5dvh,115px);padding:10px 15px;color:white;text-align:left;background:url(art/payitaht.webp) center 36%/cover;border-bottom:2px solid #c6994a}
+.panorama[data-city=Bursa],.panorama[data-city=Edirne]{background-image:url(art/erken.webp);background-size:cover;background-position:50% 2%}
+.panorama[data-city=Edirne]{background-position:50% 98%}
+.panorama::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#041328aa,transparent 80%),linear-gradient(90deg,#0413288c,transparent 55%)}
+.panorama>*{position:relative}
+.panorama span{font:700 24px/1.1 Philosopher,Georgia,serif;text-shadow:0 1px 6px #0009}
+.panorama small{display:block;font:800 10px/1.7 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#ffe4a1}
+.panorama b{display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:13px;border:1px solid #efcf85;border-radius:10px;background:#0b2042e8;color:#ffedc6}
+.panorama:active{transform:none;filter:brightness(.92)}
+/* Atlas */
+.atlas{display:flex;flex-direction:column;padding:0;overflow:auto}
+.layers{display:flex;padding:6px;gap:4px;background:var(--bg)}
+.layers button{flex:1;display:flex;align-items:center;gap:5px;justify-content:center;font-size:13px;font-weight:800;min-height:40px;border-radius:9px;color:var(--mute)}
+.layers .motif{width:18px;height:18px}
+.layers [aria-pressed=true]{background:var(--hd);color:#fff}
+.layers [aria-pressed=true] svg{color:#fee1a2}
+.atlas-view{position:relative;flex:1;min-height:192px;overflow:clip;touch-action:none;cursor:grab;background:radial-gradient(#285277 1px,transparent 1.5px) 0 0/14px 14px,#102848;isolation:isolate}
+.atlas-view:active{cursor:grabbing}
+.atlas-view::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 32px #45271355,inset 0 0 0 2px #ba8e41;pointer-events:none}
+.paper{position:absolute;left:0;top:0;transform-origin:0 0;width:2760px;height:2100px;background:url(art/atlas.webp) center/100% 100%;box-shadow:0 0 0 3px #dcb976,0 0 25px #0009;pointer-events:none}
+.paper em{position:absolute;transform:translate(-50%,-50%);font:italic 31px Georgia,serif;letter-spacing:.17em;color:#f7e8c6;text-shadow:0 2px 4px #193c52}
+.pin{position:absolute;top:0;left:0;width:36px;height:36px;padding:0;touch-action:none;color:#fff;z-index:1;--seal:#154c65}
+.pin i{display:grid;place-items:center;width:25px;height:25px;margin:auto;background:var(--seal);border-radius:50%;box-shadow:0 0 0 1.5px #ffe7a8,0 1px 0 2.5px #4f3825,0 3px 7px 2px #30201255}
+.pin i .motif{width:16px;height:16px}
+.pin b{position:absolute;left:50%;top:50%;pointer-events:none;color:#311d0c;font:700 12px/1.2 Georgia,serif;text-shadow:0 0 2px #ffefcb,0 0 3px #ffefcb,0 0 5px #fff4d8;background:#ffedc8d9;border-radius:4px;padding:2px 4px;white-space:nowrap}
+.pin.capital{--seal:#932921}.pin.nation{--seal:#6b405a}.pin.birth{--seal:#995518}.pin.ally{--seal:#096357}.pin.risk{--seal:#b23220}
+.pin[aria-pressed=true]{z-index:2}
+.pin[aria-pressed=true] i{width:30px;height:30px;box-shadow:0 0 0 2px #ffe59a,0 0 0 4px #684414,0 0 0 6px #ffe49d8f}
+.pin[aria-pressed=true] b{background:#13274a;color:#fff1c8;text-shadow:none}
+.zoom{position:absolute;bottom:13px;right:12px;z-index:3;display:grid;background:#102b4bf2;border:1px solid #f4d38e;border-radius:12px;box-shadow:0 3px 8px #0003}
+.zoom button{width:42px;height:42px;font:500 23px system-ui;color:#ffeabf;touch-action:none}
+.zoom button+button{border-top:1px solid #fffa}
+.zoom button:disabled{opacity:.45}
+.north{position:absolute;left:13px;top:10px;text-align:center;font:700 13px Georgia;color:#402b18;text-shadow:0 0 5px #ffeabd;pointer-events:none}
+.north i{display:block;width:36px;height:36px;border:1px solid #714522;border-radius:50%;background:#fae4b799}
+.north i::before,.north i::after{content:"";position:absolute;left:50%;bottom:-3px;height:42px;width:12px;transform:translateX(-50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(90deg,#902f22 50%,#d29447 50%)}
+.north i::after{transform:translateX(-50%) rotate(90deg) scale(.78);background:linear-gradient(90deg,#153a4b 50%,#477681 50%);z-index:-1}
+.atlas-view small{position:absolute;bottom:5px;left:5px;background:#f1e2bdbd;color:#4c341b;font-size:10px;padding:2px 5px;pointer-events:none}
+.atlas-info{padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--bg)}
+.atlas-top,.atlas-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.atlas-top span{font-size:12px;font-weight:800;color:var(--cobt)}
+.atlas-top select{max-width:55%;background:var(--soft);border:1px solid var(--line);border-radius:9px;font:600 13px system-ui;padding:8px;color:var(--ink)}
+.atlas-bottom{margin-top:8px;min-height:52px}
+.atlas-bottom h3{font-size:22px}
+.atlas-bottom p{font-size:13px;color:var(--mute);margin:4px 0 0}
+.atlas-bottom button{background:var(--hd);color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;flex:none;min-height:44px}
+.atlas-bottom .motif{width:16px;margin-left:5px}
+@media(max-width:355px){.layers button{font-size:12px;gap:3px;padding:2px}.hbtns .btn{font-size:14px}.atlas-bottom h3{font-size:19px}.top{gap:6px}}
+@media(max-height:675px){.panorama{height:58px;padding:6px 14px}.panorama span{font-size:20px}.title-art{height:148px}.home .lead{font-size:14px;margin:4px 16px 8px}.hbtns .btn{min-height:45px;padding:8px}}
+@media(max-height:480px){.panorama{display:none}.stats{padding:3px 10px}.st i{height:4px}.top{padding:4px 10px}.av{width:38px;height:38px}.tabs{margin:0}.log{padding-top:6px}.nav button{min-height:34px}.age span{width:55px;height:55px;margin-top:-18px}}
+.atlas-inscription,.atlas-key{display:none;position:absolute;width:100%;height:var(--margin);align-items:center;justify-content:center;pointer-events:none;color:#ffdfa8;text-shadow:0 1px 3px #071322}
+.overview .atlas-inscription{display:flex;flex-direction:column;gap:5px;font:22px Philosopher,Georgia,serif}
+.atlas-inscription svg{width:32px;height:32px;stroke-width:1.2}
+.overview .atlas-key{display:flex;bottom:0;gap:5px;font-size:12px;padding-right:30px}
+.atlas-key i,.atlas-key b{font-style:normal;font-weight:700;color:#ffada4}
+.atlas-key b{color:#78d6c9}
+.overview .north{color:#ffe19b;text-shadow:none}
+.overview .north i{background:#ffe2a9}
+@media(max-height:675px){.panorama{height:min(24vw,58px)}}

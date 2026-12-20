@@ -67,6 +67,8 @@ function yearPop(a){const el=document.createElement('div');el.className='ypop';e
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
 function begin(){$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=motif(el.dataset.icon));
+$('openAtlas').onclick=()=>S&&!S.dead&&push(atlasScreen());
 $('bTask').onclick=()=>S&&!S.dead&&push(PHSCR[S.p.phase]);
 $('bAsset').onclick=()=>S&&!S.dead&&push(mulkScr);
 $('bRel').onclick=()=>S&&!S.dead&&push(relScr);

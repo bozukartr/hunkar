@@ -42,14 +42,15 @@
   <div class="akce">Akçe<b id="ak">0</b></div>
   <button class="mbtn" id="menuBtn" aria-label="Menü"><svg width="20" height="20" viewBox="0 0 20 20" fill="#fff"><rect y="3" width="20" height="2.4" rx="1"/><rect y="9" width="20" height="2.4" rx="1"/><rect y="15" width="20" height="2.4" rx="1"/></svg></button>
  </header>
+ <button id="openAtlas" class="panorama" aria-label="Hünkâr Atlası"></button>
  <main class="log" id="log" aria-live="polite"></main>
  <section class="stats" id="stats"></section>
  <nav class="nav">
-  <button id="bTask"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><span id="taskLbl">Görev</span></button>
-  <button id="bAsset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9 10h5a2 2 0 010 4h-4"/></svg>Mülk</button>
+  <button id="bTask"><span data-icon="palace"></span><span id="taskLbl">Görev</span></button>
+  <button id="bAsset"><span data-icon="chest"></span>Mülk</button>
   <button id="bAge" class="age" aria-label="Bir yıl yaşlan"><span id="ageLbl"><b>+</b>Yaş</span></button>
-  <button id="bRel"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 15c3 0 6 1.6 6 5"/></svg>İlişkiler</button>
-  <button id="bAct"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8-5-2.8-5 2.8 1-5.8-4-4 5.4-.9z"/></svg>Faaliyet</button>
+  <button id="bRel"><span data-icon="kin"></span>İlişkiler</button>
+  <button id="bAct"><span data-icon="bow"></span>Faaliyet</button>
  </nav>
  <div id="stack"></div>
  <div class="modal" id="modal"><div class="card"><div class="ch"><span class="ico" id="mIco"></span><b id="mT"></b><span class="cat" id="mCat"></span></div><div class="cb" id="mB"></div><div class="cc" id="mC"></div></div></div>
@@ -71,6 +72,9 @@
 <script src="js/data/items.js"></script>
 <script src="js/core/fx.js"></script>
 <!-- arayüz -->
+<script src="js/data/atlas.js"></script>
+<script src="js/ui/ornaments.js"></script>
+<script src="js/ui/atlas.js"></script>
 <script src="js/ui/app.js"></script>
 <script src="js/ui/render.js"></script>
 <script src="js/ui/modal.js"></script>
