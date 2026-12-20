@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Hünkâr</title>
+<meta name="claude:search" content="Hünkâr, bir şehzadenin doğumundan ölümüne yıl yıl ilerleyen metin tabanlı bir padişah hayat simülasyonu mobil oyunu. Oyuncu karakterini huy ve zorlukla yaratır, her yıl Yaş butonuna basar, yüze yakın olayda karar verir; taht kavgası, eyaletler, dış ilişkiler, vezirler, seferler, harem ve çocukları yönetir, ölünce lakap kazanır. İznik çinisi mavisi ve kırmızısıyla telefon uygulaması gibi görünen bir hayat simülatörü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--card:light-dark(#f1f4fb,#141d3a);--ink:light-dark(#151a2e,#eef1fa);--mute:light-dark(#5a6382,#9aa3c4);--line:light-dark(#dfe4f0,#253058);--cob:#1b3f9a;--cobt:light-dark(#1b3f9a,#8fb0ff);--tur:#13958f;--turt:light-dark(#0e7a75,#3fd0c8);--red:#c4302b;--redt:light-dark(#b02a25,#ff7a73);--gold:#d9a521;--hd:light-dark(#1b3f9a,#101a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:light-dark(#dfe5f3,#060a17);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.05;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font:800 11.5px/1 "Nunito Sans";padding:4px 7px;border-radius:20px;background:light-dark(#e3f4f3,#0f3533);color:var(--turt)}
+.chip.n{background:light-dark(#fbe6e5,#3a1617);color:var(--redt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;box-shadow:0 0 40px #0003;overflow:hidden}
+.top{background:var(--hd);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 12px;display:flex;gap:11px;align-items:center;position:relative;background-image:radial-gradient(circle at 12px 12px,#ffffff1c 2px,transparent 3px),radial-gradient(circle at 0 0,#ffffff10 6px,transparent 7px);background-size:24px 24px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 10px,var(--tur) 10px 20px,#fff 20px 22px);z-index:1}
+.av{width:56px;height:56px;flex:none;border-radius:50%;background:#fff;border:3px solid var(--gold);overflow:hidden;padding:0}
+.who{flex:1;text-align:left;padding:0}
+.who h1{font-size:20px}
+.who p{margin:3px 0 0;font-size:12.5px;opacity:.85}
+.akce{text-align:right;font-size:11px;opacity:.9}
+.akce b{display:block;font-size:17px;color:#ffd86b;font-weight:800}
+.mbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ffffff1a}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+</style>
+<div class="app" id="app">
+<header class="top">
+  <button class="av" id="av" aria-label="Profil"></button>
+  <button class="who" id="whoBtn" aria-label="Profil"><h1 id="nm">Hünkâr</h1><p id="sub">Bir şehzadenin hayatı</p></button>
+  <div class="akce">Akçe<b id="ak">0</b></div>
+  <button class="mbtn" id="menuBtn" aria-label="Menü"><svg width="20" height="20" viewBox="0 0 20 20" fill="#fff"><rect y="3" width="20" height="2.4" rx="1"/><rect y="9" width="20" height="2.4" rx="1"/><rect y="15" width="20" height="2.4" rx="1"/></svg></button>
+</header>
+
+<style>
+.log{flex:1;overflow-y:auto;padding:18px 14px 10px}
+.yr{margin-bottom:14px}
+.yr h3{font-size:15px;color:var(--cobt);display:flex;gap:8px;align-items:baseline}
+.yr h3 small{font:600 12px "Nunito Sans";color:var(--mute)}
+.yr p{margin:5px 0 0;font-size:15px}
+.yr p.g{color:var(--turt);font-weight:700}
+.yr p.b{color:var(--redt);font-weight:700}
+.yr p.e{padding-left:10px;border-left:3px solid var(--line)}
+.yr.new{animation:slide .35s}
+@keyframes slide{from{opacity:0;transform:translateY(12px)}}
+</style>
+<main class="log" id="log" aria-live="polite"></main>
+
+<style>
+.stats{border-top:1px solid var(--line);padding:8px 14px 6px;background:var(--card)}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1;padding:6px;border-radius:8px;font-size:13px;font-weight:800;color:var(--mute);min-height:32px}
+.tabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.st{display:grid;grid-template-columns:auto 1fr;font-size:13px;align-items:center}
+.st span{font-weight:600}
+.st b{text-align:right;font-weight:800}
+.st i{grid-column:1/3;height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:2px}
+.st em{display:block;height:100%;border-radius:5px;transition:width .4s}
+</style>
+<section class="stats" id="stats"></section>
+
+<style>
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px calc(env(safe-area-inset-bottom) + 8px);background:var(--bg);border-top:1px solid var(--line)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mute);min-height:48px;justify-content:center}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.age span{width:74px;height:74px;margin-top:-32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 15px/1 Philosopher,serif;border:4px solid var(--bg);box-shadow:0 4px 14px #c4302b66;transition:transform .12s}
+.age span b{font-size:28px;display:block;margin-top:-4px}
+.age:active span{transform:scale(.9)}
+.age.pend span{background:var(--gold);box-shadow:0 4px 14px #d9a52166;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.age[disabled] span{background:var(--mute);box-shadow:none}
+</style>
+<nav class="nav">
+  <button id="bTask"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><span id="taskLbl">Görev</span></button>
+  <button id="bAsset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9 10h5a2 2 0 010 4h-4"/></svg>Mülk</button>
+  <button id="bAge" class="age" aria-label="Bir yıl yaşlan"><span id="ageLbl"><b>+</b>Yaş</span></button>
+  <button id="bRel"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 15c3 0 6 1.6 6 5"/></svg>İlişkiler</button>
+  <button id="bAct"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8-5-2.8-5 2.8 1-5.8-4-4 5.4-.9z"/></svg>Faaliyet</button>
+</nav>
+
+<style>
+.dim{position:absolute;inset:0;background:#050a1c99;display:none;z-index:5}
+.dim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;background:var(--bg);border-radius:20px 20px 0 0;z-index:6;transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sh{padding:14px 12px 10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.sh h2{font-size:22px;flex:1}
+.sh .x,.sh .bk{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:22px;flex:none}
+.sh .bk{display:none}.sh .bk.on{display:block}
+.sb{overflow-y:auto;padding:6px 10px calc(env(safe-area-inset-bottom) + 16px)}
+.note{font-size:13.5px;color:var(--mute);padding:8px 8px 4px}
+.note b{color:var(--ink)}
+.row{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;min-height:56px}
+.row:hover{background:var(--card)}
+.row>div{flex:1}
+.row b{display:block;font-weight:800;font-size:15.5px}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--turt);white-space:nowrap;text-align:right}
+.row em.n{color:var(--redt)}
+.row[disabled]{opacity:.45;cursor:default}
+.row[disabled]:hover{background:none}
+.sec{font:800 12.5px "Nunito Sans";color:var(--mute);padding:14px 10px 2px}
+.mini{width:80px;height:6px;border-radius:4px;background:var(--line);overflow:hidden;display:block;margin-top:5px}
+.mini i{display:block;height:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px}
+.tag{padding:6px 11px;border-radius:20px;background:var(--card);font-size:13px;font-weight:800}
+.tag small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+</style>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh"><button class="bk" id="shBk" aria-label="Geri">‹</button><h2 id="shT"></h2><button class="x" id="shX" aria-label="Kapat">×</button></div><div class="sb" id="shB"></div></div>
+
+<style>
+.modal{position:absolute;inset:0;z-index:8;display:none;place-items:center;padding:18px;background:#050a1cb3}
+.modal.on{display:grid}
+.card{width:100%;max-width:410px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:20px;box-shadow:0 20px 50px #0006;animation:pop .22s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.ch{background:var(--cob);color:#fff;padding:13px 18px;display:flex;align-items:center;gap:10px;background-image:radial-gradient(circle at 10px 10px,#ffffff1c 2px,transparent 3px);background-size:20px 20px}
+.ch b{font:700 18px Philosopher,serif;flex:1}
+.ch span{font-size:12px;font-weight:800;background:#ffffff26;padding:4px 10px;border-radius:20px}
+.cb{padding:16px 18px 6px;font-size:16px}
+.cc{padding:8px 14px 16px;display:grid;gap:8px}
+.cc button{padding:12px 14px;border-radius:12px;background:var(--card);font-weight:800;text-align:left;min-height:48px}
+.cc button small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.cc button:hover{background:var(--line)}
+.cc button[disabled]{opacity:.45}
+.cc button.p{background:var(--red);color:#fff;text-align:center}
+.toast{position:absolute;left:50%;bottom:112px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:9;width:max-content;max-width:90%;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .chips{margin-top:6px}
+</style>
+<div class="modal" id="modal"><div class="card"><div class="ch"><b id="mT"></b><span id="mCat"></span></div><div class="cb" id="mB"></div><div class="cc" id="mC"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<style>
+.full{position:absolute;inset:0;z-index:10;background:var(--hd);color:#fff;display:none;flex-direction:column;align-items:center;padding:30px 20px;overflow-y:auto;text-align:center;background-image:radial-gradient(circle at 15px 15px,#ffffff16 2px,transparent 3px),radial-gradient(circle at 0 0,#ffffff0c 9px,transparent 10px);background-size:30px 30px}
+.full.on{display:flex}
+.full>*{flex:none}
+.full h1{font-size:50px}
+.full .lead{max-width:320px;opacity:.9;margin:8px 0 18px}
+.full .btn{width:100%;max-width:340px;padding:14px;border-radius:14px;font-weight:800;background:#fff;color:var(--cob);margin-top:10px;min-height:52px}
+.full .btn.r{background:var(--red);color:#fff}
+.full .btn.o{background:transparent;border:2px solid #ffffff66;color:#fff}
+.full input{width:100%;max-width:340px;padding:13px 14px;border-radius:12px;border:0;font-size:16px;text-align:center;color:#151a2e;background:#fff}
+.full label.lb{display:block;font-weight:800;font-size:13px;opacity:.85;margin:16px 0 6px}
+.pickg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:340px}
+.pickg.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pickg button{background:#ffffff1a;border:2px solid transparent;border-radius:12px;padding:9px 6px;color:#fff;font-weight:800;font-size:14px;min-height:48px}
+.pickg button small{display:block;font-weight:600;font-size:11px;opacity:.8;line-height:1.25;margin-top:2px}
+.pickg button.on{background:#fff;color:var(--cob);border-color:var(--gold)}
+.pickg button.on small{opacity:1;color:#4a5578}
+.tug{width:104px;height:104px;margin-top:6px}
+.stone{background:light-dark(#eef0f5,#1d2648);color:var(--ink);border-radius:120px 120px 14px 14px;padding:40px 22px 22px;max-width:330px;width:100%;border:4px solid #ffffff55;margin-top:10px}
+.stone h2{font-size:26px}
+.stone .rib{display:inline-block;margin:10px 0 8px;background:var(--red);color:#fff;padding:6px 20px;font:700 18px Philosopher,serif;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.stone p{margin:4px 0;font-size:14px}
+.stone .ep{font-style:italic;color:var(--mute);margin-top:10px}
+.stone .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.stone .sum div{background:var(--bg);border-radius:10px;padding:6px 4px;font-size:11.5px;color:var(--mute)}
+.stone .sum b{display:block;font-size:17px;color:var(--ink)}
+.kids{width:100%;max-width:340px}
+</style>
+<div class="full" id="start">
+  <svg class="tug" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M30 78c10-30 22-46 30-50 8 4 20 20 30 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 78V44M52 78V36M68 78V36M80 78V44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 84c20 10 52 10 72 0" fill="none" stroke="#c4302b" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="22" r="5" fill="#d9a521"/></svg>
+  <h1>Hünkâr</h1>
+  <p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet. Her yıl bir karar.</p>
+  <input id="nmIn" maxlength="16" placeholder="Şehzadenin adı (boş: rastgele)" aria-label="Şehzadenin adı">
+  <label class="lb">Huyu</label>
+  <div class="pickg" id="trPick"></div>
+  <label class="lb">Zorluk</label>
+  <div class="pickg two" id="dfPick"></div>
+  <button class="btn r" id="newBtn">Yeni hayata başla</button>
+  <button class="btn" id="contBtn">Kaldığın yerden devam et</button>
+  <button class="btn o" id="ribBtn">Lakap koleksiyonu</button>
+  <p style="font-size:12px;opacity:.6;margin-top:18px">Prototip · kurgusal Âl-i Tuğrul hanedanı</p>
+</div>
+<div class="full" id="tomb"></div>
+</div>
+<script src="data.js"></script>
+<script src="events.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
