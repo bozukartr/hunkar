@@ -17,10 +17,11 @@ function showTomb(){const p=S.p,t=S.tomb;
  <button class="btn o" id="tbReset">Yeni hayat ekranına dön</button></div>`;
  $('tomb').classList.add('on');$('tomb').scrollTop=0}
 $('tomb').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){tap();return heir(h.dataset.h)}
- const t=S&&S.tomb;if(e.target.id==='tbNew'){tap();newLife({gen:S.gen+1,dyn:S.dyn,year:S.year,st:S.st,prov:S.prov,nat:S.nat,of:S.of,build:S.build,laws:S.laws,diff:S.diff,ruler:t&&t.sultan?null:S.ruler},{rnd:1});begin()}
+ const t=S&&S.tomb;if(e.target.id==='tbNew'){tap();newLife({gen:S.gen+1,era:S.era,istanbul:S.istanbul,dyn:S.dyn,year:S.year,st:S.st,prov:S.prov,nat:S.nat,of:S.of,build:S.build,laws:S.laws,diff:S.diff,ruler:t&&t.sultan?null:S.ruler},{rnd:1});begin()}
  if(e.target.id==='tbReset'){tap();$('tomb').classList.remove('on');S=null;try{localStorage.removeItem(SAVE)}catch(x){}showStart()}});
 function heir(id){const k=S.kids.find(x=>x.id===id),old=S;const mom=old.harem.find(h=>h.name===k.mother);
- newLife({gen:old.gen+1,dyn:old.dyn,year:old.year,st:old.st,prov:old.prov,nat:old.nat,of:old.of,build:old.build,laws:old.laws,diff:old.diff,ruler:old.p.name},{rnd:1});
+ newLife({gen:old.gen+1,era:old.era,istanbul:old.istanbul,dyn:old.dyn,year:old.year,st:old.st,prov:old.prov,nat:old.nat,of:old.of,build:old.build,laws:old.laws,diff:old.diff,ruler:old.p.name},{rnd:1});
+ S.hekim=old.hekim&&old.hekim.alive?old.hekim:newHekim('Hekimbaşı');
  const p=S.p;p.name=k.name;p.age=k.age;p.born=old.year-k.age;p.sm=cl(k.sm||R(30,80));p.hp=R(65,95);p.akce=R(50,120)+Math.round(old.p.akce/2);p.itb=cl(old.p.itb*.6+20);
  if(k.sancak)p.sancak=k.sancak;S.own=old.own.slice();
  S.father={...old.father,id:'f',name:old.p.name,age:old.p.age,alive:old.abd===id,rel:k.rel,sex:'e',at:{}};

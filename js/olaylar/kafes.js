@@ -15,6 +15,6 @@ EVS.push(
  ['İsteksizce çalış','hu.hat+3','Yine de bir şeyler öğrendin.']]],
 ['kfBunalim','k',0,99,'Kafes','Kafes\'in duvarları üstüne geliyor.',[
  ['Kendini musikiye ver','hu.musiki+6 hap+4','Ney üflemeyi öğrendin.'],
- ['Pencereden Boğaz\'ı seyret','hap+2','Gemileri saydın.'],
+ ['Pencereden dışarıyı seyret','hap+2','Gelip geçenleri saydın.'],
  ['Duvarlara bak','hap-6 sm+1','Günler birbirine karıştı.']]]
 );

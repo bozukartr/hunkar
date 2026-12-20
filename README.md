@@ -17,6 +17,14 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Mülk:** 8 kategoride 21 eşya, satış, vakıf, hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
+## Tarihi doğruluk
+
+- **Hekimler:** Saray hekimleri hekimbaşının emrinde, hazineden maaş alan görevlilerdi; muayene ücretsizdir. Hekimin ehliyeti tedaviyi ve ömrü etkiler; ihsan (ödül) isteğe bağlıdır. Hekim; çocuklukta hassa hekimi, sancakta şehzade hekimi, saltanatta senin atadığın hekimbaşıdır (hassa tabibi, Yahudi hekim, Acem tabip, 1650 sonrası Frenk hekim).
+- **Yıl sınırları** (`js/data/tarih.js`): Olaylar, kanunlar, eşyalar ve tüccar malları yalnızca tarihte var oldukları yıllarda çıkar (ör. kahvehane 1555, matbaa izni 1720, Lâle 1690).
+- **Payitaht:** Bursa → Edirne (1365) → İstanbul (fethedilince). Atmeydanı, Haliç, Kâğıthane, Boğaz gibi yerler yalnızca İstanbul Osmanlı'dayken anılır.
+- **Doğum yeri ve sancaklar** şehrin Osmanlı'ya geçtiği yıla göre açılır; **komşu devletler** dönemin devletleridir (Kuruluş'ta Bizans, Karamanoğulları, Sırp Krallığı...; Safevîler 1501 sonrası).
+- **Saray mektebi:** Enderun 1430'lardan önce "saray mektebi" olarak geçer. Hocalar kurgusal kişilerdir.
+
 ## PWA (ana ekrana ekleme)
 
 Oyun, iOS ve Android'de ana ekrana eklenebilen bir PWA'dır: `manifest.webmanifest`, çevrimdışı önbellek (`sw.js`), iOS ana ekran ikonları ve 11 iPhone boyutu için açılış ekranları (`icons/`). iOS'ta Safari'den Paylaş → Ana Ekrana Ekle ile tam ekran açılır. Service worker yalnızca HTTPS üzerinden kendi alan adında (ör. GitHub Pages) çalışır.
@@ -40,6 +48,7 @@ js/
     huylar.js         oyuncu ve NPC huyları, zorluk, etiketler, unvanlar
     lakaplar.js       mezar taşı lakapları
     items.js          eşya kataloğu, hediyeler
+    tarih.js          yıl sınırları, payitaht ve yer adları
   ui/
     app.js            ekran yığını (push/pop), liste hücreleri, dokunma geri bildirimi, kenardan kaydırma
     render.js         üst çubuk, günlük, stat paneli, avatarlar, toast
@@ -54,6 +63,7 @@ js/
     sancak.js         sancakbeyliği
     kafes.js          Kafes ve sürgün
     royal.js          saltanat, hünkârlık, vezirler, eyaletler, kanunlar
+    saglik.js         hekim sistemi
     economy.js        yıllık devlet hesabı
     diplomasi.js      komşu devletler
     sefer.js          sefer planı

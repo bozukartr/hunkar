@@ -1,6 +1,6 @@
 /* saltanat.js — padişahlık olayları. Biçim için olaylar/motor.js başındaki açıklamaya bak. */
 EVS.push(
-['yangin','p',0,99,'Halk','Büyük İstanbul yangını! Mahalleler kül oldu.',[
+['yangin','p',0,99,'Halk','Büyük {pay} yangını! Mahalleler kül oldu.',[
  ['Hazineden yardım et','hz-15 halk+12','Yanan evler hazineden yeniden yaptırıldı.'],
  ['Yeniçerileri söndürmeye gönder','yen-4 halk+6','Yeniçeriler yangını söndürdü ama yağma da yaptılar.'],
  ['Halk kendi baksın','halk-12','Halk sarayın kayıtsızlığını konuşuyor.']]],
@@ -42,7 +42,7 @@ EVS.push(
  ['Rasathane kurdur','hz-10 sm+4 ulm-6','Rasathane kuruldu; bazı ulema itiraz etti.'],
  ['Dualar okut','ulm+5 halk+2','Bütün camilerde dualar okundu.'],
  ['Gülüp geç','hap+1','Yıldız birkaç gece sonra kayboldu.']]],
-['matbaa','p',0,99,'Devlet','Bir Avrupalı usta İstanbul\'a matbaa kurmak istiyor.',[
+['matbaa','p',0,99,'Devlet','Bir Avrupalı usta {payL} matbaa kurmak istiyor.',[
  ['İzin ver','sm+3 ulm-8 halk+2','İlk kitaplar basıldı. Hattatlar huzursuz.'],
  ['Sadece gayrimüslimlere izin ver','ulm-2 hz+3','Matbaa Galata\'da kuruldu.'],
  ['Reddet','ulm+4','Hattatlar sevindi.']]],
@@ -96,7 +96,7 @@ EVS.push(
  ['Kadıya havale et','','Dava kadıya gönderildi.'],
  ['Muhafızlara kadını uzaklaştırt','halk-4','Kalabalık bunu gördü.']]],
 ['zurafa','p',0,99,'Saray','Habeşistan\'dan bir zürafa hediye geldi.',[
- ['Halka göster','halk+4 hap+3','Bütün İstanbul zürafayı görmeye geldi.'],
+ ['Halka göster','halk+4 hap+3','Bütün {pay} zürafayı görmeye geldi.'],
  ['Has bahçede sakla','hap+5','Zürafa bahçenin incisi oldu.']],{once:1}],
 ['lale','p',0,99,'Saray','Saray halkı lâle soğanlarına servet ödüyor.',[
  ['Lâle bahçesi kur','hz-8 hap+8 halk-2','Sâdâbad\'da lâleler açtı.'],
@@ -148,7 +148,7 @@ EVS.push(
 ['seferIsrar','p',0,99,'Devlet','{v}, {n} üzerine sefer açılmasında ısrar ediyor.',[
  {l:'Kabul et',fn:d=>{chain({id:'sefer',d:{n:d.n}});return'Sefer kararı alındı.'}},
  ['Reddet','vsad-8','Sadrazam küstü.']]],
-['suKemeri','p',0,99,'Halk','İstanbul\'da su sıkıntısı var.',[
+['suKemeri','p',0,99,'Halk','{payL} su sıkıntısı var.',[
  {l:'Su kemeri yaptır',fn:()=>{FX('hz-15 halk+10');addBuild('Su Kemeri');return'Mimarlar yeni bir su kemeri yaptı.'},need:s=>s.st.hz>=15,nl:'Hazine 15 gerekiyor'},
  ['Sakalar yeter','halk-4','Halk kuyruklarda bekliyor.']]],
 ['mehdi','p',0,99,'Halk','Bir dervişin peşine takılan kalabalık "Mehdi geldi!" diye bağırıyor.',[

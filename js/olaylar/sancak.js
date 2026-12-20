@@ -32,7 +32,7 @@ EVS.push(
  ['Tekkeyi ziyaret et','destek+4 hap+2','Dervişler semâ ederken sana dua ettiler.'],
  ['Tekkeye vakıf bağışla','akce-30 destek+7','Söylenti bütün Anadolu\'ya yayıldı.'],
  ['Önemseme','','Dervişler küstü.']]],
-['divanCagri','s',14,99,'Aile','Baban seni İstanbul\'a, divan toplantısına çağırdı.',[
+['divanCagri','s',14,99,'Aile','Baban seni payitahta, divan toplantısına çağırdı.',[
  ['Hemen yola çık','frel+6 sm+2 destek+3','Divanda yaptığın konuşma çok beğenildi.'],
  ['Hastalığını bahane et','frel-8','Baban gelmediğine çok kızdı.']]],
 ['ittifak','s',14,99,'Aile','{k} sana gizli bir mektup gönderdi: "Babamız ölünce birbirimize kılıç çekmeyelim."',[

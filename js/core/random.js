@@ -11,6 +11,7 @@ const $=i=>document.getElementById(i);
 const MN=['Ahmed','Mehmed','Selim','Murad','Bayezid','Orhan','Osman','Mustafa','Süleyman','Korkud','Cem','Alaeddin','Kasım','İbrahim','Mahmud','Yusuf','Şehinşah','Abdullah','Halil','Yakub','Ömer','Hasan','Hüseyin','Davud','Emir','Musa','İsa','Kemal','Rüstem','Hızır'];
 const FN=['Hatice','Gülbahar','Mihrimah','Nurbanu','Safiye','Gülfem','Şehsuvar','Hümaşah','Ayşe','Fatma','Esma','Gevherhan','Hanzade','Dilaşub','Mahfiruze','Gülnuş','Şahhuban','Nilüfer','Şebsefa','Rabia','Emine','Zeynep','Hafsa','Mihrişah','Bezmiâlem','Pertevniyal'];
 const PRE=['Kara','Koca','Topal','Damat','Hadım','Çelebi','Gedik','Sarı','Kemankeş','Boşnak','Arnavud','Kuyucu','Hersekzade','Lala','Semiz','Tiryaki','Uzun','Kalaylıkoz'];
-const HOCA=['Molla Gürani','Molla Lütfi','Hoca Sadeddin','Molla Hüsrev','Hocazade','Taşköprülüzade','Kâtib Çelebi','Molla Fenari'];
+/* hocalar kurgusaldır: gerçek âlimlerin adları farklı yüzyıllarda yaşadıkları için kullanılmaz */
+const HOCA=['Molla Ahmed Efendi','Hoca Yusuf Efendi','Mevlânâ Hasan Efendi','Molla Kasım Efendi','Hoca Mahmud Efendi','Molla Abdullah Efendi','Mevlânâ Davud Efendi','Hoca Halil Efendi'];
 const BEYIT=['Gönül bir bülbül olmuş, gül bahçesinde inler','Saray-ı dil yıkıldı, bir bakışın onarır','Kalem ağlar, mürekkep dökülür sabaha dek','Ne taç kalır ne taht; kalır bir hoş sadâ','Bir lâle açtı bahar, felek yine döndü','Ey saba, götür selâmım ol serv-i revâna','Dünya bir han imiş, biz de misafir','Sabah yeli eser, ah ile uyanır gönül'];
 const KONU=['Acem şiiri','eski seferler','yıldızlar','satranç','av hikâyeleri','çocukluk anıları','Hint baharatları','Frenk diyarı','rüyalar','at cinsleri'];

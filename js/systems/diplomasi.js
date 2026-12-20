@@ -1,5 +1,5 @@
 /* diplomasi.js — komşu devletler: elçi, hediye, haraç, ittifak, evlilik, savaş ilanı */
-function newNats(era){return NATS.map(x=>({n:x.n,p:x.p.filter(pv=>!(era.ext||[]).includes(pv)),sea:x.sea,pw:Math.max(25,Math.min(95,R(35,85)+(era.pw||0))),rel:R(-30,30),trib:0,ally:0}))}
+function newNats(era){return NATS.filter(x=>(!x.y0||era.y>=x.y0)&&(!x.y1||era.y<=x.y1)).map(x=>({n:x.n,p:x.p.filter(pv=>!(era.ext||[]).includes(pv)),sea:x.sea,pw:Math.max(25,Math.min(95,R(35,85)+(era.pw||0))),rel:R(-30,30),trib:0,ally:0}))}
 function natYear(){S.nat.forEach((x,i)=>{x.rel+=x.rel>0?-1:x.rel<0?1:0;x.pw=Math.max(20,Math.min(95,x.pw+R(-2,3)));
  if(x.trib&&x.rel<-35){x.trib=0;L(`${x.n} haraç ödemeyi kesti.`,'b')}
  if(x.rel<-40&&!x.ally&&chance(.07))S.q.push({id:'baskin',d:{n:i}})})}
