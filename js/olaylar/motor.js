@@ -1,0 +1,42 @@
+/* motor.js — olay motoru
+ Olay biçimi: [id, evreler, minYaş, maxYaş, kategori, metin, seçenekler, {c:koşul, once:1}]
+  Evreler: b bebek, c Enderun, s sancak, p padişah, k kafes, g sürgün, * hepsi (bebek hariç)
+  Seçenek: [etiket, etki, sonuç, şans, başarısızEtki, başarısızSonuç] ya da {l, fn, f, need, nl, hint}
+  Şans: sayı (0–1) ya da stat adı ('sm', 'hp', 'ord', 'hu.siir'...)
+  Belirteçler: {k} kardeş, {kk} kafesteki kardeş, {h} haseki, {c} yetişkin oğul, {dk} evlenecek kız,
+   {cc} herhangi çocuk, {x} yakın biri, {n} komşu devlet, {pv} eyalet, {y} erkek adı, {z} kadın adı,
+   {v} sadrazam, {m} anne, {f} baba, {r} hükümdar, {s} sancak, {me} sen
+ Özel olaylar (SP) sistem dosyalarında tanımlanır: {cat, t:(d)=>metin, o:(d)=>seçenekler} */
+let EVM={};
+function buildEVM(){EVM={};EVS.forEach(e=>EVM[e[0]]={id:e[0],ph:e[1],a0:e[2],a1:e[3],cat:e[4],t:e[5],o:e[6],x:e[7]||{}})}
+const PH={bebek:'b',cocuk:'c',sancak:'s',padisah:'p',kafes:'k',surgun:'g'};
+function tok(k){
+ const sel={k:()=>alive(S.sibs).filter(b=>b.sex==='e'&&b.status!=='sultan'&&b.status!=='kafes'),kk:()=>alive(S.sibs).filter(b=>b.status==='kafes'),h:()=>alive(S.harem).filter(h=>!h.gone),
+  c:()=>alive(S.kids).filter(x=>x.sex==='e'&&x.age>=14&&!x.kafes),cc:()=>alive(S.kids),dk:()=>alive(S.kids).filter(x=>x.sex==='k'&&x.age>=14&&!x.wed),
+  x:()=>PEOPLE().filter(p=>p&&p.alive&&!p.gone&&p.age>=6&&p.id!=='f')}[k];
+ if(sel){const a=sel();return a.length?pick(a).id:null}
+ if(k==='n')return R(0,S.nat.length-1);if(k==='pv')return pick(S.prov).n;if(k==='y')return pick(MN);if(k==='z')return pick(FN);return undefined}
+const _tokCache={};
+function needToks(e){if(_tokCache[e.id])return _tokCache[e.id];const s=e.t+JSON.stringify(e.o.map(c=>Array.isArray(c)?[c[0],c[2],c[5]]:[c.l,c.r]));return _tokCache[e.id]=[...new Set([...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))]}
+function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===null)return null;if(v!==undefined)d[k]=v}return d}
+function eligible(e){const p=S.p,ph=PH[p.phase];
+ if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;if(p.age<e.a0||p.age>e.a1)return false;
+ if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&S.year-S.seen[e.id]<7)return false;
+ if(e.x.c&&!e.x.c(S))return false;return true}
+function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;return true}return false}
+function rollEvents(n){const pool=shuffle(Object.values(EVM).filter(eligible));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}
+function chain(x){if(curEv)S.q.splice(1,0,x);else S.q.push(x)}
+function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
+ const it=S.q[0];const e=SP[it.id]||EVM[it.id];if(!e){S.q.shift();return nextEvent()}
+ curEv=it;const d=it.d||(it.d={});
+ const text=T(typeof e.t==='function'?e.t(d):e.t,d);
+ const ops=(typeof e.o==='function'?e.o(d):e.o).map(norm);
+ tap(true);
+ modal({cat:e.cat,text,btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
+  const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
+  if(S.dead){curEv=null;modalClose();return}
+  if(out)L(out,'e',dl);
+  if(!out){modalClose();curEv=null;afterEvent();return}
+  modal({cat:e.cat,html:esc(out)+chips(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
+ render()}
+function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();nextEvent()}

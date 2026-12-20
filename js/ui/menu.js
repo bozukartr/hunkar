@@ -1,0 +1,35 @@
+/* menu.js — menü, profil, lakap koleksiyonu, hanedan şeceresi, ayarlar, yardım, ilişkiler listesi */
+function menuScr(){return{t:'Menü',items:[
+ {t:'Profil',s:'Huylar, hünerler, kayıtlar',ic:'P',go:profileScr},
+ {t:'Lakap koleksiyonu',s:`${Object.keys(ribs).length} / ${LAKAP.length} lakap`,ic:'L',go:()=>ribsScr()},
+ {t:'Hanedan şeceresi',s:`${S.dyn.length} kayıt · ${S.gen}. kuşak`,ic:'Ş',go:dynScr},
+ {t:'Ayarlar',s:'Ses, titreşim',ic:'A',go:ayarScr},
+ {t:'Nasıl oynanır',ic:'?',go:helpScr},
+ {sec:''},
+ {t:'Yeni hayata başla',s:'Bu hayat silinir',ic:'Y',icc:'var(--red)',fn:()=>{closeAll();ask('Yeni hayat','Bu hayat silinecek. Emin misin?',['Evet, yeni hayat','Vazgeç'],i=>{if(i===0){S=null;try{localStorage.removeItem(SAVE)}catch(e){}showStart()}});return undefined}}]}}
+function profileScr(){const p=S.p;const tg=p.tr.map(t=>`<div class="tag">${esc(t)}<small>${esc(TR[t])}</small></div>`).join('');
+ const sm=[['Yaş',p.age],['Kuşak',S.gen],['Zorluk',DIFF[S.diff][0]],['Dönem',ERA[S.era]?ERA[S.era].t:''],['Saltanat',p.reign+' yıl'],['Eyalet',S.prov.length],['Zafer',S.f.zafer],['Eser',S.build.length],['Çocuk',alive(S.kids).length],['İdam',S.f.idam],['Entrika',S.f.entrika],['Doğum yeri',p.sehir||'İstanbul']];
+ return{t:'Profil',hero:`<div class="pc"><span class="pcav">${avatar()}</span><div><h3>${esc(title())}</h3><p>${esc(role())} · ${p.born} doğumlu</p></div></div>`,items:[
+ {html:`<h3 class="gh">Huyların</h3><div class="tags">${tg}</div>`},
+ {html:`<h3 class="gh">Statlar</h3><div class="gl pad"><div class="bars">${bar('Sağlık',p.hp)}${bar('Mutluluk',p.hap)}${bar('Zekâ',p.sm)}${bar('Karizma',p.ch)}${bar('İtibar',p.itb)}</div></div>`},
+ {html:`<h3 class="gh">Hünerler</h3><div class="gl pad"><div class="bars">${Object.keys(HU).map(k=>bar(HU[k],p.hu[k])).join('')}</div></div>`},
+ {html:`<h3 class="gh">Kayıtlar</h3><div class="tags">${sm.map(([a,b])=>`<div class="tag">${esc(b)}<small>${a}</small></div>`).join('')}</div>`},
+ {sec:''},{t:'Şu anki lakap adayın',s:'Bugün ölsen mezar taşına yazılacak lakap',e:curLakap()}]}}
+function ribsScr(fromStart){return{t:'Lakap koleksiyonu',note:'Her hayatın sonunda mezar taşına bir lakap yazılır.'+(fromStart?' Geri dönmek için Kapat\'a bas.':''),items:LAKAP.map(l=>({t:l.k,s:l.d,e:ribs[l.k]?ribs[l.k]+'×':'—',ic:ribs[l.k]?'✓':'·',icc:ribs[l.k]?'var(--tur)':'var(--line)'}))}}
+function dynScr(){return{t:'Hanedan şeceresi',items:S.dyn.length?S.dyn.map(d=>({t:`${d.n} «${d.l}»`,s:`${d.y} · ${d.a} yaşında · ${d.r}`})):[{t:'Henüz kayıt yok',s:'Ölen her hanedan üyesi buraya yazılır.'}]}}
+function ayarScr(){return{t:'Ayarlar',items:[
+ {t:'Dokunma sesi',e:SET.ses?'Açık':'Kapalı',fn:()=>{SET.ses=!SET.ses;saveSet();refresh();return undefined}},
+ {t:'Titreşim',s:'Destekleyen cihazlarda',e:SET.vib?'Açık':'Kapalı',fn:()=>{SET.vib=!SET.vib;saveSet();refresh();return undefined}}]}}
+function helpScr(){return{t:'Nasıl oynanır',items:[
+ {t:'Yaş butonu',s:'Her basış bir yıl. Altın renge dönerse bekleyen bir olay var.'},
+ {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
+ {t:'Enderun (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
+ {t:'Sancak (14+)',s:'Taht desteği topla, beylerini kazan, rakip kardeşlerini zayıflat.'},
+ {t:'Saltanat',s:'Devleti yönet, itibarını koru. Halka hizmet itibarı yükseltir; hiçe saymak düşürür.'},
+ {t:'Kişiler',s:'Her kişinin bir huyu var: bazıları iltifat sever, bazıları sırrını saklamaz. Profillerine bak.'},
+ {t:'Mini oyunlar',s:'Okçuluk ve kılıç talimi, düellolar ve Kafes\'ten kaçış birer mini oyundur.'},
+ {t:'Ölüm ve hanedan',s:'Ölünce lakap kazanırsın. Veliahdın ya da başka bir oğlunla hanedanı sürdürebilirsin.'}]}}
+function relScr(){const g=[['Aile',[S.father,S.mother]],['Kardeşler',S.sibs],['Harem',S.harem.filter(h=>!h.gone)],['Çocuklar',S.kids],['Hocalar',S.p.phase==='cocuk'?S.hoca||[]:[]],['Enderun arkadaşları',S.arkadas||[]],['Sancak beyleri',S.p.phase==='sancak'?S.beyler||[]:[]],['Nedimler',S.nedim||[]]];const it=[];
+ g.forEach(([t,a])=>{if(!a.length)return;it.push({sec:t});a.forEach(x=>{const ds=x.sex==='e'&&S.sibs.includes(x)&&S.p.phase==='sancak'&&!x.status&&x.age>=14?` · destek ${x.destek}`:'';
+  it.push({t:x.name+(x.sex==='k'?(S.harem.includes(x)||x===S.mother?' Hatun':' Sultan'):''),s:`${esc(relRole(x))} · ${x.alive?x.age+' yaşında':'vefat etti'}${ds}${x.alive?mini(x.rel):''}`,av:pav(x),go:personScr(x)})})});
+ return{t:'İlişkiler',items:it}}
