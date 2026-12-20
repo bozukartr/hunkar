@@ -23,13 +23,13 @@ function ayarScr(){return{t:'Ayarlar',items:[
 function helpScr(){return{t:'Nasıl oynanır',items:[
  {t:'Yaş butonu',s:'Her basış bir yıl. Altın renge dönerse bekleyen bir olay var.'},
  {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
- {t:'Enderun (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
+ {t:'Enderun / saray mektebi (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
  {t:'Sancak (14+)',s:'Taht desteği topla, beylerini kazan, rakip kardeşlerini zayıflat.'},
  {t:'Saltanat',s:'Devleti yönet, itibarını koru. Halka hizmet itibarı yükseltir; hiçe saymak düşürür.'},
  {t:'Kişiler',s:'Her kişinin bir huyu var: bazıları iltifat sever, bazıları sırrını saklamaz. Profillerine bak.'},
  {t:'Mini oyunlar',s:'Okçuluk ve kılıç talimi, düellolar ve Kafes\'ten kaçış birer mini oyundur.'},
  {t:'Ölüm ve hanedan',s:'Ölünce lakap kazanırsın. Veliahdın ya da başka bir oğlunla hanedanı sürdürebilirsin.'}]}}
-function relScr(){const g=[['Aile',[S.father,S.mother]],['Kardeşler',S.sibs],['Harem',S.harem.filter(h=>!h.gone)],['Çocuklar',S.kids],['Hocalar',S.p.phase==='cocuk'?S.hoca||[]:[]],['Enderun arkadaşları',S.arkadas||[]],['Sancak beyleri',S.p.phase==='sancak'?S.beyler||[]:[]],['Nedimler',S.nedim||[]]];const it=[];
+function relScr(){const g=[['Aile',[S.father,S.mother]],['Kardeşler',S.sibs],['Harem',S.harem.filter(h=>!h.gone)],['Çocuklar',S.kids],['Hocalar',S.p.phase==='cocuk'?S.hoca||[]:[]],[edu()+' arkadaşları',S.arkadas||[]],['Sancak beyleri',S.p.phase==='sancak'?S.beyler||[]:[]],['Nedimler',S.nedim||[]],['Saray',S.hekim?[S.hekim]:[]]];const it=[];
  g.forEach(([t,a])=>{if(!a.length)return;it.push({sec:t});a.forEach(x=>{const ds=x.sex==='e'&&S.sibs.includes(x)&&S.p.phase==='sancak'&&!x.status&&x.age>=14?` · destek ${x.destek}`:'';
   it.push({t:x.name+(x.sex==='k'?(S.harem.includes(x)||x===S.mother?' Hatun':' Sultan'):''),s:`${esc(relRole(x))} · ${x.alive?x.age+' yaşında':'vefat etti'}${ds}${x.alive?mini(x.rel):''}`,av:pav(x),go:personScr(x)})})});
  return{t:'İlişkiler',items:it}}

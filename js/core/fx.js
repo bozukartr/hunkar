@@ -35,7 +35,7 @@ function T(str,d){if(str==null)return str;d=d||{};
   if(k==='x'){const x=byId(d.x);return x?x.name:'?'}
   if(k==='pv')return d.pv;if(k==='y'||k==='z'||k==='it'||k==='w')return d[k];if(k==='v')return S.of.sadr.name;
   if(k==='m')return S.mother.name;if(k==='f')return S.father.name;if(k==='r')return S.ruler;
-  if(k==='s')return S.p.sancak;if(k==='me')return S.p.name;if(k==='hoca')return d.hoca||pick(HOCA);return m})}
+  if(k==='s')return S.p.sancak;if(k==='pay')return pay();if(k==='payL')return payL();if(k==='atm')return atm();if(k==='atmL')return atmL();if(k==='edu')return edu();if(k==='eduL')return eduL();if(k==='eduAbl')return eduAbl();if(k==='EduL')return cap1(eduL());if(k==='EduAbl')return cap1(eduAbl());if(k==='me')return S.p.name;if(k==='hoca')return d.hoca||pick(HOCA);return m})}
 function statVal(k){if(k.startsWith('hu.'))return S.p.hu[k.slice(3)];if(k in S.p)return S.p[k];if(k in S.st)return S.st[k];return 50}
 function prob(p){return typeof p==='number'?p:.15+.75*statVal(p)/100}
 function hint(c){const h=[];

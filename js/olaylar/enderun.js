@@ -18,16 +18,16 @@ EVS.push(
 ['oruc','c',7,11,'Saray','Ramazan geldi. İlk kez bütün gün oruç tutmak istiyorsun.',[
  ['Oruç tut','hap-2 ch+2 frel+4','İftarda babanın yanında oturdun; seninle gurur duydu.'],
  ['Henüz küçüğüm','hap+2','Annen, seneye tutarsın dedi.']],{once:1}],
-['kopya','c',9,13,'Eğitim','Enderun\'dan arkadaşın {y} imtihanda sana kopya vermeyi teklif etti.',[
+['kopya','c',9,13,'Eğitim','{EduAbl} arkadaşın {y} imtihanda sana kopya vermeyi teklif etti.',[
  ['Kabul et','hap+3','Kimse fark etmedi.',.6,'frel-8 sm-1','Hocan yakaladı ve babana söyledi.'],
  ['Reddet, kendin çalış','sm+3','Zor oldu ama imtihanı kendi bilginle geçtin.']]],
-['sunnet','c',7,10,'Saray','Senin ve kardeşlerinin sünnet düğünü için Atmeydanı\'nda haftalarca şenlik yapılacak.',[
+['sunnet','c',7,10,'Saray','Senin ve kardeşlerinin sünnet düğünü için {atmL} haftalarca şenlik yapılacak.',[
  ['Cambazları ve hokkabazları izle','hap+8','Hayatının en eğlenceli haftasıydı.'],
  ['Halka şeker ve akçe saçtır','ch+4 destek+2','Halk "Şehzademiz çok yaşa!" diye bağırdı.']],{once:1}],
 ['sahin','c',7,13,'Saray','Has bahçede kanadı kırık bir şahin buldun.',[
  ['Kendin bakıp iyileştir','hap+4 sm+1','Haftalar sonra şahin elinden uçtu, geri döndü.'],
  ['Şahincibaşına ver','sm+1','Şahincibaşı sana şahin terbiyesini anlattı.']]],
-['zorba','c',8,13,'Aile','{k} seni Enderun\'da herkesin önünde küçük düşürdü.',[
+['zorba','c',8,13,'Aile','{k} seni {eduL} herkesin önünde küçük düşürdü.',[
  ['Kavgaya tutuş','ch+5 krel-10','{k}\'i yere serdin. Artık senden çekiniyor.','hp','hp-6 hap-5 krel-4','Kavgayı kaybettin; burnun kanadı.'],
  ['Hocalara şikâyet et','krel-5 frel+2','Hocalar {k}\'i cezalandırdı.'],
  ['Sabret','hap-3 sm+1','Sustun. İçinde bir kin büyüdü.']]],
@@ -42,7 +42,7 @@ EVS.push(
  ['Ezberlediğin bir şiiri oku','frel+10 ch+3 hu.siir+2','Baban gözleri dolarak dinledi.','sm','frel-3 hap-3','Şiirin ortasında unuttun; kekeledin.']]],
 ['cicek','c',6,13,'Sağlık','Sarayda çiçek hastalığı salgını başladı.',[
  ['Dayan','','Hastalığı hafif atlattın.','hp','hp-18','Çiçek hastalığı seni haftalarca yatağa düşürdü.'],
- ['Saraydan uzaklaş','hap-2','Topkapı\'dan Edirne\'ye götürüldün; hastalık sana uğramadı.']]],
+ ['Saraydan uzaklaş','hap-2','Yazlık bir köşke götürüldün; hastalık sana uğramadı.']]],
 ['satranc','c',9,13,'Eğitim','Babanın veziri seni satranca davet etti.',[
  ['Bütün dikkatinle oyna','sm+3 ch+2','Veziri mat ettin! Baban bunu duydu.','sm','hap-2 sm+1','Kaybettin ama çok şey öğrendin.'],
  ['Kasten kaybet','vsad+5','Vezir sana sıcak davranmaya başladı.']]]

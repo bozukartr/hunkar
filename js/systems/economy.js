@@ -1,5 +1,5 @@
 /* economy.js — yıllık devlet hesabı, eyalet huzursuzluğu, kanunların yıllık etkileri, vezir etkileri */
-function addProv(n){S.prov.push({n:n||pick(['Yeni Sancak','Uç Beyliği']),u:R(40,65),w:R(3,6)})}
+function addProv(n){S.prov.push({n:n||pick(['Yeni Sancak','Uç Beyliği']),u:R(40,65),w:R(3,6)});if(n==='İstanbul'&&!S.istanbul){S.istanbul=true;L('İstanbul fethedildi! Payitaht artık İstanbul.','g')}}
 function loseProv(){if(S.prov.length<=4)return null;const i=R(4,S.prov.length-1);return S.prov.splice(i,1)[0].n}
 function economy(){const st=S.st,o=S.of,p=S.p;
  const inc=sumW()*(.12+.08*S.vergi)+S.nat.filter(n=>n.trib).length*3+(o.def.yet>65?2:0),up=st.ord*.1+st.don*.06+6+S.build.length*.15+(has('Cömert')?1:0);
@@ -18,4 +18,4 @@ function economy(){const st=S.st,o=S.of,p=S.p;
  natYear();
  if(st.yen<18&&p.itb<70&&chance(.75))S.q.unshift({id:'isyanYen'});else if(st.halk<15&&chance(.75))S.q.unshift({id:'celali'});
  else{if(st.yen<32)L('Ocakta homurtu var; yeniçeriler huzursuz.','b');if(st.halk<28)L('Şehirlerde halk söyleniyor; isyan kokusu var.','b')}
- if(p.reign>0&&p.reign%2===0&&chance(.45)&&LAWS.some(l=>!S.laws.includes(l.k)))S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(l=>!S.laws.includes(l.k))).k}})}
+ if(p.reign>0&&p.reign%2===0&&chance(.45)&&LAWS.some(lawOk))S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(lawOk)).k}})}

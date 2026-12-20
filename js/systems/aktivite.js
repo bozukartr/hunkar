@@ -8,14 +8,14 @@ function aktiviteScr(){const p=S.p,a=p.age,pad=isSultan(),kf=p.phase==='kafes';
  {sec:'Keyif'},
  {t:'Eğlence',s:'Satranç, cirit, musiki meclisi, kayık',ic:'E',icc:'var(--tur)',go:eglenceScr},
  A({k:'av',t:'Ava çık',s:'Av yeri seç',ic:'A',icc:'var(--tur)',dis:a<12||kf,go:avScr}),
- A({k:'gezi',t:'Gezi',s:'Bursa, Edirne, Boğaz...',ic:'G',icc:'var(--tur)',dis:a<10||kf,go:geziScr}),
- {t:'Hekim',s:'Sağlığın için',ic:'+',icc:'var(--red)',go:hekimScr},
+ A({k:'gezi',t:'Gezi',s:'Bursa, Edirne, Konya...',ic:'G',icc:'var(--tur)',dis:a<10||kf,go:geziScr}),
+ {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'+',icc:'var(--red)',go:hekimScr},
  {sec:'Saray hayatı'},
  {t:a<12?'Yaramazlık':'Saray entrikası',s:a<12?'Helva aşır, kalem sakla...':'Dedikodu, sahte mektup, casus, zehir',ic:'E',icc:'var(--red)',go:entrikaScr},
  A({k:'harem',t:'Harem\'i ziyaret et',s:'Yeni bir haseki?',ic:'♡',icc:'var(--red)',dis:a<16||kf,fn:()=>{if(S.harem.filter(h=>h.alive).length<5&&chance(.5)){S.q.push({id:'cariye',d:{z:pick(FN)}});return null}FX('hap+3');return'Harem\'de musiki meclisine katıldın.'}}),
  ...(pad?[A({k:'tebdil',t:'Tebdil-i kıyafet gez',s:'Kılık değiştirip halkın arasına karış',ic:'T',icc:'var(--red)',fn:()=>{const r=R(1,6);
   if(r===1){FX('halk+6 itb+3');return'Bir kadının rüşvet aldığını gördün; hemen azlettirdin.'}
-  if(r===2){FX('halk+2 sm+2');return'Kahvehanede halkın ekmek fiyatından şikâyet ettiğini duydun.'}
+  if(r===2){FX('halk+2 sm+2');return`${S.year>=1555?'Kahvehanede':'Bir hanın önünde'} halkın ekmek fiyatından şikâyet ettiğini duydun.`}
   if(r===3){FX('hap+4');return'Bir bozacıyla sohbet ettin; seni tanımadı.'}
   if(r===4){FX('vsad-5 halk+3');return'Sadrazamın adamlarının esnaftan haraç topladığını gördün.'}
   if(r===5){S.q.push({id:'tuccar',d:mkTuccar()});return null}
@@ -38,12 +38,12 @@ function eglenceScr(){const a=S.p.age,kf=S.p.phase==='kafes';return{t:'Eğlence'
  A({k:'satranc',t:'Satranç oyna',dis:a<8,f:'sm+2 hap+2',r:'Nedimini üç hamlede mat ettin.',p:'sm',ff:'hap-1',fr:'Kaybettin; rövanş istedin.'}),
  A({k:'cirit',t:'Cirit oyna',dis:a<10||kf,f:'hp+3 ch+2',r:'Ciritte rakiplerini atından düşürdün.',p:.92,ff:'hp-12',fr:'Cirit başına isabet etti; günlerce yattın.'}),
  A({k:'fasil',t:'Musiki meclisi',dis:a<8,f:'hap+5 hu.musiki+1',r:'Gece boyunca fasıl dinledin.'}),
- A({k:'kayik',t:'Boğaz\'da kayık gezisi',dis:kf,f:'hap+5',r:'Kayıkçılar seni Boğaz\'ın ucuna kadar götürdü.'}),
+ A({k:'kayik',t:isIst()?'Boğaz\'da kayık gezisi':'Tunca\'da kayık gezisi',dis:kf,f:'hap+5',r:isIst()?'Kayıkçılar seni Boğaz\'ın ucuna kadar götürdü.':'Kayıkçılar seni Tunca boyunca gezdirdi.'}),
  A({k:'karagoz',t:'Karagöz oyunu izlet',f:'hap+4',r:'Karagöz ile Hacivat\'ın atışması seni güldürdü.'}),
  A({k:'bahce',t:'Has bahçede gezin',f:'hap+4',r:'Lâle tarhları arasında gezindin.'})]}}
 function avScr(){const go=(t,s,fx,risk,txt)=>({t,s,fn:()=>{S.done.av=1;S.f.av++;pop();if(chance(risk*(S.own.includes('at')?.5:1)*(has('Avcı')?.5:1))){FX('hp-'+R(8,16));return'Av sırasında atından düştün.'}FX(fx+(has('Avcı')?' hap+3':'')+(S.own.includes('sahin')?' hap+2':''));return txt()}});
  return{t:'Av yeri',items:[
- go('Kâğıthane','Yakın, güvenli · keklik ve tavşan','hap+4 hp+2',.02,()=>`Kâğıthane'de ${pick(['iki keklik','bir tavşan','bir sülün'])} vurdun.`),
+ go(isIst()?'Kâğıthane':'Bursa ovası','Yakın, güvenli · keklik ve tavşan','hap+4 hp+2',.02,()=>`${isIst()?'Kâğıthane\'de':'Ovada'} ${pick(['iki keklik','bir tavşan','bir sülün'])} vurdun.`),
  go('Edirne ormanları','Geyik ve yaban domuzu','hap+7 hp+3 hu.ok+2',.06,()=>`Edirne ormanlarında ${pick(['heybetli bir geyik','bir yaban domuzu'])} avladın.`),
  go('Bursa, Uludağ','Ayı avı · tehlikeli','hap+10 ch+4 hu.ok+3 itb+2',.14,()=>'Uludağ\'da bir ayı avladın! Hikâyesi dilden dile dolaşıyor.'),
  go('Şahinle kuş avı','Zarif bir av','hap+5 hu.ok+1',.01,()=>'Şahinin havada bir turna yakaladı.')]}}
@@ -53,9 +53,3 @@ function geziScr(){const p=S.p,go=(t,s,c,fx,txt)=>({t,s:s+' · '+c+' akçe',e:c+
  go('Edirne Sarayı','Av ve şenlikler',30,'hap+8','Edirne Sarayı\'nda şenliklerle bir yaz geçirdin.'),
  go('Konya','Mevlânâ dergâhı',20,'hap+5 sm+2 hu.musiki+2','Dergâhta semâ izledin.'),
  go('Halkın arasında bayram namazı','Halk ve ulema seni görsün',5,(isSultan()?'halk+3 ulm+2':'destek+2')+' itb+2','Bayram namazında halk seni alkışladı.')]}}
-function hekimScr(){const p=S.p;const h=(k,t,s,c,fx,risk,txt)=>A({k:'hk',t,s:s+(c?` · ${c} akçe`:''),e:c?c+'':'',dis:p.akce<c,fn:()=>{FX('akce-'+c);if(chance(risk)){FX('hp-6');return'Tedavi işe yaramadı; daha kötü oldun.'}FX(fx);return txt}});
- return{t:'Hekim',note:`Sağlığın <b>${p.hp}</b>.`,items:[
- h('hk','Hekimbaşı','Saray hekimi',20,'hp+'+R(6,10),.03,'Hekimbaşı sana macun ve şerbet verdi.'),
- h('hk','Yahudi hekim','Avrupa usulü · pahalı',45,'hp+'+R(10,16),.05,'Yeni usul bir tedavi gördün; kendini çok iyi hissediyorsun.'),
- h('hk','Halk hekimi','Ucuz · riskli',5,'hp+'+R(3,8),.2,'Otlarla bir merhem hazırladı.'),
- h('hk','Kaplıca kürü','Bursa kaplıcaları',25,'hp+8 hap+3',.02,'Kaplıcada bir ay kaldın.')]}}

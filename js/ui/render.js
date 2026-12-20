@@ -16,10 +16,10 @@ function render(){if(!S)return;const p=S.p;
  $('av').innerHTML=avatar();$('nm').textContent=title();
  $('sub').textContent=`${p.age} yaşında · ${role()} · ${S.year}`;
  const ak=$('ak');if(ak.textContent!==String(p.akce)){ak.textContent=p.akce;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
- $('taskLbl').textContent={bebek:'Bebek',cocuk:'Enderun',sancak:'Sancak',padisah:'Saltanat',kafes:'Kafes',surgun:'Sürgün'}[p.phase];
+ $('taskLbl').textContent={bebek:'Bebek',cocuk:edu(),sancak:'Sancak',padisah:'Saltanat',kafes:'Kafes',surgun:'Sürgün'}[p.phase];
  const pad=p.phase==='padisah';if(!pad&&tab==='devlet')tab='kisi';
  let h=`<div class="tabs" role="tablist"><button data-t="kisi" class="${tab==='kisi'?'on':''}">Şahsî</button><button data-t="huner" class="${tab==='huner'?'on':''}">Hüner</button>${pad?`<button data-t="devlet" class="${tab==='devlet'?'on':''}">Devlet</button>`:''}</div>`;
- if(tab==='kisi')h+=`<div class="bars">${bar('Sağlık',p.hp)}${bar('Mutluluk',p.hap)}${bar('Zekâ',p.sm)}${bar('Karizma',p.ch)}${bar('İtibar',p.itb)}${p.phase==='sancak'||p.phase==='kafes'||p.phase==='surgun'?bar('Taht desteği',p.destek):p.phase==='cocuk'?bar('Enderun notu',p.not):''}</div>`;
+ if(tab==='kisi')h+=`<div class="bars">${bar('Sağlık',p.hp)}${bar('Mutluluk',p.hap)}${bar('Zekâ',p.sm)}${bar('Karizma',p.ch)}${bar('İtibar',p.itb)}${p.phase==='sancak'||p.phase==='kafes'||p.phase==='surgun'?bar('Taht desteği',p.destek):p.phase==='cocuk'?bar('Ders notu',p.not):''}</div>`;
  else if(tab==='huner')h+=`<div class="bars">${Object.keys(HU).map(k=>bar(HU[k],p.hu[k])).join('')}</div>`;
  else{const s=S.st;h+=`<div class="bars">${bar('Hazine',s.hz,1)}${bar('Ordu',s.ord)}${bar('Donanma',s.don)}${bar('Halk',s.halk)}${bar('Yeniçeri',s.yen)}${bar('Ulema',s.ulm)}</div>`}
  $('stats').innerHTML=h;

@@ -1,5 +1,5 @@
 /* royal.js — saltanat: devlet menüsü, hünkârlık (halka hizmet, hiçe sayma, unvan, kanun, idam, nedimler), vezirler, eyaletler */
-function becomeSultan(){const p=S.p;p.phase='padisah';p.reign=0;p.exile=0;p.unvan=p.unvan||'Han';S.ruler=p.name;if(S.st.hz<20)S.st.hz=30;chain({id:'culus'});tab='devlet'}
+function becomeSultan(){const p=S.p;if(S.hekim&&S.hekim.alive){S.hekim.unv='Hekimbaşı'}p.phase='padisah';p.reign=0;p.exile=0;p.unvan=p.unvan||'Han';S.ruler=p.name;if(S.st.hz<20)S.st.hz=30;chain({id:'culus'});tab='devlet'}
 function abdicate(id){S.abd=id;S.p.phase='padisah';die('Tahttan feragat etti')}
 function addBuild(t){S.build.push(`${title().replace(/ Han$/,'')} ${t}`);S.f.insa++}
 
@@ -15,14 +15,14 @@ function saltanatScr(){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][S
  {sec:'Ordu ve donanma'},
  A({k:'sefer',t:'Sefere çık',s:'Hedef seç · hazine −10',ic:'S',icc:'var(--red)',dis:st.hz<10,go:seferScr}),
  A({k:'asker',t:'Asker topla',s:'Ordu artar, halk biraz söylenir',ic:'A',icc:'var(--red)',f:'hz-12 ord+10 halk-2',r:'Anadolu\'dan yeni sipahiler yazıldı.',e:'−12',en:1}),
- A({k:'tersane',t:'Tersanede gemi yaptır',s:'Donanma artar',ic:'T',icc:'var(--red)',f:'hz-12 don+10',r:'Haliç tersanesinden yeni kadırgalar indi.',e:'−12',en:1}),
+ A({k:'tersane',t:'Tersanede gemi yaptır',s:'Donanma artar',ic:'T',icc:'var(--red)',fn:()=>{FX('hz-12 don+10');return`${isIst()?'Haliç':'Gelibolu'} tersanesinden yeni kadırgalar indi.`},e:'−12',en:1}),
  A({k:'bahsis2',t:'Yeniçerilere bahşiş',s:'Sadakat artar',ic:'B',icc:'var(--red)',f:'hz-10 yen+12',r:'Ocağa bahşiş dağıtıldı; kazanlar sevinçle vuruldu.',e:'−10',en:1}),
- A({k:'teftisO',t:'Orduyu teftiş et',s:'Ordu ve yeniçeri biraz düzelir',ic:'O',icc:'var(--red)',f:'ord+4 yen+3 ch+1',r:'Atmeydanı\'nda orduyu bizzat teftiş ettin.'}),
+ A({k:'teftisO',t:'Orduyu teftiş et',s:'Ordu ve yeniçeri biraz düzelir',ic:'O',icc:'var(--red)',fn:()=>{FX('ord+4 yen+3 ch+1');return`${cap1(atmL())} orduyu bizzat teftiş ettin.`}}),
  {sec:'Hünkârlık'},
  A({k:'hizmet',t:'Halka hizmet et',s:'İtibar ve halk',ic:'H',icc:'var(--tur)',go:hizmetScr}),
  A({k:'hice',t:'Halkı hiçe say',s:'Keyfine göre davran · itibar düşer',ic:'!',icc:'var(--tur)',go:hiceScr}),
  A({k:'unvan',t:'Unvan seç',s:'Şu an: '+p.unvan,ic:'U',icc:'var(--tur)',go:unvanScr}),
- A({k:'kanunI',t:'Bir kanun tasarısını incele',s:'Divanın önündeki tasarılar',ic:'K',icc:'var(--tur)',dis:!LAWS.some(l=>!S.laws.includes(l.k)),fn:()=>{S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(l=>!S.laws.includes(l.k))).k}});return null}}),
+ A({k:'kanunI',t:'Bir kanun tasarısını incele',s:'Divanın önündeki tasarılar',ic:'K',icc:'var(--tur)',dis:!LAWS.some(lawOk),fn:()=>{S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(lawOk)).k}});return null}}),
  A({k:'idam',t:'Siyaset (idam) fermanı',s:'Hedef seç',ic:'İ',icc:'var(--tur)',go:idamScr}),
  {t:'Ünlülerle görüş',s:`${(S.nedim||[]).filter(x=>x.alive).length} nedim`,ic:'N',icc:'var(--tur)',go:unluScr},
  A({k:'selamlik',t:'Cuma selamlığına çık',s:'Halk ve ulema',ic:'C',icc:'var(--tur)',f:'halk+3 ulm+2 itb+2',r:'Selamlık alayında halk yolunu doldurdu.'}),
@@ -68,7 +68,7 @@ function idamScr(){const T=[];
  alive(S.sibs).filter(b=>b.sex==='e'&&b.status&&b.status!=='sultan').forEach(b=>T.push({t:b.name,s:'Kardeşin · '+relRole(b).split(' · ')[1],x:b}));
  [['Rüşvetçi bir kadı','halk+5 itb+2'],['Bir eşkıya reisi','halk+3 yen+2 itb+2'],['Halkı kışkırtan bir derviş','ulm+4 halk-3'],['Hazineyi soyan bir sarraf','hz+8 halk+2'],['Seni eleştiren bir şair','itb-6 hap+2 hu.siir-2'],['Masum bir bahçıvan, sırf öfkenden','itb-15 halk-8 hap-4']].forEach(([t,f])=>T.push({t,s:'Tebaadan',f}));
  return{t:'Siyaset fermanı',note:'Padişahın idam yetkisi vardır; ama her ferman itibarını ve vicdanını etkiler.',items:T.map(o=>({t:o.t,s:o.s,fn:()=>{S.done.idam=1;S.f.idam++;pop();if(o.x){o.x.alive=false;FX('ulm-3 yen+2 hap-5 itb-5');if(has('Merhametli'))FX('hap-10');return`${o.x.name} idam edildi. Saray sessizliğe gömüldü.`}FX(o.f);if(has('Merhametli'))FX('hap-5');return`${o.t} idam edildi.`}}))}}
-const UNLU=[['Mimar','Mimarbaşı','İnşa eserlerin ucuzlar'],['Şair','Şair','Şiir hünerin gelişir'],['Hattat','Hattat','Hat hünerin gelişir'],['Müneccim','Müneccimbaşı','Kehanetler'],['Seyyah','Seyyah','Dünyayı anlatır'],['Musikişinas','Musikişinas','Musiki hünerin gelişir'],['Hekim','Hekimbaşı','Sağlığına bakar']];
+const UNLU=[['Mimar','Mimarbaşı','İnşa eserlerin ucuzlar'],['Şair','Şair','Şiir hünerin gelişir'],['Hattat','Hattat','Hat hünerin gelişir'],['Müneccim','Müneccimbaşı','Kehanetler'],['Seyyah','Seyyah','Dünyayı anlatır'],['Musikişinas','Musikişinas','Musiki hünerin gelişir']];
 function unluScr(){const ned=(S.nedim||[]).filter(x=>x.alive);return{t:'Ünlüler ve nedimler',note:'Devrin ünlü isimleriyle tanış; nedimin olurlarsa onlarla görüşmeye devam edebilirsin.',items:[
  ...(ned.length?[{sec:'Nedimlerin'},...ned.map(x=>({t:x.name,s:x.unv+' · '+x.hy+mini(x.rel),av:pav(x),go:personScr(x)}))]:[]),
  {sec:'Tanış'},...UNLU.filter(u=>!ned.some(x=>x.unv===u[1])).map(([k,u,s])=>A({k:'unlu',t:u+' ile tanış',s,fn:()=>{const x=person('e',R(30,65),'nedim');x.unv=u;x.name=(k==='Mimar'?'Mimar ':k==='Şair'?'':k==='Hekim'?'Hekim ':'')+x.name+(k==='Şair'?' Bâkî':k==='Hattat'?' Efendi':'');S.nedim=S.nedim||[];S.nedim.push(x);FX('hap+3');return`${u} ${x.name} saraya davet edildi ve nedimlerin arasına katıldı.`}}))]}}
@@ -77,26 +77,26 @@ XACTS.push(x=>{if(x.role!=='nedim'||!x.alive)return[];const k=x.unv;const a=[];
  if(k==='Şair')a.push(iact(x,'ns',{t:'Birlikte şiir yaz',f:'hu.siir+5 hap+3 xrel+4',r:`${x.name} ile bir gazel yazdınız.`}));
  if(k==='Hattat')a.push(iact(x,'nh',{t:'Hat dersi al',f:'hu.hat+6 xrel+3',r:`${x.name} kalemini nasıl tutacağını gösterdi.`}));
  if(k==='Musikişinas')a.push(iact(x,'nm',{t:'Fasıl yap',f:'hu.musiki+6 hap+4 xrel+3',r:'Fasıl sabaha kadar sürdü.'}));
- if(k==='Hekimbaşı')a.push(iact(x,'nk',{t:'Muayene ol',f:'hp+8 xrel+2',r:`${x.name} sana bir macun hazırladı.`}));
  if(k==='Müneccimbaşı')a.push(iact(x,'nn',{t:'Yıldızname baktır',fn:()=>{FX('xrel+3',{x:x.id});return chance(.5)?(FX('hap+5'),'"Önünde uzun ve şanlı yıllar var."'):(FX('hap-4'),'"Yıldızların karanlık; dikkatli ol."')}}));
  if(k==='Seyyah')a.push(iact(x,'ny',{t:'Seyahatlerini dinle',f:'sm+4 hap+2 xrel+3',r:`${x.name} sana Hint ve Habeş diyarını anlattı.`}));
  if(k==='Mimarbaşı')a.push(iact(x,'nr',{t:'Bir eser planı iste',fn:()=>{if(S.st.hz<15)return'Hazine bu iş için yetersiz.';FX('hz-15 halk+6 ulm+6 itb+4 xrel+4',{x:x.id});addBuild('Camii');return`${x.name} ucuz ama muhteşem bir camii yaptı.`}}));
  return a});
 
 /* Kanun tasarıları (BitLife "law review") */
+const lawOk=l=>!S.laws.includes(l.k)&&(!l.y0||S.year>=l.y0);
 const LAWS=[
- {k:'tutun',t:'Tütün yasağı',d:'Tütün içmek yasaklansın mı?',y:'ulm+5 halk-4',n:'halk+2',yr:'ulm+1 halk-1'},
- {k:'kahve',t:'Kahvehane yasağı',d:'Kahvehaneler kapatılsın mı?',y:'ulm+6 halk-6',n:'halk+3 ulm-2',yr:'halk-1'},
- {k:'kardes',t:'Nizam-ı âlem kanunu',d:'Tahta çıkan padişah kardeşlerini ortadan kaldırabilsin mi?',y:'yen+4 ulm-3 itb-3',n:'halk+3 itb+2'},
- {k:'ekber',t:'Ekberiyet usulü',d:'Taht, hanedanın en yaşlı erkeğine geçsin mi?',y:'ulm+4 itb+3',n:''},
- {k:'kilik',t:'Kılık kıyafet nizamnamesi',d:'Herkesin sınıfına göre giyinmesi zorunlu olsun mu?',y:'ulm+3 halk-3',n:'halk+2'},
+ {k:'tutun',y0:1610,t:'Tütün yasağı',d:'Tütün içmek yasaklansın mı?',y:'ulm+5 halk-4',n:'halk+2',yr:'ulm+1 halk-1'},
+ {k:'kahve',y0:1555,t:'Kahvehane yasağı',d:'Kahvehaneler kapatılsın mı?',y:'ulm+6 halk-6',n:'halk+3 ulm-2',yr:'halk-1'},
+ {k:'kardes',y0:1450,t:'Nizam-ı âlem kanunu',d:'Tahta çıkan padişah kardeşlerini ortadan kaldırabilsin mi?',y:'yen+4 ulm-3 itb-3',n:'halk+3 itb+2'},
+ {k:'ekber',y0:1610,t:'Ekberiyet usulü',d:'Taht, hanedanın en yaşlı erkeğine geçsin mi?',y:'ulm+4 itb+3',n:''},
+ {k:'kilik',y0:1560,t:'Kılık kıyafet nizamnamesi',d:'Herkesin sınıfına göre giyinmesi zorunlu olsun mu?',y:'ulm+3 halk-3',n:'halk+2'},
  {k:'lonca',t:'Lonca imtiyazları',d:'Esnaf loncalarına vergi muafiyeti verilsin mi?',y:'halk+6 hz-6',n:'hz+3 halk-2',yr:'hz-1 halk+1'},
- {k:'matbaa',t:'Matbaa izni',d:'Kitap basmak serbest olsun mu?',y:'sm+4 ulm-8',n:'ulm+4',yr:'sm+1'},
- {k:'devsirme',t:'Devşirmenin kaldırılması',d:'Ocağa Türk çocukları da alınsın mı?',y:'yen+6 ord-4 halk+3',n:'ord+2'},
+ {k:'matbaa',y0:1720,t:'Matbaa izni',d:'Kitap basmak serbest olsun mu?',y:'sm+4 ulm-8',n:'ulm+4',yr:'sm+1'},
+ {k:'devsirme',y0:1590,t:'Devşirmenin kaldırılması',d:'Ocağa Türk çocukları da alınsın mı?',y:'yen+6 ord-4 halk+3',n:'ord+2'},
  {k:'tagsis',t:'Akçenin ayarı',d:'Gümüş ayarı düşürülsün mü?',y:'hz+18 halk-8 yen-8',n:''},
- {k:'tımar',t:'İltizam usulü',d:'Vergiler iltizamla toplansın mı?',y:'hz+10 halk-5',n:'halk+2',yr:'hz+2 halk-1'},
- {k:'karantina',t:'Karantina',d:'Salgın zamanı şehir kapıları kapatılsın mı?',y:'hp+3 halk+2 hz-4',n:''},
- {k:'kanalB',t:'Süveyş kanalı projesi',d:'Kızıldeniz ile Akdeniz arasına kanal açılsın mı?',y:'hz-30 don+15 itb+8',n:''},
+ {k:'tımar',y0:1550,t:'İltizam usulü',d:'Vergiler iltizamla toplansın mı?',y:'hz+10 halk-5',n:'halk+2',yr:'hz+2 halk-1'},
+ {k:'karantina',y0:1830,t:'Karantina',d:'Salgın zamanı şehir kapıları kapatılsın mı?',y:'hp+3 halk+2 hz-4',n:''},
+ {k:'kanalB',y0:1560,t:'Süveyş kanalı projesi',d:'Kızıldeniz ile Akdeniz arasına kanal açılsın mı?',y:'hz-30 don+15 itb+8',n:''},
  {k:'gayri',t:'Gayrimüslimlere kilise onarım izni',d:'Kiliseler serbestçe onarılabilsin mi?',y:'halk+4 ulm-5 nrel+5',n:'ulm+3'},
  {k:'kadin',t:'Kadınların çarşıda ticareti',d:'Kadınlar çarşıda dükkân açabilsin mi?',y:'halk+3 hz+3 ulm-4',n:'ulm+2'}
 ];
@@ -116,7 +116,7 @@ XACTS.push(x=>{if(!isSultan()||!x.alive)return[];const a=[];
   a.push(iact(x,'eg',{t:'Eğitimiyle ilgilen',s:'Zekâsı artar',dis:x.age<5,fn:()=>{x.sm=cl((x.sm||40)+R(3,7));FX('xrel+3',{x:x.id});DL.push([x.name+' zekâ','+']);return`${x.name}'in hocalarıyla görüştün.`}}));
   a.push(iact(x,'cz',{t:'Cezalandır',s:'Terbiye eder · yakınlık düşer',dis:x.age<5,fn:()=>{x.sm=cl((x.sm||40)+2);FX('xrel-10',{x:x.id});return`${x.name}'i bir hafta odasına kapattın.`}}));
   if(x.sex==='e'&&x.age>=14&&!x.kafes){
-   if(!x.sancak)a.push({t:'Sancağa gönder',s:'Tecrübe kazanır',go:()=>({t:'Sancak seç',items:SANCAK.map(s=>({t:s,s:NEAR[s]>9?'İstanbul\'a yakın · veliahtlık işareti':'Uzak sancak',fn:()=>{x.sancak=s;FX('xrel+8',{x:x.id});pop();return`Şehzade ${x.name} ${s} sancağına gönderildi.`}}))})});
+   if(!x.sancak)a.push({t:'Sancağa gönder',s:'Tecrübe kazanır',go:()=>({t:'Sancak seç',items:sancaklar().map(s=>({t:s,s:sancakNear(s)>9?'İstanbul\'a yakın · veliahtlık işareti':'Uzak sancak',fn:()=>{x.sancak=s;FX('xrel+8',{x:x.id});pop();return`Şehzade ${x.name} ${s} sancağına gönderildi.`}}))})});
    if(S.veliaht!==x.id)a.push({t:'Veliaht ilan et',s:'Öldüğünde tahta o geçer',fn:()=>{S.veliaht=x.id;FX('xrel+15 yen+2',{x:x.id});return`Şehzade ${x.name} veliaht ilan edildi.`}});
    a.push(iact(x,'kf',{t:'Kafes\'e kapat',fn:()=>{x.kafes=1;if(S.veliaht===x.id)S.veliaht=null;FX('xrel-30',{x:x.id});return`Şehzade ${x.name} Kafes'e kapatıldı.`}}))}
   if(x.sex==='k'&&x.age>=14&&!x.wed)a.push({t:'Evlendir',s:'Damat seç',fn:()=>{S.q.push({id:'kizEvlilik',d:{dk:x.id}});return null}})}

@@ -21,27 +21,29 @@ const OPT={
  tr:{icon:k=>svgI({Rastgele:'dice',Cesur:'sword','Âlim':'book','Şair':'feather','Hırslı':'crown','Cömert':'coin',Sofu:'moon',Kurnaz:'eye'}[k])}};
 const STEPS=[
  {k:'nm',t:'Adın',q:'Sana ne ad koysunlar?'},
+ {k:'era',t:'Dönem',q:'Hangi çağda doğacaksın?'},
  {k:'sehir',t:'Doğum yeri',q:'Hangi sarayda dünyaya geleceksin?'},
  {k:'anne',t:'Annen',q:'Annen kim olacak?'},
  {k:'sira',t:'Doğum sırası',q:'Kaçıncı şehzade olacaksın?'},
- {k:'era',t:'Dönem',q:'Hangi çağda doğacaksın?'},
  {k:'tr',t:'Huy',q:'Nasıl bir insan olacaksın?'},
  {k:'pts',t:'Kader',q:'Kaderine 12 puan dağıt ve zorluğu seç.'},
  {k:'ferman',t:'Ferman',q:'Kader defterin mühürlenmeye hazır.'}];
 const left=()=>POOL-Object.values(CR.pts).reduce((a,b)=>a+b,0);
 const nmShown=()=>CR.nm.trim()||'Adsız şehzade';
-const sumLine=()=>`${nmShown()} · ${CR.sehir} · ${ERA[CR.era].y} · ${CR.tr}`;
-function optCards(key,obj,desc){return`<div class="wzg">${Object.keys(obj).map(k=>`<button class="wzo${CR[key]===k?' on':''}" data-k="${key}" data-v="${esc(k)}"><span class="emb">${OPT[key].icon(k)}</span><span class="wt"><b>${esc((obj[k]&&obj[k].t)||k)}</b><small>${esc(desc(obj[k],k))}</small></span></button>`).join('')}</div>`}
+const sumLine=()=>`${nmShown()} · ${ERA[CR.era].y} · ${CR.sehir} · ${CR.tr}`;
+function optCards(key,obj,desc,off){return`<div class="wzg">${Object.keys(obj).map(k=>{const no=off&&off(obj[k],k);return`<button class="wzo${CR[key]===k?' on':''}${no?' off':''}" data-k="${key}" data-v="${esc(k)}" ${no?'disabled':''}><span class="emb">${OPT[key].icon(k)}</span><span class="wt"><b>${esc((obj[k]&&obj[k].t)||k)}</b><small>${esc(no||desc(obj[k],k))}</small></span></button>`}).join('')}</div>`}
+const eraY=()=>ERA[CR.era].y;
+function fixCity(){if(SEHIR[CR.sehir].y0>eraY())CR.sehir='Bursa'}
 function stepBody(i){const s=STEPS[i];
  if(s.k==='nm'){if(!CR.sug)CR.sug=shuffle(MN).slice(0,8);return`<div class="wzname"><div class="wzav">${face({sex:'e',age:20,bg:'#2e6b3a'})}</div><div class="nmrow"><input id="nmIn" maxlength="16" placeholder="Boş bırakırsan rastgele" value="${esc(CR.nm)}" autocomplete="off" enterkeyhint="next"><button class="dice" id="dice" aria-label="Rastgele ad">${svgI('dice')}</button></div><div class="sugs">${CR.sug.map(n=>`<button class="sug${CR.nm===n?' on':''}" data-nm="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`}
- if(s.k==='sehir')return optCards('sehir',SEHIR,o=>o.d);
+ if(s.k==='sehir'){fixCity();return optCards('sehir',SEHIR,o=>o.d,o=>o.y0>eraY()?`Osmanlı'ya ${o.y0} yılında geçer`:'')}
  if(s.k==='anne')return optCards('anne',ANNE,o=>o.d);
  if(s.k==='sira')return optCards('sira',SIRA,o=>o.d);
  if(s.k==='era')return optCards('era',ERA,o=>o.t+' · '+o.d);
  if(s.k==='tr'){const o={Rastgele:{}};STARTTR.forEach(t=>o[t]={});return optCards('tr',o,(x,k)=>k==='Rastgele'?'Kader seçsin':TR[k])}
  if(s.k==='pts'){const L=left();return`<div class="wzpts"><div class="pool"><b>${L}</b><span>puan kaldı</span></div>${[['hp','Sağlık'],['hap','Mutluluk'],['sm','Zekâ'],['ch','Karizma']].map(([k,l])=>`<div class="pt"><span>${l}</span><button data-pt="${k}" data-d="-1" aria-label="${l} azalt" ${CR.pts[k]<=0?'disabled':''}>−</button><i><em style="width:${CR.pts[k]/6*100}%"></em></i><button data-pt="${k}" data-d="1" aria-label="${l} artır" ${L<=0||CR.pts[k]>=6?'disabled':''}>+</button><b>+${CR.pts[k]*3}</b></div>`).join('')}
   <h3 class="wzh">Zorluk</h3><div class="seg">${Object.keys(DIFF).map(k=>`<button class="${CR.df===k?'on':''}" data-k="df" data-v="${k}">${DIFF[k][0]}<small>${DIFF[k][2]}</small></button>`).join('')}</div></div>`}
- const rows=[['Ad',nmShown(),0],['Doğum yeri',CR.sehir+' Sarayı',1],['Annen',CR.anne,2],['Doğum sırası',CR.sira,3],['Dönem',ERA[CR.era].t+' · '+ERA[CR.era].y,4],['Huy',CR.tr,5],['Kader',Object.entries(CR.pts).filter(x=>x[1]).map(([k,v])=>({hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma'}[k])+' +'+v*3).join(', ')||'Dağıtılmadı',6],['Zorluk',DIFF[CR.df][0],6]];
+ const rows=[['Ad',nmShown(),0],['Dönem',ERA[CR.era].t+' · '+ERA[CR.era].y,1],['Doğum yeri',CR.sehir+' Sarayı',2],['Annen',CR.anne,3],['Doğum sırası',CR.sira,4],['Huy',CR.tr,5],['Kader',Object.entries(CR.pts).filter(x=>x[1]).map(([k,v])=>({hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma'}[k])+' +'+v*3).join(', ')||'Dağıtılmadı',6],['Zorluk',DIFF[CR.df][0],6]];
  return`<div class="ferman"><div class="fhead"><span class="tugra">${svgI('crown')}</span><b>Kader Defteri</b><small>${ERA[CR.era].y} · Saray-ı Hümâyun</small></div><p class="fintro">İşbu defterde kaydı olan şehzadenin kaderi şöyle yazılmıştır:</p>${rows.map(([a,b,j])=>`<button class="frow" data-go="${j}"><span>${a}</span><b>${esc(b)}</b><i class="chev"></i></button>`).join('')}<div class="seal">${svgI('star')}</div></div>`}
 function showStart(){const st=$('start');const i=CR.step;
  if(i<0){const has=!!loadSave();
@@ -65,7 +67,7 @@ function showStart(){const st=$('start');const i=CR.step;
 function go(d){CR.dir=d;CR.step=Math.max(-1,Math.min(STEPS.length-1,CR.step+d));tap();showStart()}
 function goTo(j){CR.dir=j>=CR.step?1:-1;CR.step=j;tap();showStart()}
 $('start').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.k){tap();CR[b.dataset.k]=b.dataset.v;$('start').querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle('on',x===b));const s=$('start').querySelector('.wzsum');if(s)s.textContent=sumLine();
+ if(b.dataset.k){tap();CR[b.dataset.k]=b.dataset.v;if(b.dataset.k==='era')fixCity();$('start').querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle('on',x===b));const s=$('start').querySelector('.wzsum');if(s)s.textContent=sumLine();
   if(b.classList.contains('wzo')){const at=CR.step;setTimeout(()=>{if(CR.step===at&&CR.step<STEPS.length-1)go(1)},280)}return}
  if(b.dataset.pt){const k=b.dataset.pt,d=+b.dataset.d;if(d>0&&left()<=0)return;CR.pts[k]=Math.max(0,Math.min(6,CR.pts[k]+d));tap();CR.dir=0;showStart();return}
  if(b.dataset.nm){tap();CR.nm=b.dataset.nm;$('nmIn').value=CR.nm;$('start').querySelectorAll('.sug').forEach(x=>x.classList.toggle('on',x===b));$('start').querySelector('.wzsum').textContent=sumLine();return}

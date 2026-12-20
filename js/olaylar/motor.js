@@ -22,6 +22,7 @@ function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===nul
 function eligible(e){const p=S.p,ph=PH[p.phase];
  if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;if(p.age<e.a0||p.age>e.a1)return false;
  if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&S.year-S.seen[e.id]<7)return false;
+ const yy=YIL[e.id];if(yy&&(!inYears(yy[0],yy[1])||(yy[2]&&!S.istanbul)))return false;
  if(e.x.c&&!e.x.c(S))return false;return true}
 function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;return true}return false}
 function rollEvents(n){const pool=shuffle(Object.values(EVM).filter(eligible));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}

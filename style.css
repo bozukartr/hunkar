@@ -194,6 +194,7 @@ button:active{transform:scale(.97)}
 .emb{width:42px;height:42px;border-radius:50%;border:2px solid #e8c45c;color:#e8c45c;display:grid;place-items:center;flex:none;background:#ffffff0d;transition:.2s}
 .emb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .emb i{font:700 16px Philosopher,serif;font-style:normal}.emb i.y{font-size:12.5px}
+.wzo.off{opacity:.38}
 .wzo.on{background:#fff;color:var(--cob);border-color:#e8c45c;animation:pick .35s cubic-bezier(.2,1.5,.4,1)}
 .wzo.on .wt small{opacity:1;color:#4a5578}
 .wzo.on .emb{background:#e8c45c;color:#2a1d04}

@@ -10,7 +10,7 @@ function relRole(x){const pad=isSultan();
  if(S.sibs.includes(x))return(x.sex==='e'?'Kardeşin':'Kız kardeşin')+({sultan:' · Padişah',kafes:' · Kafes\'te',surgun:' · Sürgünde',sancak:' · Sancakta'}[x.status]||'');
  if(S.harem.includes(x))return x.gone?'Eski Saray\'da':(x.gozde?'Gözde · ':'')+(x.nikah?'Nikâhlı haseki':'Haseki');
  if(S.kids.includes(x))return(x.sex==='e'?'Şehzade oğlun':'Kızın')+(S.veliaht===x.id?' · veliaht':'')+(x.kafes?' · Kafes\'te':x.sancak?' · '+x.sancak:'')+(x.wed?' · evli':'');
- return{hoca:'Hocan',arkadas:'Enderun arkadaşın',bey:x.unv||'Sancak beyi',nedim:x.unv||'Nedimin'}[x.role]||''}
+ return{hekim:x.unv||'Hekimin',hoca:'Hocan',arkadas:edu()+' arkadaşın',bey:x.unv||'Sancak beyi',nedim:x.unv||'Nedimin'}[x.role]||''}
 const isFam=x=>x===S.father||x===S.mother||S.sibs.includes(x)||S.kids.includes(x);
 function profileCard(x){const h=NHUY[x.hy]||{};const a=x.at||{};
  return`<div class="pc"><span class="pcav">${pav(x)}</span><div><h3>${esc(x.name)}</h3><p>${esc(relRole(x))} · ${x.age} yaşında${x.hy?' · '+esc(x.hy):''}</p>${mini(x.rel)}<small>Yakınlık ${x.rel} · ${relWord(x.rel*2-100)}</small></div></div>
@@ -21,7 +21,7 @@ function personScr(x){return()=>{const p=S.p,age=p.age,h=NHUY[x.hy]||{il:1,hk:1,
  it.push({sec:'Etkileşim'});
  it.push(iact(x,'soh',{t:'Sohbet et',s:'Konu seç',ic:'S',icc:'var(--tur)',fn:()=>{push(()=>({t:'Sohbet konusu',items:KONU.map(kn=>({t:kn[0].toUpperCase()+kn.slice(1),fn:()=>{S.done[x.id+':soh']=1;pop();FX(h.k.includes(kn)?`xrel+${R(8,14)} hap+3`:chance(.75)?`xrel+${R(2,5)} sm+1`:'xrel-2',{x:x.id});return h.k.includes(kn)?`${x.name} ${kn} konusunu çok seviyormuş; saatlerce konuştunuz.`:chance(.5)?`${x.name} ile ${kn} üzerine sohbet ettin.`:`${kn} konusu ${x.name}'i pek sarmadı.`}}))}));return undefined}}));
  it.push(iact(x,'ilt',{t:'İltifat et',ic:'İ',icc:'var(--tur)',fn:()=>{const ok=chance(Math.min(.95,(.45+p.ch/250+x.rel/400)*h.il));if(ok){FX(`xrel+${Math.round(R(5,10)*h.il)}`,{x:x.id});return`${x.name}'e ${pick(['zekâsını','cesaretini','zarafetini','sadakatini','güzel sözlerini'])} övdün; yüzü aydınlandı.`}FX('xrel-3',{x:x.id});return`${x.name} iltifatını dalkavukluk saydı.`}}));
- it.push(iact(x,'vak',{t:'Vakit geçir',ic:'V',icc:'var(--tur)',fn:()=>{FX(`xrel+${R(4,9)} hap+2`,{x:x.id});return`${x.name} ile ${pick(['bahçede yürüdünüz','çay içip sohbet ettiniz','Boğaz\'ı seyrettiniz','birlikte yemek yediniz'])}.`}}));
+ it.push(iact(x,'vak',{t:'Vakit geçir',ic:'V',icc:'var(--tur)',fn:()=>{FX(`xrel+${R(4,9)} hap+2`,{x:x.id});return`${x.name} ile ${pick(['bahçede yürüdünüz','çay içip sohbet ettiniz',(isIst()?'Boğaz\'ı seyrettiniz':'gün batımını seyrettiniz'),'birlikte yemek yediniz'])}.`}}));
  if(age>=6)it.push({t:'Birlikte bir şey yap',s:'Av, satranç, okçuluk...',ic:'B',icc:'var(--tur)',go:()=>togetherScr(x)});
  it.push({t:'Hediye ver',s:'Hediye seç',ic:'H',icc:'var(--gold)',dis:S.done[x.id+':hed'],e:S.done[x.id+':hed']?'bu yıl yapıldı':'',go:()=>giftScr(x)});
  if(isFam(x)&&age<16||x===S.mother||S.harem.includes(x)||S.kids.includes(x))it.push(iact(x,'sar',{t:'Sarıl',ic:'♡',icc:'var(--red)',fn:()=>{FX(`xrel+${R(5,9)} hap+3`,{x:x.id});return`${x.name}'e sıkıca sarıldın.`}}));
@@ -52,7 +52,7 @@ function npcYear(){const pool=shuffle(PEOPLE().filter(x=>x&&x.alive&&!x.gone&&x.
   const ty=good?pick(['hediye','davet','sir','nasihat','yardim','dert','para']):pick(['hakaret','iftira','para','dert','kavga']);S.q.push({id:'npc',d:{x:x.id,ty}});n++}}}
 SP.npc={cat:'Kişiler',t:d=>{const x=byId(d.x)||{name:'?'};return{
  hediye:`${x.name} sana bir hediye getirdi: ${pick(['işlemeli bir mendil','gümüş bir hokka','bir divan-ı şiir','yeşim bir yüzük'])}.`,
- davet:`${x.name} seni ${pick(['ava','satranç oynamaya','bir musiki meclisine','Kâğıthane\'de gezintiye'])} davet ediyor.`,
+ davet:`${x.name} seni ${pick(['ava','satranç oynamaya','bir musiki meclisine',kirG()])} davet ediyor.`,
  sir:`${x.name} kulağına eğildi: "Sana bir sır vereceğim, kimseye söyleme..."`,
  nasihat:`${x.name} seninle baş başa konuşmak, sana bir nasihatte bulunmak istiyor.`,
  yardim:`${x.name} bir derde düşmüş; senden yardım istiyor.`,

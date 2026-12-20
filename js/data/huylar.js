@@ -14,7 +14,7 @@ const TR={
 };
 const STARTTR=['Cesur','Âlim','Şair','Hırslı','Cömert','Sofu','Kurnaz'];
 const DIFF={kolay:['Kolay',.7,'Kayıplar hafif'],normal:['Normal',1,'Dengeli'],zor:['Zor',1.35,'Kayıplar ağır']};
-const K={hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma',itb:'İtibar',akce:'Akçe',destek:'Destek',not:'Enderun notu',hz:'Hazine',ord:'Ordu',don:'Donanma',halk:'Halk',yen:'Yeniçeri',ulm:'Ulema',frel:'Baban',mrel:'Annen',vsad:'Sadrazam',vyet:'Sadrazam ehliyeti',eyalet:'Eyalet'};
+const K={hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma',itb:'İtibar',akce:'Akçe',destek:'Destek',not:'Ders notu',hz:'Hazine',ord:'Ordu',don:'Donanma',halk:'Halk',yen:'Yeniçeri',ulm:'Ulema',frel:'Baban',mrel:'Annen',vsad:'Sadrazam',vyet:'Sadrazam ehliyeti',eyalet:'Eyalet'};
 const HU={kilic:'Kılıç',ok:'Okçuluk',hat:'Hat',siir:'Şiir',musiki:'Musiki',kuyum:'Kuyumculuk'};
 /* NPC huyları: sevdiği konular, iltifata/hakarete tepki, sır saklama */
 const NHUY={
@@ -34,7 +34,7 @@ const UNVAN=[
  {t:'Hünkâr',d:'Halkın sevdiği hitap',need:()=>true,f:'halk+2'},
  {t:'Padişah-ı Âlem',d:'Kudretini hatırlatır · ordu sever',need:s=>s.prov.length>=16,f:'yen+3 itb+2'},
  {t:'Gazi',d:'En az bir zafer gerekir',need:s=>s.f.zafer>=1,f:'yen+5 ord+2'},
- {t:'Kayser-i Rûm',d:'Roma\'nın varisi · Rumeli\'de 16+ eyalet',need:s=>s.prov.length>=18,f:'itb+5 ulm-2'},
+ {t:'Kayser-i Rûm',d:'Roma\'nın varisi · İstanbul elinde ve 18+ eyalet',need:s=>s.istanbul&&s.prov.length>=18,f:'itb+5 ulm-2'},
  {t:'Hâkânü\'l-Berreyn',d:'İki karanın ve iki denizin hâkimi · donanma 60+',need:s=>s.st.don>=60,f:'don+3 itb+3'},
  {t:'Halife',d:'Ulema 70+ ve Mısır elinde',need:s=>s.st.ulm>=70&&s.prov.some(p=>p.n==='Mısır'),f:'ulm+8 itb+6'}
 ];

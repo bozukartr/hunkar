@@ -21,6 +21,6 @@ const ITEMS=[
  {k:'kedi',c:'Hayvanlar',t:'Van kedisi',p:10,s:'Her yıl biraz mutluluk',f:'hap+4',y:'hap+1'},
  {k:'aslan',c:'Hayvanlar',t:'Aslan yavrusu',p:200,s:'Herkes konuşur · biraz tehlikeli',f:'ch+6 itb+4'},
  {k:'kosk',c:'Köşkler',t:'Bahçeli köşk',p:180,s:'Mutluluk +6, her yıl +1',f:'hap+6',y:'hap+1'},
- {k:'kasir',c:'Köşkler',t:'Boğaz\'da kasır',p:320,s:'Mutluluk +10, her yıl +2',f:'hap+10',y:'hap+2'}
+ {k:'kasir',y0:1453,c:'Köşkler',t:'Boğaz\'da kasır',p:320,s:'Mutluluk +10, her yıl +2',f:'hap+10',y:'hap+2'}
 ];
 const HEDIYE=[{t:'Mendil',p:5,r:3},{t:'İpek kumaş',p:15,r:7},{t:'Gümüş tepsi',p:30,r:11},{t:'Altın bilezik',p:60,r:16},{t:'Mücevher kutusu',p:120,r:24}];

@@ -23,7 +23,7 @@ EVS.push(
  ['Ustayı ödüllendir','ch+2 akce-5','Saray mutfağı sana hayran.']]],
 ['hekim','*',40,99,'Sağlık','Hekimbaşı, yüzünde ve gözlerinde bir hastalık alameti gördüğünü söylüyor.',[
  ['Tedaviye başla','hp+6 hap-2','Acı şuruplar içtin ama kendini daha iyi hissediyorsun.'],
- ['Başka hekime danış','akce-15','İkinci hekim hiçbir şey olmadığını söyledi.','hp','hp-6','Vakit kaybettin; hastalık ilerledi.'],
+ ['Başka bir hassa hekimine danış','','İkinci hekim hiçbir şey olmadığını söyledi.','hp','hp-6','Vakit kaybettin; hastalık ilerledi.'],
  ['Önemseme','hp-7','Bir süre sonra yorgunluk başladı.']]],
 ['deprem','*',10,99,'Halk','Şiddetli bir deprem oldu; sarayın kubbelerinden biri çatladı.',[
  ['Bahçede çadır kurdur','hap-2','Günlerce çadırda kaldın.'],
