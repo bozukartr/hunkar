@@ -1,5 +1,14 @@
 /* Ortak 24 birimlik çizimler. Renkleri, kullanıldıkları yüzeyden alırlar. */
 const motifs={
+ yearPlus:'M14 21H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M7 2v4m10-4v4M3 9h18M18 15v7m-3.5-3.5h7M7 13h1m3 0h1m-5 4h1',
+ calendar:'M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM7 2v4m10-4v4M3 10h18',
+ hourglass:'M5 3h14M5 21h14M7 3v3q0 3 5 6-5 3-5 6v3M17 3v3q0 3-5 6 5 3 5 6v3M9 18h6',
+ marker:'M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ person:'M16.5 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1Z',
+ skill:'M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10ZM19 2v5m-2.5-2.5h5M5 17v5m-2.5-2.5h5',
+ cradle:'M2 10h20a10 8 0 0 1-20 0ZM3 10a8 8 0 0 1 8-8v8M8 18l-2 3m10-3 2 3M4 21h16',
+ smile:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM8 14q4 5 8 0M8.5 9h.1m6.8 0h.1',
+ alert:'M12 5v9m0 4v.5',
  palace:'M2 21h20M3 21V10l2-4 2 4v11m10 0V10l2-4 2 4v11M3 12h4m10 0h4M7 13h10C17 8 12 8 12 5c0 3-5 3-5 8Zm3 8v-4l2-2 2 2v4M12 5V2',
  chest:'M3 11V8q0-4 4-4h10q4 0 4 4v3M2 11h20v9H2zM6 5v6m12-6v6M10 11v4h4v-4M6 16v4m12-4v4',
  kin:'M3 21v-2q0-5 6-5t6 5v2M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8M5 7h8m2-1a3.5 3.5 0 1 1 1 7m1 2q5 0 5 5',
