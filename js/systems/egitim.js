@@ -1,5 +1,5 @@
 /* egitim.js — bebeklik ve Enderun (6–13): dersler, not, hocalar, arkadaşlar, mezuniyet */
-function bebekScr(){const p=S.p;return{t:'Bebeklik',note:`Henüz çok küçüksün. Yaş butonuyla büyü; 6 yaşında ${edu()} başlar.`,items:[
+function bebekScr(){const p=S.p;return{t:'Bebeklik',note:`Henüz çok küçüksün. Takvimle büyü; 6 yaşında ${edu()} başlar.`,items:[
  A({k:'agla',t:'Ağla',s:'Annen koşar gelir',fn:()=>{FX('mrel+3 hap-1');return'Avazın çıktığı kadar ağladın; annen hemen kucağına aldı.'}}),
  A({k:'gul',t:'Gülücük dağıt',s:'Herkes bayılır',fn:()=>{FX('hap+3 ch+1');return'Dadılara gülücük dağıttın; harem seni konuşuyor.'}}),
  A({k:'emek',t:'Emekle, keşfe çık',dis:p.age<1,fn:()=>{if(chance(.85)){FX('hp+2 sm+1');return'Saray koridorlarını emekleyerek keşfettin.'}FX('hp-4');return'Merdivenden yuvarlandın; dadın çok korktu.'}}),

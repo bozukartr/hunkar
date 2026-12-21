@@ -49,22 +49,23 @@ function insaatBaslat(d){
  S.yapiNo=no;
  const isim=yapiAdi(d);
  const ev={k:'yapi_'+no,c:'Köşkler',t:isim,p,oran,bakim,ikamet,arsa:d.arsa,oda:d.oda,
-  s:ARSA[d.arsa][0]+' · '+d.oda+' oda',plan:{...d,ek:d.ek.slice()},bas:S.year,teslim:S.year+yil,odenen:toplam,itb};
+  s:ARSA[d.arsa][0]+' · '+d.oda+' oda',plan:{...d,ek:d.ek.slice()},bas:S.year,ay:gecenAy(),teslim:S.year+yil,odenen:toplam,itb};
  S.santiye=ev;
  delete S.taslak;
  S.p.akce-=toplam;
  DL.push(['Kese','−'+fA(toplam,1)]);
- return isim+' için temel atıldı. Teslim yılı '+ev.teslim+'.';
+ return isim+' için temel atıldı. Teslim tarihi '+tarihMetni(ev.teslim,ev.ay)+'.';
 }
+const insaatKalan=ev=>kalanAy(ev.teslim,ev.ay);
 function insaatAsama(ev){
- const oran=(S.year-ev.bas)/(ev.teslim-ev.bas);
+ const oran=1-insaatKalan(ev)/((ev.teslim-ev.bas)*12);
  return ['Temel ve istinat','Duvarlar ve taşıyıcılar','Çatı ve doğrama','Bezeme ve bahçe'][Math.max(0,Math.min(3,Math.floor(oran*4)))];
 }
 function insaatYil(){
  const ev=S.santiye;
  if(!ev)return;
- if(S.year<ev.teslim){
-  L(ev.t+' · '+insaatAsama(ev)+'. Teslime '+(ev.teslim-S.year)+' yıl kaldı.');
+ if(insaatKalan(ev)>0){
+  L(ev.t+' · '+insaatAsama(ev)+'. Teslime '+aySure(insaatKalan(ev))+' kaldı.');
   return;
  }
  (S.konutlar??={})[ev.k]=ev;

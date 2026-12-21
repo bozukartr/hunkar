@@ -66,7 +66,7 @@ function mulkScr(e={}){
  const giris=[];
  if(ev){
   const aktif=S.santiye;
-  giris.push({t:aktif?aktif.t:'Özel yapı yaptır',s:aktif?`${insaatAsama(aktif)} · ${aktif.teslim-S.year} yıl kaldı`:S.taslak?'Taslağa dön · '+esc(yapiAdi(S.taslak)):'Köşk, yalı veya saray tasarla',ic:'palace',icc:'#a67528',go:aktif?santiyeScr:mimarScr});
+  giris.push({t:aktif?aktif.t:'Özel yapı yaptır',s:aktif?`${insaatAsama(aktif)} · ${aySure(insaatKalan(aktif))} kaldı`:S.taslak?'Taslağa dön · '+esc(yapiAdi(S.taslak)):'Köşk, yalı veya saray tasarla',ic:'palace',icc:'#a67528',go:aktif?santiyeScr:mimarScr});
   const evler=own.filter(konutMu);
   if(evler.length)giris.push({t:'Konutlarım',s:S.ikamet?'İkamet · '+esc(esAd(S.ikamet)):'Taşın, kiraya ver veya onar',ic:'chest',e:evler.length,go:()=>({t:'Konutlarım',items:S.own.map(itm).filter(i=>i&&konutMu(i)).map(sahipSatir)})});
  }

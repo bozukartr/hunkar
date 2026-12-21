@@ -12,7 +12,7 @@ function economy(){const st=S.st,o=S.of,p=S.p;
  OFF.forEach(([k])=>o[k].sad=cl(o[k].sad-R(0,2)));
  DL=[];S.laws.forEach(k=>{const l=law(k);if(l&&l.yr)FX(l.yr,{pv:pick(S.prov).n,n:R(0,S.nat.length-1)})});DL=[];
  if(st.ha<0){S.f.borc++;FX('yen-4');L(`Hazine ${fA(-st.ha)} borçta; yeniçeri ulufeleri gecikti.`,'b')}
- sonucYil();beyYil();haracYil();
+ fermanSonuclari();beyYil();haracYil();
  const hot=S.prov.filter(v=>v.u>80);if(hot.length&&chance(.35))S.q.push({id:'eyaletIsyan',d:{pv:pick(hot).n}});
  natYear();naibYear();
  if(st.yen<18&&p.itb<70&&chance(.75))S.q.unshift({id:'isyanYen'});else if(st.halk<15&&chance(.75))S.q.unshift({id:'celali'});

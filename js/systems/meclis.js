@@ -2,7 +2,13 @@
  Veriler: js/data/kanunlar.js (LAWS) ve js/data/fermanlar.js (FERMAN). */
 const FER_YIL=3;
 const ferKalan=()=>FER_YIL-(S.done.ferSay||0);
-const ferOk=x=>inYears(x.y0,x.y1)&&(!x.ist||S.istanbul)&&!((S.fcd||{})[x.k]>S.year);
+// Eski kayıtlarda bekleme tarihi yalnızca yıl olarak tutuluyordu.
+function ferTarih(x){
+ const v=S.fcd?.[x.k];
+ return typeof v==='number'?{y:v,ay:0}:v
+}
+function ferBekliyor(x){const v=ferTarih(x);return !!v&&kalanAy(v.y,v.ay)>0}
+const ferOk=x=>inYears(x.y0,x.y1)&&(!x.ist||S.istanbul)&&!ferBekliyor(x);
 /* bu yılın ferman hedefleri: en huzursuz eyalet ve ilişkisi en uygun yabancı devlet */
 function ferD(){if(S.ferD&&S.ferD.y===S.year&&S.prov.some(v=>v.n===S.ferD.pv))return S.ferD;
  const pv=S.prov.slice().sort((a,b)=>b.u-a.u)[R(0,Math.min(2,S.prov.length-1))];
@@ -18,11 +24,11 @@ function ferYeter(x){const c=fxMasraf(x.f);if(c.hz&&S.st.hz<c.hz)return'Hazine y
 /* fermanı uygular; arz cevabı yıllık sayıdan düşmez */
 function ferUygula(x,d,arz){d=d||ferD();S.fcd=S.fcd||{};
  let txt;if(x.fn){txt=x.fn(d);if(txt==null)return'Ferman uygulanamadı.'}else{FX(x.f,d);txt=T(pick(x.r),d)}
- if(!arz)S.done.ferSay=(S.done.ferSay||0)+1;S.fcd[x.k]=S.year+(x.cd||3);S.f.ferman=(S.f.ferman||0)+1;
+ if(!arz)S.done.ferSay=(S.done.ferSay||0)+1;S.fcd[x.k]={y:S.year+(x.cd||3),ay:gecenAy()};S.f.ferman=(S.f.ferman||0)+1;
  if(x.risk&&chance(x.risk[0])){FX(x.risk[1],d);txt+=' '+T(x.risk[2],d)}
- if(x.son){(S.sonuc=S.sonuc||[]).push({y:S.year+x.son[0],p:x.son[1],f:x.son[2],t:x.son[3],d:{pv:d.pv,n:d.n}})}
+ if(x.son){(S.sonuc=S.sonuc||[]).push({y:S.year+x.son[0],ay:gecenAy(),p:x.son[1],f:x.son[2],t:x.son[3],d:{pv:d.pv,n:d.n}})}
  return txt}
-function sonucYil(){if(!S.sonuc||!S.sonuc.length)return;S.sonuc=S.sonuc.filter(o=>{if(o.y>S.year)return true;
+function fermanSonuclari(){if(!S.sonuc||!S.sonuc.length)return;S.sonuc=S.sonuc.filter(o=>{if(kalanAy(o.y,o.ay)>0)return true;
  if(chance(o.p)){DL=[];FX(o.f,o.d);L(T(o.t,o.d),'g',DL.slice())}return false})}
 
 function fermanScr(e){const d=ferD(),kal=ferKalan(),seg=(e&&e.seg)||FCAT[0];
@@ -33,7 +39,7 @@ function fermanScr(e){const d=ferD(),kal=ferKalan(),seg=(e&&e.seg)||FCAT[0];
   items:[{sec:seg+(seg==='Vezirlere'?' buyruk':'')},...(list.length?list.map(x=>{const why=ferYeter(x);return{t:T(x.t,d),ic:FICO[x.c],icc:'var(--cob)',nb:1,
    s:T(x.s,d)+(x.f?'<br><span class="fx">'+esc(fxOzet(x.f,d))+'</span>':'')+(why?' · <b>'+why+'</b>':'')+(x.risk?' · <i>riskli</i>':''),
    dis:kal<=0||!!why,fn:()=>ferUygula(x,d)}}):[{t:'Bu dönemde bu alanda verilebilecek ferman yok'}]),
-   ...((S.fcd&&FERMAN.some(x=>x.c===seg&&S.fcd[x.k]>S.year))?[{sec:'Yakında yeniden verilebilir'},...FERMAN.filter(x=>x.c===seg&&S.fcd[x.k]>S.year).map(x=>({t:T(x.t,d),s:`${S.fcd[x.k]} yılında`,ic:FICO[x.c],icc:'var(--line)'}))]:[])]}}
+   ...((S.fcd&&FERMAN.some(x=>x.c===seg&&ferBekliyor(x)))?[{sec:'Yakında yeniden verilebilir'},...FERMAN.filter(x=>x.c===seg&&ferBekliyor(x)).map(x=>({t:T(x.t,d),s:tarihMetni(ferTarih(x).y,ferTarih(x).ay),ic:FICO[x.c],icc:'var(--line)'}))]:[])]}}
 
 /* ---------- Kanunlar ---------- */
 function lawOzet(l){const a=[];if(l.y)a.push('Hemen: '+fxOzet(l.y));if(l.yr)a.push('Her yıl: '+fxOzet(l.yr));if(l.gel)a.push(`Devlet geliri ${l.gel>0?'+':'−'}%${Math.abs(l.gel)}`);if(l.gid)a.push(`Giderler ${l.gid>0?'+':'−'}%${Math.abs(l.gid)}`);return a.join(' · ')}

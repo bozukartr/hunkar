@@ -25,3 +25,21 @@ function title(){const p=S.p;return p.phase==='padisah'?(p.unvan==='Han'?`Sultan
 function role(){const p=S.p;return{bebek:'Bebek',cocuk:eduL(),sancak:p.sancak+' sancakbeyi',padisah:`${p.reign}. saltanat yılı`+(S.naib&&!S.naib.bitti?' · naibli':''),kafes:'Kafes\'te',surgun:'Sürgünde'}[p.phase]||''}
 /* olay kayıtları: olaylar/*.js EVS'ye ekler, sistemler SP'ye özel olay ekler, kişi menülerine XACTS ile eylem eklenir */
 const EVS=[],SP={},XACTS=[];
+
+/* Ocak = 0. Eski v3 kayıtları yıl başından devam eder. */
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const adimAy=()=>[3,4].includes(SET.adim)?SET.adim:12;
+const adimAdi=()=>adimAy()===12?'1 yıl':adimAy()+' ay';
+const gecenAy=()=>S?.ay||0;
+const kalanAy=(yil,ay=0)=>(yil-S.year)*12+ay-gecenAy();
+const ayli=()=>adimAy()<12||gecenAy()>0;
+function yasMetni(yas,ay=0){
+ return ay?(yas?yas+' yaş '+ay+' ay':ay+' ay'):yas+' yaş'
+}
+function aySure(n){
+ const yil=Math.floor(n/12),ay=n%12;
+ return [yil&&yil+' yıl',ay&&ay+' ay'].filter(Boolean).join(' ')||'0 ay'
+}
+function tarihMetni(yil,ay){
+ return ay||adimAy()<12?AYLAR[ay||0]+' '+yil:String(yil)
+}

@@ -88,7 +88,7 @@ XACTS.push(x=>{if(!x.alive||x.gone||x===S.p)return[];const p=S.p,a=[],sul=isSult
 
 /* ---------- Olaylarda bağlama göre ek seçenekler ---------- */
 const EXC=new WeakMap();
-function ekSecenek(id,d,ops){if(SP[id])return[];const p=S.p,o=[];if(EXC.has(d))return EXC.get(d);
+function ekSecenek(id,d,ops){if(SP[id]||EVM[id]?.x.donem)return[];const p=S.p,o=[];if(EXC.has(d))return EXC.get(d);
  const sul=p.phase==='padisah',cocuk=p.age<12;
  if(sul){
   o.push({l:'Meseleyi Divan\'a havale et',hint:`Sadrazamın ehliyeti ${S.of.sadr.yet}`,fn:()=>{if(chance(.3+S.of.sadr.yet/150)){FX('itb+1 halk+1');return'Divan meseleyi uzun uzun görüştü ve akıllıca bir çözüm buldu.'}FX('hap-1');return'Divan bir karara varamadı; mesele sürüncemede kaldı.'}});

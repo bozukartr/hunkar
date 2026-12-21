@@ -5,7 +5,7 @@ function newLife(keep,o){o=o||{};
  const tr=o.tr&&o.tr!=='Rastgele'?o.tr:pick(STARTTR);
  const father=person('e',R(24,42),'baba');father.id='f';father.rel=R(40,70);if(keep&&keep.ruler)father.name=keep.ruler;
  const mother=person('k',R(17,28),'anne');mother.id='m';mother.rel=R(70,95);
- S={v:3,era:ek,diff:o.df||(keep&&keep.diff)||'normal',gen:keep?keep.gen:1,dyn:keep?keep.dyn:[],year:keep?keep.year:era.y,
+ S={v:3,era:ek,diff:o.df||(keep&&keep.diff)||'normal',gen:keep?keep.gen:1,dyn:keep?keep.dyn:[],year:keep?keep.year:era.y,ay:keep?.ay||0,
   p:{name:'?',age:0,hp:R(60,90),hap:R(65,92),sm:R(20,80),ch:R(20,80),itb:R(40,60),akce:0,phase:'bebek',sancak:'',destek:R(8,16),not:50,reign:0,kafes:0,born:0,tr:[tr],unvan:'Han',sehir:o.sehir||'İstanbul',
    hu:{kilic:R(0,10),ok:R(0,10),hat:R(0,10),siir:R(0,10),musiki:R(0,10),kuyum:0}},
   father,mother,sibs:[],harem:[],kids:[],hoca:[],arkadas:[],beyler:[],nedim:keep&&keep.nedim?keep.nedim:[],own:[],build:keep&&keep.build?keep.build:[],laws:keep&&keep.laws?keep.laws:[],veliaht:null,
@@ -32,13 +32,24 @@ function newLife(keep,o){o=o||{};
  if(b)L(`${b} ağabeyin var. Taht yolu kalabalık.`,'b');else L('Babanın tek oğlusun. Taht yolu açık görünüyor.','g')}
 
 function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
- const p=S.p;p.age++;S.year++;S.done={};DL=[];
+ const p=S.p,ay=gecenAy()+adimAy();
+ S.ay=ay%12;DL=[];
+ if(ay<12){
+  block();
+  if(S.santiye&&insaatKalan(S.santiye)<=0)insaatYil();
+  rehinKontrol();
+  if(isSultan())fermanSonuclari();
+  donemOlayi();
+  return adimBitir()
+ }
+ // Bir adım en fazla 12 ay. Yıllık hesaplar yalnızca yıl değiştiğinde kapanır.
+ p.age++;S.year++;S.done={};
  PEOPLE().forEach(x=>{if(x&&x.alive)x.age++});
  block();
  if(p.age>35)p.hp=cl(p.hp-R(0,p.age>60?5:2));if(has('Hastalıklı'))p.hp=cl(p.hp-1);
  p.hap=cl(p.hap+R(-4,3));
  itemsYear();
- if(p.phase==='bebek'&&p.age<=5)L(pick(['İlk adımlarını attın.','Dadın sana ninni söyledi.',...(S.father.alive?['Babanın sakalını çektin; herkes güldü.']:[]),'Bahçede kelebek kovaladın.','Havuza taş attın.','Annenin dizinde masal dinledin.']));
+ if(p.phase==='bebek'&&p.age<=5)L(p.age===1?'İlk adımlarını attın.':pick(['Dadın sana ninni söyledi.',...(S.father.alive?['Babanın sakalını çektin. Herkes güldü.']:[]),'Bahçede kelebek kovaladın.','Havuza taş attın.',...(S.mother.alive?['Annenin dizinde masal dinledin.']:[])]));
  if(p.phase==='bebek'&&p.age>=6){p.phase='cocuk';enderunStart()}
  else if(p.phase==='cocuk'){enderunYear();if(p.age>=14&&S.father.alive){p.phase='sancak';sancakStart()}}
  keseYil();esyaYil();yasamYil();
@@ -61,9 +72,12 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.phase==='padisah'){const reb=S.sibs.filter(b=>b.alive&&b.sex==='e'&&(b.status==='sancak'||b.status==='surgun'));if(reb.length&&chance(.12-(p.itb>70?.05:0)))S.q.push({id:'kardesIsyan',d:{k:pick(reb).id}})}
  const dp=p.hp<=0?1:((p.age>50?((p.age-50)**2)*.0006:0)+(p.hp<20?.08:0)+.002)*(1.15-(S.hekim?S.hekim.yet:50)/330);
  if(chance(dp)){die(p.hp<=0?'Ağır hastalık':p.age>60?pick(['Yaşlılık','Nikris hastalığı','Kalp sektesi']):pick(['Ani bir humma','Zatürre','Kalp sektesi']));return}
- hedefCheck();if(S.dead)return;tap(true);render();yearPop(p.age);nextEvent()}
+ if(!S.q.length)donemOlayi();
+ adimBitir()}
+function adimBitir(){
+ hedefCheck();if(S.dead)return;tap(true);if(!S.q.length)yearPop(S.p.age);nextEvent()}
 
-function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
+function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=ayli()?yasMetni(a,gecenAy())+' · '+tarihMetni(S.year,gecenAy()):a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
 function begin(){if(S){hazineBagla();if(!S.hedef)hedefInit()}$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};

@@ -26,11 +26,18 @@ function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===nul
 function eligible(e){const p=S.p,ph=PH[p.phase];
  if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;
  famFlags(e);if((e._ff&&!S.father.alive)||(e._fm&&!S.mother.alive))return false;if(p.age<e.a0||p.age>e.a1)return false;
- if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&S.year-S.seen[e.id]<7)return false;
+ if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&kalanAy(S.seen[e.id]+7,S.seenAy?.[e.id])>0)return false;
  const yy=YIL[e.id];if(yy&&(!inYears(yy[0],yy[1])||(yy[2]&&!S.istanbul)))return false;
  if(e.x.c&&!e.x.c(S))return false;return true}
-function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;return true}return false}
-function rollEvents(n){const pool=shuffle(Object.values(EVM).filter(eligible));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}
+function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;(S.seenAy??={})[id]=gecenAy();return true}return false}
+function rollEvents(n,filter=eligible){const pool=shuffle(Object.values(EVM).filter(filter));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}
+// Kısa turlarda önce yeni öyküler. Son yedi yılda görülenleri tekrarlama.
+function donemOlayi(){
+ if(S.p.age<3)rollEvents(1,e=>e.x.donem&&e.a1===2&&eligible(e));
+ if(!S.q.length)rollEvents(1,e=>e.x.donem&&eligible(e));
+ if(!S.q.length)rollEvents(1);
+ if(!S.q.length)L('Bu dönemi sakin geçirdin.')
+}
 function chain(x){if(curEv)S.q.splice(1,0,x);else S.q.push(x)}
 function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  const it=S.q[0];const e=SP[it.id]||EVM[it.id];if(!e){S.q.shift();return nextEvent()}

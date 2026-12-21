@@ -51,7 +51,7 @@ function kesifDoku(d,h){
  <div class="yekun">Toplam<b>${tamAkce(h.toplam)}</b></div>
  <div>Şahsi kese<b>${tamAkce(S.p.akce)}</b></div>
  <div>Ödeme sonrası<b>${tamAkce(S.p.akce-h.toplam)}</b></div></div>
- <div class="kesif"><div>Teslim<b>${S.year+h.yil} · İtibar +${h.itb}</b></div>
+ <div class="kesif"><div>Teslim<b>${tarihMetni(S.year+h.yil,gecenAy())} · İtibar +${h.itb}</b></div>
  <div>Yıllık bakım<b>${tamAkce(kA(h.p*h.bakim/100))}</b></div>
  <div>Yıllık brüt kira<b>${tamAkce(kiraBedeli(h))}</b></div>
  <p>İkamette her yıl ${fxOzet(h.ikamet)}. Kiraya verirsen ikamet etkisi sona erer. Bakım ödenemezse yapı 10 puan fazladan yıpranır.</p></div>`;
@@ -88,7 +88,7 @@ function mimarScr(e){
  }
  const hata=adim===3?engel:planEngel(d);
  return {t:'Mimar defteri',hero:`<div class="mimar">
-  <div class="hesap"><div aria-live="polite"><b>${tamAkce(h.toplam)}</b><span>${h.yil} yıl · ${S.year+h.yil}</span></div>
+  <div class="hesap"><div aria-live="polite"><b>${tamAkce(h.toplam)}</b><span>${h.yil} yıl · ${tarihMetni(S.year+h.yil,gecenAy())}</span></div>
   <nav>${mimarAdim.map((l,j)=>`<button data-adim="${j}" aria-pressed="${j===adim}">${l}</button>`).join('')}</nav></div>
   ${mimarOzet(d)}${alan}
   ${hata?`<p class="uyari" role="status">${hata}</p>`:''}
@@ -122,10 +122,10 @@ function mimarScr(e){
  }};
 }
 function santiyeScr(){
- const i=S.santiye,kalan=i.teslim-S.year,a=Math.round(i.odenen*.15);
- return {t:'Şantiye',hero:mimarOzet(i.plan)+`<progress class="insaat-bar" aria-label="İnşaat ilerlemesi" max="${i.teslim-i.bas}" value="${S.year-i.bas}"></progress>`+planDoku(i.plan),
-  note:`<b>${esc(i.t)}</b> · ${insaatAsama(i)}<br>${i.bas}–${i.teslim} · ${kalan} yıl kaldı<br>Ödenen ${tamAkce(i.odenen+(i.ekUcret||0))}`,
-  items:[A({k:'ekEkip',t:'Ek usta tut',s:kalan<=1?'Son yıl hızlandırılamaz':'Teslimi bir yıl öne al · '+tamAkce(a),ic:'tune',dis:kalan<=1||S.p.akce<a,fn:()=>{
-   S.p.akce-=a;i.ekUcret=(i.ekUcret||0)+a;i.teslim--;DL.push(['Kese','−'+fA(a,1)]);return 'Ek ustalar işe başladı. Yeni teslim yılı '+i.teslim+'.'
+ const i=S.santiye,kalan=insaatKalan(i),a=Math.round(i.odenen*.15);
+ return {t:'Şantiye',hero:mimarOzet(i.plan)+`<progress class="insaat-bar" aria-label="İnşaat ilerlemesi" max="${12*(i.teslim-i.bas)}" value="${12*(i.teslim-i.bas)-kalan}"></progress>`+planDoku(i.plan),
+  note:`<b>${esc(i.t)}</b> · ${insaatAsama(i)}<br>${tarihMetni(i.bas,i.ay)} – ${tarihMetni(i.teslim,i.ay)} · ${aySure(kalan)} kaldı<br>Ödenen ${tamAkce(i.odenen+(i.ekUcret||0))}`,
+  items:[A({k:'ekEkip',t:'Ek usta tut',s:kalan<=12?'Son yıl hızlandırılamaz':'Teslimi bir yıl öne al · '+tamAkce(a),ic:'tune',dis:kalan<=12||S.p.akce<a,fn:()=>{
+   S.p.akce-=a;i.ekUcret=(i.ekUcret||0)+a;i.teslim--;DL.push(['Kese','−'+fA(a,1)]);return 'Ek ustalar işe başladı. Yeni teslim tarihi '+tarihMetni(i.teslim,i.ay)+'.'
   }})]};
 }

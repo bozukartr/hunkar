@@ -16,13 +16,14 @@ function renderHud(){
   banner.setAttribute('aria-label','Hünkâr Atlası · Payitaht '+city);
  }
  if(S.santiye){
-  asset.dataset.kalan=S.santiye.teslim-S.year;
-  asset.setAttribute('aria-label','Mülk · İnşaatın bitmesine '+asset.dataset.kalan+' yıl kaldı')
+  const n=insaatKalan(S.santiye);
+  asset.dataset.kalan=n%12?n+'a':n/12;
+  asset.setAttribute('aria-label','Mülk · İnşaatın bitmesine '+aySure(n)+' kaldı')
  }else{delete asset.dataset.kalan;asset.setAttribute('aria-label','Mülk')}
  $('av').innerHTML=avatar();
  $('nm').textContent=title();
- $('sub').innerHTML=`<span>${motif('hourglass')}${p.age}</span><span>${motif('calendar')}${S.year}</span>${isSultan()?`<span>${motif('crown')}${p.reign}</span>`:''}`;
- $('whoBtn').setAttribute('aria-label',`Profil · ${title()} · ${p.age} yaşında · ${role()} · ${S.year}`);
+ $('sub').innerHTML=`<span>${motif('hourglass')}${!p.age&&gecenAy()?gecenAy()+'a':p.age}</span><span>${motif('calendar')}${ayli()?String(gecenAy()+1).padStart(2,'0')+'/':''}${S.year}</span>${isSultan()?`<span>${motif('crown')}${p.reign}</span>`:''}`;
+ $('whoBtn').setAttribute('aria-label',`Profil · ${title()} · ${yasMetni(p.age,gecenAy())} · ${role()} · ${tarihMetni(S.year,gecenAy())}`);
  const ak=$('ak'),akT=hudMoney(p.akce);
  if(ak.textContent!==akT){ak.textContent=akT;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
  $('keseBtn').setAttribute('aria-label','Kese · '+tamAkce(p.akce));
@@ -32,7 +33,8 @@ function renderHud(){
  age.disabled=S.dead;
  age.classList.toggle('pend',pend);
  age.firstElementChild.innerHTML=motif(pend?'alert':'yearPlus');
- age.setAttribute('aria-label',pend?'Bekleyen olayı aç':'Bir yıl yaşlan');
+ age.dataset.ay=pend||adimAy()===12?'':adimAy();
+ age.setAttribute('aria-label',pend?'Bekleyen olayı aç':adimAy()===12?'Bir yıl yaşlan':adimAdi()+' ilerle');
  renderMeters()
 }
 
@@ -48,7 +50,7 @@ function hudValues(key){
 function hudMeter([name,value,key,money]){
  const prev=S.log[S.log.length-1]?.s?.[key],amount=money??value,delta=prev==null?0:amount-prev;
  const fmt=n=>money==null?String(n):tamAkce(n);
- const change=delta?` · Bu yıl ${delta>0?'+':''}${fmt(delta)}`:'';
+ const change=delta?` · Bu ${ayli()?'dönem':'yıl'} ${delta>0?'+':''}${fmt(delta)}`:'';
  const label=name+' · '+fmt(amount)+change;
  const icon=name==='Mutluluk'?'smile':statIcons[name];
  return `<button class="meter${money==null?'':' treasury'}" aria-label="${esc(label)}" data-tone="${value<25?'low':value<55?'mid':'high'}">

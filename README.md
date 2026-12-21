@@ -2,7 +2,7 @@
 
 BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı, native mobil uygulama hissi veren bir oyun.
 
-Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet. Her yıl bir karar.
+Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet. Takvimi 3 ay, 4 ay ya da 1 yıl ilerleterek hayatına yön ver.
 
 ## Oynanış
 
@@ -16,6 +16,12 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Mini oyunlar:** Okçuluk ve kılıç (zamanlama), düello, Kafes'ten kaçış (labirent ve muhafız).
 - **Mülk:** 14 alışveriş kategorisi, 20 hazır konut, özel yapılar, kira, satış, vakıf ve hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
+
+## Takvim ve olaylar
+
+**Menü → Ayarlar → Yaşlanma aralığı** bölümünde 3 ay (yılda 4 tur), 4 ay (yılda 3 tur) veya 1 yıl (varsayılan) seçebilirsin. Süreyi değiştirdiğinde geçen aylar korunur. Örneğin 9 aylıkken 4 ay ilerlersen 1 yaş 1 aylık olursun. Tercihin cihazda saklanır. Eski kayıtlar ocak ayından devam eder.
+
+Her turda günlük açılır. Yeni 204 olayın 24’ü tur sırasında yaşanan mevsimlere bağlıdır. Bir olay en erken yedi yıl sonra yeniden çıkabilir. Olay kartında kısa turlar için tarih ve yaş görünür. Eğitim, aile üyelerinin yaşı, bütçe, kira, bakım ve yıllık haklar yıl değiştiğinde bir kez işlenir. İnşaat, ferman ve rehin süreleri başlangıç ayını dikkate alır.
 
 ## Mülk ve mimar defteri
 
@@ -107,7 +113,8 @@ js/
     ozel.js           taht kavgası, cülus, isyanlar
     rastgele.js       her seferinde farklı üretilen olaylar
     bebek.js, enderun.js, sancak.js, saltanat.js, kafes.js, genel.js, yeni.js
-  main.js             yeni hayat, yıl döngüsü, açılış
+    donem.js          evreye ve mevsime göre kararlar
+  main.js             yeni hayat, dönem ve yıl döngüsü, açılış
 ```
 
 Yeni olay eklemek için ilgili `js/olaylar/*.js` dosyasına `EVS.push([...])` ile bir satır eklemek yeterli; biçim `motor.js` başında anlatılıyor.

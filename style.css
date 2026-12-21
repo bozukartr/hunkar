@@ -76,6 +76,9 @@ button:active{transform:scale(.97)}
 .nav .motif{width:26px;height:26px;stroke-width:1.65}
 .nav button:not(.age):active{background:#ffffff24}
 .age span{width:58px;height:58px;border-radius:50%;background:linear-gradient(150deg,#df5144,#ad201d);color:#fff;display:grid;place-items:center;border:2px solid #f7d493;box-shadow:0 3px 10px #040d2080;transition:transform .12s}
+
+.age[data-ay]:not([data-ay=""]){position:relative}
+.age[data-ay]:not([data-ay=""])::after{content:attr(data-ay);position:absolute;top:0;left:calc(50% + 10px);background:#ffdb88;color:#45320e;font:800 11px/18px system-ui;border-radius:100%;width:18px}
 .age .motif{width:28px;height:28px}
 .age:active span{transform:scale(.92)}
 .age.pend span{background:#ffcc67;color:#522e0b;animation:pulse 1.5s ease-in-out infinite}
@@ -152,6 +155,7 @@ button:active{transform:scale(.97)}
 @keyframes icoIn{from{transform:scale(0) rotate(-40deg)}}
 .ch b{font:700 17px Philosopher,serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch .cat{font-size:12px;font-weight:800;background:#ffffff26;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.olay-tarih{display:block;color:var(--cobt);font:700 13px/1.35 system-ui;margin-bottom:8px}
 .cb{padding:16px 18px 6px;font-size:16.5px;line-height:1.5}
 .card.enter .cb{animation:swapIn .4s .12s var(--ease) both}
 .cc{padding:8px 14px 16px;display:grid;gap:8px}
@@ -170,7 +174,7 @@ button:active{transform:scale(.97)}
 @keyframes chipIn{from{opacity:0;transform:scale(.4)}}
 .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 112px);transform:translate(-50%,20px) scale(.96);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.3s var(--ease);z-index:9;width:max-content;max-width:90%;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.ypop{position:absolute;left:50%;top:38%;z-index:7;transform:translateX(-50%);background:var(--red);color:#fff;font:700 18px Philosopher,serif;padding:8px 18px;border-radius:30px;box-shadow:0 8px 24px #c4302b66;pointer-events:none;animation:ypop 1.25s var(--ease) both}
+.ypop{width:max-content;max-width:95%;text-align:center;position:absolute;left:50%;top:38%;z-index:7;transform:translateX(-50%);background:var(--red);color:#fff;font:700 18px Philosopher,serif;padding:8px 18px;border-radius:30px;box-shadow:0 8px 24px #c4302b66;pointer-events:none;animation:ypop 1.25s var(--ease) both}
 @keyframes ypop{0%{opacity:0;transform:translate(-50%,30px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.05)}30%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 
 /* tam ekranlar: yeni hayat, mezar */

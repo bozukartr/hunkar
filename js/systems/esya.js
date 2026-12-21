@@ -51,7 +51,7 @@ function esyaScr(k){return()=>{const i=itm(k),d=esD(k),c=i.c,p=S.p,dn=S_DON(),ke
  }
  if(c==='Mücevher'){
   if(!i.use)it.push(A({k:key('tk'),t:k==='tespih'?'Tespihle zikret':'Tak, meclise çık',ic:k==='tespih'?'book':'star',icc:'var(--gold)',fn:()=>{FX(k==='tespih'?'hap+3 ulm+1':'itb+1 hap+2');return k==='tespih'?'Kehribar taneleri parmaklarında, gönlün ferahladı.':`${i.t} meclisteki herkesin gözünü aldı.`}}));
-  if(i.p>=5)it.push({t:'Rehin bırak',s:`${fA(kA(i.p*.6))} alırsın · üç yıl içinde %20 fazlasıyla geri alabilirsin`,ic:'coins',icc:'var(--gold)',fn:()=>{const a=kA(i.p*.6);(S.rehin=S.rehin||{})[k]={a:Math.round(a*1.2),y:S.year+3};esCikar(k);p.akce+=a;DL.push(['Kese','+'+fA(a,1)]);pop();return`${i.t} bir sarrafa rehin bırakıldı; ${fA(a)} aldın.`}});
+  if(i.p>=5)it.push({t:'Rehin bırak',s:`${fA(kA(i.p*.6))} alırsın · üç yıl içinde %20 fazlasıyla geri alabilirsin`,ic:'coins',icc:'var(--gold)',fn:()=>{const a=kA(i.p*.6);(S.rehin=S.rehin||{})[k]={a:Math.round(a*1.2),y:S.year+3,ay:gecenAy()};esCikar(k);p.akce+=a;DL.push(['Kese','+'+fA(a,1)]);pop();return`${i.t} bir sarrafa rehin bırakıldı; ${fA(a)} aldın.`}});
  }
  if(c==='Musiki'){
   if(!i.use)it.push(A({k:key('cal'),t:k==='ney'?'Ney üfle':'Ud çal',ic:'lyre',icc:'var(--tur)',fn:()=>{FX(`hu.musiki+${R(2,3)} hap+3`);return k==='ney'?'Neyin iniltisi gecenin sessizliğine karıştı.':'Uşşak makamında bir peşrev çaldın.'}}));
@@ -107,5 +107,7 @@ function esyaYil(){S.own.slice().forEach(k=>{const i=itm(k);if(!i)return;const d
  if(k==='tay'&&d.yas>=3){const ad=d.ad,bag=d.bag;esCikar('tay');if(!S.own.includes('yetis')){S.own.push('yetis');const n=esD('yetis');n.ad=ad;n.bag=Math.max(bag,60);n.yas=3;L(`Tayın ${ad?ad+' ':''}büyüdü; artık binilecek bir at.`,'g')}}
  });
  konutYil();
- if(S.rehin)Object.entries(S.rehin).forEach(([k,r])=>{if(S.year>r.y){delete S.rehin[k];L(`${itm(k).t} rehin süresi doldu; sarrafın oldu.`,'b')}})}
-function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,s:`${r.y} yılına kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}
+ rehinKontrol()}
+function rehinKontrol(){
+ if(S.rehin)Object.entries(S.rehin).forEach(([k,r])=>{if(kalanAy(r.y,r.ay??11)<0){delete S.rehin[k];L(`${itm(k).t} rehin süresi doldu; sarrafın oldu.`,'b')}})}
+function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,s:`${tarihMetni(r.y,r.ay??11)} sonuna kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}
