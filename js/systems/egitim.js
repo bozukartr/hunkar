@@ -9,7 +9,7 @@ function enderunStart(){S.p.not=50;S.hoca=[0,1].map(()=>{const h=person('e',R(45
  L(`${eduL()[0].toUpperCase()+eduL().slice(1)} ders başladı. Hocaların: ${S.hoca.map(h=>h.name).join(' ve ')}.`,'g')}
 function enderunYear(){const p=S.p;p.not=cl(p.not+Math.round((p.sm-55)/12)+R(-3,2));
  if([8,11,13].includes(p.age))S.q.push({id:'imtihan',d:{}});
- if(p.age>=14){const n=p.not;const d=n>=85?'aliyyülâlâ (üstün)':n>=65?'âlâ (iyi)':n>=45?'vasat':'zayıf';L(`${eduAbl()[0].toUpperCase()+eduAbl().slice(1)} ${d} derecesiyle mezun oldun.`,n>=65?'g':'');FX(n>=85?'destek+8 frel+6 itb+4':n>=65?'destek+4 frel+3':n<45?'frel-5':'');}}
+ if(p.age>=14){const n=p.not;S.f.mezun=n>=85?2:n>=65?1:0;const d=n>=85?'aliyyülâlâ (üstün)':n>=65?'âlâ (iyi)':n>=45?'vasat':'zayıf';L(`${eduAbl()[0].toUpperCase()+eduAbl().slice(1)} ${d} derecesiyle mezun oldun.`,n>=65?'g':'');FX(n>=85?'destek+8 frel+6 itb+4':n>=65?'destek+4 frel+3':n<45?'frel-5':'');}}
 function enderunScr(){const p=S.p;const h0=(S.hoca||[]).find(h=>h.alive)||{rel:0};return{t:edu(),right:'Not '+p.not,note:`${edu()} notun <b>${p.not}</b>. İmtihanlar 8, 11 ve 13 yaşında. İyi bir derece, iyi bir sancak ve taht desteği demek.`,items:[
  {sec:'Dersler'},
  A({k:'ders',t:'Derse çalış',s:'Not ve zekâ',f:'not+5 sm+2',r:'Hocalarının önünde diz çöküp ders çalıştın.'}),

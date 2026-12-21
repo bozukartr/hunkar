@@ -2,6 +2,7 @@
 function menuScr(){return{t:'Menü',items:[
  {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
  {t:'Profil',s:'Huylar, hünerler, kayıtlar',ic:'turban',go:profileScr},
+ {t:'Hedefler',s:`${S.hedef?S.hedef.a.length:0} etkin · ${Object.keys(ACH).length} / ${HEDEF.length} başarım`,ic:'flag',go:hedefScr},
  {t:'Lakap koleksiyonu',s:`${Object.keys(ribs).length} / ${LAKAP.length} lakap`,ic:'star',go:()=>ribsScr()},
  {t:'Hanedan şeceresi',s:`${S.dyn.length} kayıt · ${S.gen}. kuşak`,ic:'tree',go:dynScr},
  {t:'Ayarlar',s:'Ses, titreşim',ic:'tune',go:ayarScr},

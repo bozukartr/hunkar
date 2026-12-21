@@ -1,37 +1,41 @@
 /* royal.js — saltanat: devlet menüsü, hünkârlık (halka hizmet, hiçe sayma, unvan, kanun, idam, nedimler), vezirler, eyaletler */
-function becomeSultan(){const p=S.p;if(S.hekim&&S.hekim.alive){S.hekim.unv='Hekimbaşı'}p.phase='padisah';p.reign=0;p.exile=0;p.unvan=p.unvan||'Han';S.ruler=p.name;if(S.st.hz<20)S.st.hz=30;chain({id:'culus'});tab='devlet'}
+function becomeSultan(){const p=S.p;S.naib=null;if(S.hekim&&S.hekim.alive){S.hekim.unv='Hekimbaşı'}p.phase='padisah';p.reign=0;p.exile=0;p.unvan=p.unvan||'Han';S.ruler=p.name;if(S.st.hz<20)S.st.hz=30;chain({id:'culus'});tab='devlet';naibBasla()}
 function abdicate(id){S.abd=id;S.p.phase='padisah';die('Tahttan feragat etti')}
 function addBuild(t){S.build.push(`${title().replace(/ Han$/,'')} ${t}`);S.f.insa++}
 
-function saltanatScr(){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][S.vergi];return{t:'Saltanat',right:p.unvan,
- note:p.age<16?'Henüz genç olduğun için devleti bir naib ile birlikte yönetiyorsun.':`İtibarın <b>${p.itb}</b>. Yüksek itibar isyanları önler; düşük itibarla sert kararlar tehlikelidir.`,items:[
- {sec:'Devlet'},
- {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
- A({k:'divan',t:'Divan-ı Hümâyun\'u topla',s:'Gündem seç',ic:'palace',go:divanScr}),
- {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)}`,ic:'turban',go:officesScr},
- {t:'Eyaletler',s:`${S.prov.length} eyalet · gelir ${sumW()}`,ic:'castle',go:provsScr},
- {t:'Dış ilişkiler',s:`${S.nat.filter(n=>n.trib).length} haraçgüzar · ${S.nat.filter(n=>n.ally).length} müttefik`,ic:'flag',go:natsScr},
- {t:'Vergi oranı',s:'Halkı ve hazineyi etkiler',e:vt,ic:'coins',go:vergiScr},
- {t:'Kanunlar',s:`${S.laws.length} kanun yürürlükte`,ic:'scales',go:kanunlarScr},
- {sec:'Ordu ve donanma'},
- A({k:'sefer',t:'Sefere çık',s:'Hedef seç · hazine −10',ic:'sword',icc:'var(--red)',dis:st.hz<10,go:seferScr}),
- A({k:'asker',t:'Asker topla',s:'Ordu artar, halk biraz söylenir',ic:'shield',icc:'var(--red)',f:'hz-12 ord+10 halk-2',r:'Anadolu\'dan yeni sipahiler yazıldı.',e:'−12',en:1}),
- A({k:'tersane',t:'Tersanede gemi yaptır',s:'Donanma artar',ic:'ship',icc:'var(--red)',fn:()=>{FX('hz-12 don+10');return`${isIst()?'Haliç':'Gelibolu'} tersanesinden yeni kadırgalar indi.`},e:'−12',en:1}),
- A({k:'bahsis2',t:'Yeniçerilere bahşiş',s:'Sadakat artar',ic:'coins',icc:'var(--red)',f:'hz-10 yen+12',r:'Ocağa bahşiş dağıtıldı; kazanlar sevinçle vuruldu.',e:'−10',en:1}),
- A({k:'teftisO',t:'Orduyu teftiş et',s:'Ordu ve yeniçeri biraz düzelir',ic:'shield',icc:'var(--red)',fn:()=>{FX('ord+4 yen+3 ch+1');return`${cap1(atmL())} orduyu bizzat teftiş ettin.`}}),
- {sec:'Hünkârlık'},
- A({k:'hizmet',t:'Halka hizmet et',s:'İtibar ve halk',ic:'kin',icc:'var(--tur)',go:hizmetScr}),
- A({k:'hice',t:'Halkı hiçe say',s:'Keyfine göre davran · itibar düşer',ic:'danger',icc:'var(--tur)',go:hiceScr}),
- A({k:'unvan',t:'Unvan seç',s:'Şu an: '+p.unvan,ic:'turban',icc:'var(--tur)',go:unvanScr}),
- A({k:'kanunI',t:'Bir kanun tasarısını incele',s:'Divanın önündeki tasarılar',ic:'scroll',icc:'var(--tur)',dis:!LAWS.some(lawOk),fn:()=>{S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(lawOk)).k}});return null}}),
- A({k:'idam',t:'Siyaset (idam) fermanı',s:'Hedef seç',ic:'sword',icc:'var(--tur)',go:idamScr}),
- {t:'Ünlülerle görüş',s:`${(S.nedim||[]).filter(x=>x.alive).length} nedim`,ic:'kin',icc:'var(--tur)',go:unluScr},
- A({k:'selamlik',t:'Cuma selamlığına çık',s:'Halk ve ulema',ic:'palace',icc:'var(--tur)',f:'halk+3 ulm+2 itb+2',r:'Selamlık alayında halk yolunu doldurdu.'}),
- {sec:'Saray'},
- A({k:'insa',t:'Eser inşa ettir',s:`${S.build.length} eser`,ic:'palace',icc:'var(--gold)',go:insaScr}),
- A({k:'nedimM',t:'Nedimlerinle sohbet meclisi',s:'Mutluluk',ic:'chat',icc:'var(--gold)',f:'hap+5 sm+1',r:'Gece şiir, musiki ve sohbetle geçti.'}),
- {t:'Tahttan feragat et',s:'Bir oğluna tahtı bırak',ic:'flag',icc:'var(--gold)',dis:!S.kids.some(k=>k.alive&&k.sex==='e'&&k.age>=12&&!k.kafes),go:feragatScr}]}}
-
+function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][S.vergi],seg=(e&&e.seg)||'devlet',nb=naibli();
+ const dash=`<div class="dash">${[['Hazine',st.hz,'coins'],['Ordu',st.ord,'shield'],['Donanma',st.don,'ship'],['Halk',st.halk,'kin'],['Yeniçeri',st.yen,'sword'],['Ulema',st.ulm,'scroll']].map(([l,v,i])=>`<div style="--c:${color(v)}">${motif(i)}<b>${l==='Hazine'&&v<0?'Borç':v}</b><small>${l}</small></div>`).join('')}</div>`;
+ const T={
+ devlet:[
+  {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
+  A({k:'divan',t:'Divan-ı Hümâyun\'u topla',s:'Gündem seç',ic:'palace',go:divanScr}),
+  {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)}`,ic:'turban',go:officesScr},
+  {t:'Eyaletler',s:`${S.prov.length} eyalet · gelir ${sumW()}`,ic:'castle',go:provsScr},
+  {t:'Dış ilişkiler',s:`${S.nat.filter(n=>n.trib).length} haraçgüzar · ${S.nat.filter(n=>n.ally).length} müttefik`,ic:'flag',go:natsScr},
+  {t:'Vergi oranı',s:'Halkı ve hazineyi etkiler',e:vt,ic:'coins',nb:1,go:vergiScr},
+  {t:'Kanunlar',s:`${S.laws.length} kanun yürürlükte`,ic:'scales',go:kanunlarScr}],
+ ordu:[
+  A({k:'sefer',t:'Sefere çık',s:'Hedef seç · hazine −10',ic:'sword',icc:'var(--red)',nb:1,dis:st.hz<10,go:seferScr}),
+  A({k:'asker',t:'Asker topla',s:'Ordu artar, halk biraz söylenir',ic:'shield',icc:'var(--red)',nb:1,f:'hz-12 ord+10 halk-2',r:'Anadolu\'dan yeni sipahiler yazıldı.',e:'−12',en:1}),
+  A({k:'tersane',t:'Tersanede gemi yaptır',s:'Donanma artar',ic:'ship',icc:'var(--red)',nb:1,fn:()=>{FX('hz-12 don+10');return`${isIst()?'Haliç':'Gelibolu'} tersanesinden yeni kadırgalar indi.`},e:'−12',en:1}),
+  A({k:'bahsis2',t:'Yeniçerilere bahşiş',s:'Sadakat artar',ic:'coins',icc:'var(--red)',nb:1,f:'hz-10 yen+12',r:'Ocağa bahşiş dağıtıldı; kazanlar sevinçle vuruldu.',e:'−10',en:1}),
+  A({k:'teftisO',t:'Orduyu teftiş et',s:'Ordu ve yeniçeri biraz düzelir',ic:'shield',icc:'var(--red)',fn:()=>{FX('ord+4 yen+3 ch+1');return`${cap1(atmL())} orduyu bizzat teftiş ettin.`}})],
+ hunkar:[
+  A({k:'hizmet',t:'Halka hizmet et',s:'İtibar ve halk',ic:'kin',icc:'var(--tur)',go:hizmetScr}),
+  A({k:'hice',t:'Halkı hiçe say',s:'Keyfine göre davran · itibar düşer',ic:'danger',icc:'var(--tur)',go:hiceScr}),
+  A({k:'unvan',t:'Unvan seç',s:'Şu an: '+p.unvan,ic:'turban',icc:'var(--tur)',nb:1,go:unvanScr}),
+  A({k:'kanunI',t:'Bir kanun tasarısını incele',s:'Divanın önündeki tasarılar',ic:'scroll',icc:'var(--tur)',nb:1,dis:!LAWS.some(lawOk),fn:()=>{S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(lawOk)).k}});return null}}),
+  A({k:'idam',t:'Siyaset (idam) fermanı',s:nb?'Naiplik sürerken idam fermanı verilemez':'Hedef seç',ic:'sword',icc:'var(--tur)',dis:nb,go:idamScr}),
+  {t:'Ünlülerle görüş',s:`${(S.nedim||[]).filter(x=>x.alive).length} nedim`,ic:'kin',icc:'var(--tur)',go:unluScr},
+  A({k:'selamlik',t:'Cuma selamlığına çık',s:'Halk ve ulema',ic:'palace',icc:'var(--tur)',f:'halk+3 ulm+2 itb+2',r:'Selamlık alayında halk yolunu doldurdu.'})],
+ saray:[
+  A({k:'insa',t:'Eser inşa ettir',s:`${S.build.length} eser`,ic:'palace',icc:'var(--gold)',nb:1,go:insaScr}),
+  A({k:'nedimM',t:'Nedimlerinle sohbet meclisi',s:'Mutluluk',ic:'chat',icc:'var(--gold)',f:'hap+5 sm+1',r:'Gece şiir, musiki ve sohbetle geçti.'}),
+  {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--gold)',go:hekimScr},
+  {t:'Tahttan feragat et',s:'Bir oğluna tahtı bırak',ic:'flag',icc:'var(--gold)',dis:!S.kids.some(k=>k.alive&&k.sex==='e'&&k.age>=12&&!k.kafes),go:feragatScr}]};
+ return{t:'Saltanat',right:p.unvan,hero:dash,
+  note:nb?`<b>Naiplik sürüyor.</b> "Naib onayı" yazan kararlar ${esc(naibKim().kisa)}'nın onayına bağlı.`:`İtibarın <b>${p.itb}</b>. Yüksek itibar isyanları önler; düşük itibarla sert kararlar tehlikelidir.`,
+  segs:[['devlet','Devlet'],['ordu','Ordu'],['hunkar','Hünkârlık'],['saray','Saray']],items:[...(seg==='devlet'?naibSection():[]),{sec:''},...T[seg]]}}
 function divanScr(){const g=(t,s,fx,r,extra)=>({t,s,fn:()=>{S.done.divan=1;S.f.divan++;if(extra)extra();FX(fx);pop();return r}});return{t:'Divan gündemi',items:[
  g('Adalet divanı','Halkın şikâyetlerini dinle','halk+5 sm+1 itb+2','Divanda halkın şikâyetlerini bizzat dinledin.'),
  g('Kanunname hazırlat','Kalıcı düzen · ulema itiraz edebilir',`halk+3 ulm-${R(0,4)} sm+1`,'Nişancıya yeni bir kanunname hazırlattın.',()=>S.f.kanun++),
@@ -45,8 +49,8 @@ function officeScr(k){const o=S.of[k],t=OFF.find(x=>x[0]===k)[1],suf=k==='seyh'?
  A({k:'of'+k+'h',t:'Hil\'at ve hediye ver',s:'Sadakat artar',e:'−3',en:1,fn:()=>{FX('hz-3');o.sad=cl(o.sad+R(8,14));DL.push([o.name,'+']);return`${o.name}'ya samur kürk giydirdin.`}}),
  A({k:'of'+k+'d',t:'Azarla',s:'Ehliyet artar, sadakat düşer',fn:()=>{o.yet=cl(o.yet+R(3,7));o.sad=cl(o.sad-R(4,9));return`${o.name}'yı divanda herkesin önünde azarladın.`}}),
  A({k:'of'+k+'t',t:'Görevini denetle',s:'Kaçak varsa yakalarsın',fn:()=>{if(o.sad<45&&chance(.6)){FX('hz+8 itb+2');o.sad=cl(o.sad+5);return`${o.name}'nın hesaplarında kaçak buldun ve geri aldın.`}FX('sm+1');return`${o.name}'nın işleri yolunda çıktı.`}}),
- {t:'Azlet, yerine birini seç',s:'Üç aday arasından',go:()=>{const cs=[newOff(suf),newOff(suf),newOff(suf)];return{t:'Aday seç',items:cs.map(c=>({t:c.name,s:`Sadakat ${c.sad} · Ehliyet ${c.yet}`,fn:()=>{const old=S.of[k].name;S.of[k]=c;if(k==='aga')FX('yen-3');pop();pop();return`${old} azledildi; yerine ${c.name} atandı.`}}))}}},
- A({k:'of'+k+'i',t:'Siyaseten idam ettir',s:'Malları hazineye geçer · diğer vezirler korkar',fn:()=>{S.f.idam++;FX('hz+'+R(6,16)+' itb-4');OFF.forEach(([x])=>{if(x!==k)S.of[x].sad=cl(S.of[x].sad-6)});if(k==='aga')FX('yen-10');if(k==='seyh')FX('ulm-15');if(has('Merhametli'))FX('hap-10');const nm=o.name;S.of[k]=newOff(suf);pop();return`${nm} idam edildi; malları müsadere edildi. Yerine ${S.of[k].name} geldi.`}})]}}
+ {t:'Azlet, yerine birini seç',s:'Üç aday arasından',nb:1,go:()=>{const cs=[newOff(suf),newOff(suf),newOff(suf)];return{t:'Aday seç',items:cs.map(c=>({t:c.name,s:`Sadakat ${c.sad} · Ehliyet ${c.yet}`,fn:()=>{const old=S.of[k].name;S.of[k]=c;if(k==='aga')FX('yen-3');pop();pop();return`${old} azledildi; yerine ${c.name} atandı.`}}))}}},
+ A({k:'of'+k+'i',t:'Siyaseten idam ettir',s:naibli()?'Naiplik sürerken verilemez':'Malları hazineye geçer · diğer vezirler korkar',dis:naibli(),fn:()=>{S.f.idam++;FX('hz+'+R(6,16)+' itb-4');OFF.forEach(([x])=>{if(x!==k)S.of[x].sad=cl(S.of[x].sad-6)});if(k==='aga')FX('yen-10');if(k==='seyh')FX('ulm-15');if(has('Merhametli'))FX('hap-10');const nm=o.name;S.of[k]=newOff(suf);pop();return`${nm} idam edildi; malları müsadere edildi. Yerine ${S.of[k].name} geldi.`}})]}}
 function provsScr(){return{t:'Eyaletler',note:`Toplam gelir <b>${sumW()}</b>. Huzursuzluk 80'i geçerse isyan çıkabilir.`,items:S.prov.map((v,i)=>({t:v.n,ic:'castle',s:`Gelir ${v.w} · Huzursuzluk ${v.u}`+mini(v.u,v.u>70?'var(--red)':v.u>40?'var(--gold)':'var(--tur)'),e:v.u>70?'isyan riski':'',en:1,go:()=>provScr(i)}))}}
 function provScr(i){const v=S.prov[i],k='pv'+v.n,d=x=>()=>{S.done[k]=1;const r=x();return r};const u=S.done[k];return{t:v.n,note:`Gelir <b>${v.w}</b> · Huzursuzluk <b>${v.u}</b>${u?' · bu yıl bir karar verildi':''}`,items:[
  {t:'Beylerbeyini denetle',s:'Huzursuzluk −12',e:'−2',en:1,dis:u,fn:d(()=>{v.u=Math.max(0,v.u-12);FX('hz-2');DL.push(['Huzursuzluk',-12]);return`${v.n} beylerbeyi teftiş edildi.`})},
