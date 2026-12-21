@@ -32,7 +32,7 @@ function motif(k){
  const shape=motifs[k]?`<path d="${motifs[k]}"/>`:ICO[k]||EMB[k];
  return shape?`<svg class="motif" aria-hidden="true" viewBox="0 0 24 24">${shape}</svg>`:'';
 }
-const shopIcons=['horse','sword','coat','gem','lyre','book','horse','palace'];
+const shopIcons=['horse','sword','coat','gem','lyre','book','horse','palace','pen','gift','coat','tulip','compass','bow','chest'];
 const statIcons={'Sağlık':'heart',Mutluluk:'sun','Zekâ':'book',Karizma:'gem','İtibar':'star','Taht desteği':'turban','Ders notu':'pen',
  Hazine:'coins',Ordu:'shield',Donanma:'ship',Halk:'kin','Yeniçeri':'sword',Ulema:'scroll',
  'Kılıç':'sword','Okçuluk':'bow',Hat:'pen','Şiir':'scroll',Musiki:'lyre',Kuyumculuk:'gem'};

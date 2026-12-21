@@ -70,7 +70,8 @@ $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();re
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=motif(el.dataset.icon));
 $('openAtlas').onclick=()=>S&&!S.dead&&push(atlasScreen());
 $('bTask').onclick=()=>S&&!S.dead&&push(PHSCR[S.p.phase]);
-$('bAsset').onclick=()=>S&&!S.dead&&push(mulkScr);
+$('bAsset').onclick=()=>S&&!S.dead&&push(mulkSekme(S.santiye?'konut':'carsi'));
+$('keseBtn').onclick=()=>S&&!S.dead&&push(mulkSekme('kese'));
 $('bRel').onclick=()=>S&&!S.dead&&push(relScr);
 $('bAct').onclick=()=>S&&!S.dead&&push(aktiviteScr);
 $('menuBtn').onclick=()=>S&&!S.dead&&push(menuScr);

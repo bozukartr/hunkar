@@ -43,7 +43,7 @@ function togetherScr(x){return{t:`${x.name} ile`,items:[
  {t:'Musiki meclisi kur',s:'Musiki',fn:()=>{S.done[x.id+':bir']=1;pop();FX(`xrel+${R(5,9)} hap+5 hu.musiki+2`,{x:x.id});return`${x.name} ile sabaha kadar fasıl dinlediniz.`}},
  {t:'Ok yarışı yap',s:'Mini oyun',dis:S.p.age<8,fn:()=>{S.done[x.id+':bir']=1;pop();miniOk({title:`${x.name} ile ok yarışı`,shots:3,speed:1},sc=>{DL=[];const win=sc>.5;FX(win?`hu.ok+4 ch+2 xrel-1`:`hu.ok+2 xrel+5`,{x:x.id});const t=win?`Ok yarışını kazandın (${Math.round(sc*100)} puan).`:`${x.name} ok yarışını kazandı (${Math.round(sc*100)} puan).`;L(t,'',DL.slice());toast(t,DL.slice());afterAct()});return undefined}},
  {t:'Bahçede gezin',fn:()=>{S.done[x.id+':bir']=1;pop();FX(`xrel+${R(3,7)} hap+3`,{x:x.id});return`${x.name} ile lâle tarhları arasında gezindiniz.`}}].map(r=>({...r,dis:r.dis||S.done[x.id+':bir'],e:S.done[x.id+':bir']?'bu yıl yapıldı':''}))}}
-function giftScr(x){const p=S.p;const own=S.own.map(k=>ITEMS.find(i=>i.k===k)).filter(Boolean);
+function giftScr(x){const p=S.p;const own=S.own.map(itm).filter(Boolean);
  return{t:'Hediye seç',note:`Kesende <b>${fA(p.akce)}</b> var.`,items:[{sec:'Satın alıp ver'},...HEDIYE.map(g=>({t:g.t,e:fA(kA(g.p),1),dis:p.akce<kA(g.p),fn:()=>{S.done[x.id+':hed']=1;pop();FX(`akce-${g.p} xrel+${g.r}`,{x:x.id});return`${x.name}'e ${g.t.toLowerCase()} hediye ettin.`}})),
   ...(own.length?[{sec:'Eşyalarından ver'},...own.map(i=>({t:i.t,s:'Eşya senden çıkar',fn:()=>{S.done[x.id+':hed']=1;esCikar(i.k);pop();FX(`xrel+${Math.min(30,8+Math.round(i.p/8))}`,{x:x.id});return`${i.t} artık ${x.name}'in.`}}))]:[])]}}
 
