@@ -11,7 +11,7 @@ function enderunYear(){const p=S.p;p.not=cl(p.not+Math.round((p.sm-55)/12)+R(-3,
  if([8,11,13].includes(p.age))S.q.push({id:'imtihan',d:{}});
  if(p.age>=14){const n=p.not;S.f.mezun=n>=85?2:n>=65?1:0;const d=n>=85?'aliyyülâlâ (üstün)':n>=65?'âlâ (iyi)':n>=45?'vasat':'zayıf';L(`${eduAbl()[0].toUpperCase()+eduAbl().slice(1)} ${d} derecesiyle mezun oldun.`,n>=65?'g':'');FX(n>=85?'destek+8 frel+6 itb+4':n>=65?'destek+4 frel+3':n<45?'frel-5':'');}}
 function enderunScr(){const p=S.p;const h0=(S.hoca||[]).find(h=>h.alive)||{rel:0};return{t:edu(),right:'Not '+p.not,note:`${edu()} notun <b>${p.not}</b>. İmtihanlar 8, 11 ve 13 yaşında. İyi bir derece, iyi bir sancak ve taht desteği demek.`,items:[
- {sec:'Dersler'},
+ ...sehzadeSatirlar(),{sec:'Dersler'},
  A({k:'ders',t:'Derse çalış',s:'Not ve zekâ',f:'not+5 sm+2',r:'Hocalarının önünde diz çöküp ders çalıştın.'}),
  A({k:'ders',t:'Gece gündüz çalış',s:'Daha çok not · mutluluk düşer',f:'not+9 sm+3 hap-4',r:'Kandil ışığında sabahladın.',e:''}),
  A({k:'kir',t:'Dersi kır',s:'Eğlence · yakalanırsan baban duyar',fn:()=>{if(chance(.6)){FX('hap+5 not-4');return'Bahçeye kaçıp güvercin besledin; kimse fark etmedi.'}FX('hap+2 not-6 frel-6');return'Kapıağası seni yakaladı ve babana bildirdi.'}}),

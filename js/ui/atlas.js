@@ -1,6 +1,6 @@
 /* Yalnızca açık ekranın görünümünü sakla. Kararlar mevcut oyun ekranlarından geçer. */
-function atlasScreen(){
- const camera={layer:0,index:0,lon:30,lat:40,scale:0};
+function atlasScreen(layer=0){
+ const camera={layer,index:layer===2?atlasRows(2).length-1:0,lon:30,lat:40,scale:0};
  return ()=>({t:'Hünkâr Atlası',right:String(S.year),mount:el=>mountAtlas(el,camera)});
 }
 function atlasRows(layer){
@@ -9,7 +9,7 @@ function atlasRows(layer){
   name:x.n,xy:statesGeo[x.n],icon:'flag',tone:x.ally?'ally':x.rel<=-15?'risk':'nation',
   kind:x.ally?'Müttefik':x.trib?'Haraçgüzar':'Devlet',
   info:`${relWord(x.rel)} (${x.rel}) · Güç ${pwWord(x.pw)} · ${x.p.length} eyalet`,
-  action:'Diplomasi',go:()=>natScr(i)
+  hedef:i,action:'Diplomasi',go:()=>natScr(i)
  }));
  if(layer===2){
   const rows=[{name:capital,xy:places[capital],kind:'Payitaht',icon:'palace',tone:'capital',info:ERA[S.era].t+' · '+S.year}];
@@ -19,7 +19,7 @@ function atlasRows(layer){
  }
  const rows=S.prov.map((v,i)=>({
   name:v.n,xy:places[v.n],icon:'castle',tone:v.u>70?'risk':'province',kind:v.u>70?'Huzursuz eyalet':'Eyalet',
-  info:`Gelir ${fA(provGelir(v),1)} · Huzursuzluk ${v.u}/100`,action:'Eyaleti yönet',go:()=>provScr(i)
+  info:`Gelir ${fA(provGelir(v),1)} · Huzursuzluk ${v.u}/100`,hedef:i,action:'Eyaleti yönet',go:()=>provScr(i)
  }));
  const seat=rows.find(r=>r.name===capital||(capital==='Bursa'&&r.name==='Hüdavendigâr'));
  const palace={name:capital,xy:places[capital],icon:'palace',tone:'capital',kind:'Payitaht'};
@@ -48,7 +48,7 @@ function mountAtlas(el,cam){
   </div>
   <div class="atlas-info">
    <div class="atlas-top"><span></span><select aria-label="Haritada yer seç"></select></div>
-   <div class="atlas-bottom"><div aria-live="polite"><h3></h3><p></p></div><button></button></div>
+   <div class="atlas-bottom"><div aria-live="polite"><h3></h3><p></p></div><button></button></div><button class="atlas-heyet" hidden></button>
   </div>`;
  const find=q=>panel.querySelector(q),view=find('.atlas-view'),paper=find('.paper'),pins=find('.pins'),borders=find('.borders');
  const chooser=find('select'),action=find('.atlas-bottom button');
@@ -132,6 +132,9 @@ function mountAtlas(el,cam){
   find('.atlas-top span').textContent=r.kind;
   find('.atlas-bottom h3').textContent=r.name;
   find('.atlas-bottom p').textContent=r.info+(r.xy?'':' · Konum bilinmiyor');
+  const heyet=atlasHeyeti(cam.layer,r),btn=find('.atlas-heyet');
+  btn.hidden=!heyet;btn.textContent=heyet?.t||'';
+  btn.onclick=()=>{if(heyet&&!S.dead)push(heyet.go)};
   action.hidden=!(isSultan()&&r.go);
   action.innerHTML=action.hidden?'':esc(r.action)+motif('next');
   action.onclick=()=>{if(r.go&&isSultan()&&!S.dead)push(r.go)};
@@ -164,7 +167,7 @@ function mountAtlas(el,cam){
  chooser.onchange=()=>{tap();select(+chooser.value,true)};
  panel.onclick=e=>{
   const b=e.target.closest('button');
-  if(!b||b===action)return;
+  if(!b||b===action||b.classList.contains('atlas-heyet'))return;
   if(b.dataset.pin!=null){if(dragged&&e.detail)return;select(+b.dataset.pin,false)}
   else if(b.dataset.layer!=null){cam.layer=+b.dataset.layer;layer(true)}
   else control(b.dataset.key);

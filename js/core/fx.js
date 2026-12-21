@@ -14,7 +14,7 @@ function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
   else if(k==='akce'){const a=Math.max(-p.akce,kA(v));p.akce+=a;if(a)DL.push(['Kese',(a>0?'+':'−')+fA(Math.abs(a),1)]);continue}
   else if(k==='hz'){const b0=st.ha;st.hz=st.hz+v;const a=st.ha-b0;if(a)DL.push(['Hazine',(a>0?'+':'−')+fA(Math.abs(a),1)]);continue}
   else if(k==='huz'){S.prov.forEach(x=>x.u=Math.max(0,Math.min(100,x.u+v)));lb='Huzursuzluk'}
-  else if(k==='pvu'||k==='pvw'){const x=S.prov.find(y=>y.n===d.pv);if(!x)continue;if(k==='pvu')x.u=Math.max(0,Math.min(100,x.u+v));else x.w=Math.max(1,x.w+v);lb=x.n+(k==='pvu'?' huzursuzluk':' geliri')}
+  else if(k==='pvu'||k==='pvw'){const x=S.prov[d.pvIndex]?.n===d.pv&&d.pv!=null?S.prov[d.pvIndex]:S.prov.find(y=>y.n===d.pv);if(!x)continue;if(k==='pvu')x.u=Math.max(0,Math.min(100,x.u+v));else x.w=Math.max(1,x.w+v);lb=x.n+(k==='pvu'?' huzursuzluk':' geliri')}
   else if(k in st)st[k]=cl(st[k]+v);
   else if(k.startsWith('hu.')){const h=k.slice(3);p.hu[h]=cl(p.hu[h]+v);lb=HU[h]}
   else if(k==='frel'){if(!S.father.alive)continue;S.father.rel=cl(S.father.rel+v)}

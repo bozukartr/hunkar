@@ -64,7 +64,7 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
   if(S.dead){curEv=null;modalClose();return}
   if(out)L(karar?T(ops[i].l,d)+' — '+out:out,'e',dl);
-  if((karar||it.id==='sozVakti')&&S.p.hp>0)save();
+  if((karar||it.id==='sozVakti'||it.id==='vezirRapor'||it.id==='ahd')&&S.p.hp>0)save();
   if(!out){modalClose();curEv=null;afterEvent();return}
   modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
  render()}

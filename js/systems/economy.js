@@ -2,7 +2,7 @@
 function addProv(n){S.prov.push({n:n||pick(['Yeni Sancak','Uç Beyliği']),u:R(40,65),w:R(3,6)});if(n==='İstanbul'&&!S.istanbul){S.istanbul=true;L('İstanbul fethedildi! Payitaht artık İstanbul.','g')}}
 function loseProv(){if(S.prov.length<=4)return null;const i=R(4,S.prov.length-1);return S.prov.splice(i,1)[0].n}
 function economy(){const st=S.st,o=S.of,p=S.p;
- const b=butce();st.ha+=b.net;S.butce=b;
+ const b=butce();st.ha+=b.net;S.butce=b;siyasetYil();
  let au=0;S.prov.forEach(v=>{v.u=Math.max(0,Math.min(100,v.u+(S.vergi-2)*R(1,3)+R(-3,2)+(st.yen<30?1:0)-(has('Zalim')?1:0)-(p.itb>75?1:0)));au+=v.u});au/=S.prov.length;
  const hb=st.halk;st.halk=cl(st.halk+Math.round(((100-au)-st.halk)*.12)+(S.vergi===1?1:S.vergi===3?-2:0)+((has('Cömert')||has('Merhametli'))?1:0)-(has('Zalim')?1:0));
  st.yen=cl(st.yen-R(0,2)+(o.aga.sad>60?1:o.aga.sad<30?-2:0));
@@ -29,5 +29,6 @@ function butce(){const G=gelirTaban(),st=S.st,v=vergiP()/100,df=S.of.def;
   ['Mevâcib (erkân, ulema, kalemiye)',G*.10],['Kaleler ve muhafızlar',G*Math.max(.06,Math.min(.12,.006*S.prov.length))],['Eserler ve vakıfların bakımı',G*Math.min(.08,.004*S.build.length)]];
  if(S.year<1453)cl.push(['Uç beylerine ve akıncılara ihsan',G*.1]);
  if(st.ha<0)cl.push(['Borç faizi',-st.ha*.08]);
+ siyasetButce(gl,cl,G);
  const R2=a=>a.map(([t,x])=>[t,Math.round(x)]),G2=R2(gl),C2=R2(cl);
  return{y:S.year,g:G2,c:C2,net:G2.reduce((a,x)=>a+x[1],0)-C2.reduce((a,x)=>a+x[1],0)}}

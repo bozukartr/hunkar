@@ -31,6 +31,16 @@ Her turda günlük açılır. Yeni 204 olayın 24’ü tur sırasında yaşanan 
 
 Tur bitmeden planı açarak hazırlık yap. Sonraki turda güvenli ya da riskli yolu seçebilir, bir kez ek süre isteyebilir veya sözünden dönebilirsin. Her kişiyle güvenin ayrı tutulur. Planın sonucu bir sonraki teklifte görünür.
 
+## Saltanat ve şehzade kararları
+
+**Saltanat → Devlet → Vezirler** içinden bir makam sahibi seç. Hususi kabulde devletin durumuna göre değişen dosyayı görüşebilir, iki kişiyi yüzleştirebilir veya bire bir görüşme yapabilirsin. Sadakat, ehliyet ve son beş görüşme kişinin sicilinde görünür.
+
+**Vazife ver** ile her makama üç görevden birini ver. Yetki biçimini, masrafı ve başarı ihtimalini karşılaştır. Aynı turda kâtip veya denetçi gönderebilir, emri geri alabilirsin. Sonraki turda raporu değerlendirebilir, başarısız vazifeye bir defa ek süre tanıyabilirsin. Makamın sahibi değişirse eski emir kapanır.
+
+Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanın hedefini seç veya sıradaki kanun için destek topla. Bütçe önceliği, sefer düzeni ve saray himayesi değiştirilene kadar sürer. Sefer gücü hemen, bütçe ve yıllık etkiler yıl değiştiğinde güncellenir.
+
+**Şehzade → Vezirlerle yazış** üzerinden olumlu cevap aldığın kişiden sonraki turda destek isteyebilirsin. Tek bir hami seçebilirsin. Rakiplerin varsa taht yarışında onun yardımına başvurabilirsin. Tahta çıkınca sözünü tutmak, kendi kesenden hediye vermek veya ahdinden dönmek sana kalır.
+
 ## Mülk ve mimar defteri
 
 Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Katalogdaki 100 yeni eşyadan 10 tanesi Kiler bölümündedir ve kullanıldığında tükenir. Diğer yeni eşyaları yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
@@ -106,6 +116,9 @@ js/
     egitim.js         bebeklik ve Enderun
     sancak.js         sancakbeyliği
     kafes.js          Kafes ve sürgün
+    idare.js          dönem kararları ve şehzadenin taht ahdi
+    vezir.js          hususi kabul, vazifeler, raporlar ve sicil
+    siyaset.js        yıllık tercihler, heyetler ve hanedan eğitimi
     royal.js          saltanat, hünkârlık, vezirler, eyaletler, kanunlar
     saglik.js         hekim sistemi
     economy.js        yıllık devlet hesabı
