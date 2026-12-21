@@ -104,7 +104,7 @@ function hazineScr(){const b=S.butce,st=S.st,G=gelirTaban();const row=([t,v])=>(
   hero:`<div class="hzhero"><small>Dış Hazine bakiyesi</small><b class="${st.ha<0?'neg':''}">${fA(st.ha)}</b><span>Yıllık vergi geliri yaklaşık ${fA(G)}${st.ha<0?' · <em>hazine borçta</em>':''}</span></div>`,
   note:'Devletin hazinesi (Dış Hazine) ile padişahın şahsi hazinesi (İç Hazine) ayrıdır. Ulufeler, tersane ve saray masrafları Dış Hazine\'den ödenir.',items:[
   {t:'Vergi oranı',s:'Halkı ve hazineyi etkiler',e:['','Düşük','Orta','Yüksek'][S.vergi],ic:'coins',nb:1,go:vergiScr},
-  {t:'Kese-i hümâyun (İç Hazine)',s:S.icBorc?`Devletin keseye borcu ${fA(S.icBorc)}`:'Padişahın şahsi hazinesi',e:fA(S.p.akce,1),ic:'chest',icc:'var(--gold)',go:mulkScr},
+  {t:'Kese-i hümâyun (İç Hazine)',s:S.icBorc?`Devletin keseye borcu ${fA(S.icBorc)}`:'Padişahın şahsi hazinesi',e:fA(S.p.akce,1),ic:'chest',icc:'var(--gold)',go:mulkSekme('kese')},
   ...(b?[{sec:`${b.y} yılı gelirleri · ${fA(b.g.reduce((a,x)=>a+x[1],0),1)}`},...b.g.map(row),
    {sec:`${b.y} yılı giderleri · ${fA(b.c.reduce((a,x)=>a+x[1],0),1)}`},...b.c.map(([t,v])=>({t,e:'−'+fA(v,1),en:1})),
    {sec:''},{t:b.net>=0?'Yıl sonu fazlası':'Yıl sonu açığı',e:(b.net>=0?'+':'')+fA(b.net,1),en:b.net<0?1:0,ic:b.net>=0?'coins':'danger',icc:b.net>=0?'var(--tur)':'var(--red)'}]

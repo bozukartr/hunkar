@@ -38,6 +38,11 @@ function render(){if(!S)return;const p=S.p;
   banner.dataset.city=city;
   banner.innerHTML=`<span><small>Payitaht</small>${esc(city)}</span><b>${motif('atlas')} Harita</b>`;
  }
+ const asset=$('bAsset');
+ if(S.santiye){
+  asset.dataset.kalan=(S.santiye.teslim-S.year)+' yıl';
+  asset.setAttribute('aria-label','Mülk · İnşaatın bitmesine '+asset.dataset.kalan+' kaldı')
+ }else{delete asset.dataset.kalan;asset.removeAttribute('aria-label')}
  $('av').innerHTML=avatar();$('nm').textContent=title();
  $('sub').textContent=`${p.age} yaşında · ${role()} · ${S.year}`;
  const ak=$('ak'),akT=fA(p.akce,1);if(ak.textContent!==akT){ak.textContent=akT;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
@@ -50,7 +55,7 @@ function render(){if(!S)return;const p=S.p;
  else{const s=S.st;h+=`<div class="bars">${bar('Hazine',s.hz,1,D('ha')?(D('ha')>0?'+':'−')+fA(Math.abs(D('ha')),1):0,fA(s.ha,1))}${bar('Ordu',s.ord,0,D('ord'))}${bar('Donanma',s.don,0,D('don'))}${bar('Halk',s.halk,0,D('halk'))}${bar('Yeniçeri',s.yen,0,D('yen'))}${bar('Ulema',s.ulm,0,D('ulm'))}</div>`}
  $('stats').innerHTML=h;
  const lg=$('log'),isNew=S.log.length!==lastLen;lastLen=S.log.length;
- const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}${x[2]?chips(x[2]):''}</p>`).join('')}</div>`).join('');
+ const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}</p>${x[2]?chips(x[2]):''}`).join('')}</div>`).join('');
  lg.scrollTop=lg.scrollHeight;
  const ab=$('bAge'),pend=S.q.length>0&&!curEv;ab.disabled=S.dead;ab.classList.toggle('pend',pend);
  $('ageLbl').innerHTML=pend?'<b>!</b>Olay':'<b>+</b>Yaş';

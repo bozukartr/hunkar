@@ -14,8 +14,16 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Sefer:** Hedef → komutan → ordu düzeni → öncü → meydan muharebesi → sonuç. Beş adımlı, her adımda karar.
 - **Saray entrikası:** Yaramazlık, dedikodu, sahte mektup, casus, rüşvet, zimmet, zehir.
 - **Mini oyunlar:** Okçuluk ve kılıç (zamanlama), düello, Kafes'ten kaçış (labirent ve muhafız).
-- **Mülk:** 8 kategoride 21 eşya, satış, vakıf, hazine ile kese arası aktarım.
+- **Mülk:** 14 alışveriş kategorisi, 20 hazır konut, özel yapılar, kira, satış, vakıf ve hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
+
+## Mülk ve mimar defteri
+
+Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Katalogdaki 100 yeni eşyadan 10 tanesi Kiler bölümündedir ve kullanıldığında tükenir. Diğer yeni eşyaları yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
+
+**Mülk → Konut → Özel yapı yaptır** yoluyla köşk, yalı veya saray tasarla. Arsa, kat, oda, üslup, malzeme, cephe rengi, iç bezeme, bahçe, ustalar ve 12 özel bölüm arasından seç. Yalı ve iskele için kıyı arsası gerekir. İki oda aileye ayrılır. Keşif defterinde maliyeti, teslim yılını ve yıllık giderleri incele. Taslağın otomatik kaydolur. Başlatınca bedel şahsi kesenden peşin düşer. İnşaat yaş aldıkça ilerler. Yılda bir kez ek ekip tutarak son yıl hariç teslimi bir yıl öne alabilirsin.
+
+**Konutlarım** listesinden taşın, özel odaları kullan veya mülkünü kiraya ver. Kiraya vermek ikameti sonlandırır. Özel yapılarda yıllık bakım ödenemezse yapı 10 puan fazladan yıpranır. Üstteki kese düğmesi kira ve bakım hesabını açar. Varisle devam edildiğinde süren proje ve bitmiş yapılar devredilir. Arsa, fiyat, yapı ve süreler oyun için kurgulanmıştır.
 
 ## Hünkâr Atlası
 
@@ -29,7 +37,7 @@ Atlas, oyundaki kayda göre güncellenir. İşaretler temsili merkezleri göster
 
 Fizikî zemin [Natural Earth](https://www.naturalearthdata.com/) 1:10m kara, göl, akarsu ve gölgeli rölyef verilerinden hazırlandı. Görsel 9°–55° doğu ve 25°–53° kuzeyi kapsar. Her derece boylam 60, her derece enlem 75 pikseldir. Harita çevrimdışı çalışır.
 
-Testleri çalıştırmak için `node --test tests/atlas.test.cjs` komutunu kullan.
+Testleri çalıştırmak için `node --test tests/*.cjs` komutunu kullan.
 
 ## Tarihi doğruluk
 
@@ -63,7 +71,9 @@ js/
     dunya.js          eyaletler, devletler, sancaklar, makamlar, dönemler, doğum seçenekleri
     huylar.js         oyuncu ve NPC huyları, zorluk, etiketler, unvanlar
     lakaplar.js       mezar taşı lakapları
-    items.js          eşya kataloğu, hediyeler
+    items.js          temel eşya kataloğu, hediyeler
+    carsi.js          eylemli ürünler
+    konut.js          arsalar, konutlar ve mimari seçenekler
     tarih.js          yıl sınırları, payitaht ve yer adları
   ui/
     atlas.js          atlas katmanları, yakınlaştırma ve seçim
@@ -74,6 +84,7 @@ js/
     minigame.js       ok atışı ve kaçış labirenti
     create.js         Yeni Hayat: giriş ekranı ve 8 adımlı Kader Defteri sihirbazı
     tomb.js           ölüm, mezar taşı, veraset
+    mimar.js          mimar defteri ve cephe önizlemesi
     menu.js           menü, profil, ayarlar, ilişkiler listesi
   systems/
     npc.js            kişi üretimi, etkileşim menüsü, kişi kaynaklı olaylar
@@ -90,6 +101,7 @@ js/
     entrika.js        saray entrikası
     aktivite.js       faaliyetler
     mulk.js           çarşı ve mülk
+    konut.js          inşaat, teslim ve konut hesabı
   olaylar/
     motor.js          olay motoru ve olay biçiminin açıklaması
     ozel.js           taht kavgası, cülus, isyanlar

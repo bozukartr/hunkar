@@ -12,6 +12,7 @@ function menuScr(){return{t:'Menü',items:[
 function profileScr(){const p=S.p;const tg=p.tr.map(t=>`<div class="tag">${esc(t)}<small>${esc(TR[t])}</small></div>`).join('');
  const sm=[['Yaş',p.age],['Kuşak',S.gen],['Zorluk',DIFF[S.diff][0]],['Dönem',ERA[S.era]?ERA[S.era].t:''],['Saltanat',p.reign+' yıl'],['Eyalet',S.prov.length],['Zafer',S.f.zafer],['Eser',S.build.length],['Çocuk',alive(S.kids).length],['İdam',S.f.idam],['Entrika',S.f.entrika],['Doğum yeri',p.sehir||'İstanbul']];
  return{t:'Profil',hero:`<div class="pc"><span class="pcav">${avatar()}</span><div><h3>${esc(title())}</h3><p>${esc(role())} · ${p.born} doğumlu</p></div></div>`,items:[
+ {t:'İkamet ve mülkler',ic:'palace',s:esc(S.ikamet?esAd(S.ikamet):'Saray dairesi')+(S.santiye?' · İnşaat sürüyor':''),e:S.own.length+' parça',go:mulkSekme('konut')},
  {html:`<h3 class="gh">Huyların</h3><div class="tags">${tg}</div>`},
  {html:`<h3 class="gh">Statlar</h3><div class="gl pad"><div class="bars">${bar('Sağlık',p.hp)}${bar('Mutluluk',p.hap)}${bar('Zekâ',p.sm)}${bar('Karizma',p.ch)}${bar('İtibar',p.itb)}</div></div>`},
  {html:`<h3 class="gh">Hünerler</h3><div class="gl pad"><div class="bars">${Object.keys(HU).map(k=>bar(HU[k],p.hu[k])).join('')}</div></div>`},
@@ -25,6 +26,7 @@ function ayarScr(){return{t:'Ayarlar',items:[
 function helpScr(){return{t:'Nasıl oynanır',items:[
  {t:'Hünkâr Atlası',s:'Payitaht manzarasına dokun. Haritayı sürükleyebilir, iki parmağınla yakınlaştırabilir veya listeden bir yer seçebilirsin. Tahta çıkınca eyaletleri yönetebilir ve diplomasiye geçebilirsin.'},
  {t:'Yaş butonu',s:'Her basış bir yıl. Altın renge dönerse bekleyen bir olay var.'},
+ {t:'Mülk ve inşaat',s:'Çarşıda ad veya etki ara. Aldıklarını Sandık sekmesinden kullan. Konut sekmesinde ev alabilir ya da Mimar defterinde kendi yapını tasarlayabilirsin. İnşaat yaş aldıkça ilerler. Kira ve bakım hesabı için üstteki keseye dokun.'},
  {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
  {t:'Enderun / saray mektebi (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
  {t:'Sancak (14+)',s:'Taht desteği topla, beylerini kazan, rakip kardeşlerini zayıflat.'},
