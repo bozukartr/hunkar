@@ -35,6 +35,7 @@ function mountAtlas(el,cam){
   <div class="atlas-view" aria-label="Harita" tabindex="0">
    <div class="atlas-inscription">${motif('compass')}<strong>Memâlik-i Şâhâne</strong></div>
    <div class="paper"></div>
+   <div class="borders"></div>
    <div class="atlas-key"></div>
    <div class="pins"></div>
    <div class="north" aria-hidden="true">K<i></i></div>
@@ -49,7 +50,7 @@ function mountAtlas(el,cam){
    <div class="atlas-top"><span></span><select aria-label="Haritada yer seç"></select></div>
    <div class="atlas-bottom"><div aria-live="polite"><h3></h3><p></p></div><button></button></div>
   </div>`;
- const find=q=>panel.querySelector(q),view=find('.atlas-view'),paper=find('.paper'),pins=find('.pins');
+ const find=q=>panel.querySelector(q),view=find('.atlas-view'),paper=find('.paper'),pins=find('.pins'),borders=find('.borders');
  const chooser=find('select'),action=find('.atlas-bottom button');
  const ship=`<svg width="138" height="126" viewBox="0 0 100 90" fill="#fbe9b8" stroke="#4f3322" stroke-width="1.6" aria-hidden="true">
   <path d="M4 64L33 70H69L96 57L83 76L21 77Z" fill="#a86733"/>
@@ -83,7 +84,7 @@ function mountAtlas(el,cam){
   const left=(9-cam.lon)*s+width/2,top=(cam.lat-53)*s*1.25+height/2;
   view.style.setProperty('--margin',Math.max(0,top)+'px');
   view.classList.toggle('overview',top>100);
-  paper.style.transform=`translate(${left}px,${top}px) scale(${s/60})`;
+  paper.style.transform=borders.style.transform=`translate(${left}px,${top}px) scale(${s/60})`;
   const project=([lon,lat])=>[left+(lon-9)*s,top+(53-lat)*s*1.25];
   const used=[];
   // Önce seçili nokta, sonra kalan merkezler. Çakışan isimleri yakınlaştıkça aç.
@@ -138,8 +139,8 @@ function mountAtlas(el,cam){
  }
  function layer(reset){
   rows=atlasRows(cam.layer);
-  find('.atlas-key').innerHTML=cam.layer===1?'Devlet · <i>Soğuk / Düşman</i> · <b>Müttefik</b>':
-   cam.layer===2?'Payitaht · Doğum yeri':'Eyalet · <i>Payitaht / Huzursuzluk</i>';
+  find('.atlas-key').innerHTML=(cam.layer===1?'Devlet · <i>Soğuk / Düşman</i> · <b>Müttefik</b>':
+   cam.layer===2?'Payitaht · Doğum yeri':'Eyalet · <i>Payitaht / Huzursuzluk</i>')+'<span class="sk"><u></u>Sınır'+(S.nat.some(n=>n.trib)||(S.year>=1478&&S.year<1783)?' <s></s>Haraçgüzar':'')+'</span>';
   panel.querySelectorAll('[data-layer]').forEach((b,i)=>b.setAttribute('aria-pressed',String(cam.layer===i)));
   chooser.innerHTML=rows.map((r,i)=>`<option value="${i}">${esc(r.name)} · ${esc(r.kind)}</option>`).join('');
   pins.innerHTML=rows.map((r,i)=>`<button class="pin ${r.tone||''}" data-pin="${i}" aria-label="${esc(r.name+' · '+r.kind)}"><i>${motif(r.icon)}</i><b>${esc(r.name)}</b></button>`).join('');
@@ -158,6 +159,7 @@ function mountAtlas(el,cam){
   if(k==='fit'){cam.scale=min;cam.lon=32;cam.lat=39;schedule()}
   else zoom(k==='+'?1.5:1/1.5);
  }
+ borders.innerHTML=sinirSVG();
  paper.innerHTML=water.map(([t,lon,lat])=>`<em style="left:${(lon-9)*60}px;top:${(53-lat)*75}px">${t}</em>`).join('');
  chooser.onchange=()=>{tap();select(+chooser.value,true)};
  panel.onclick=e=>{
