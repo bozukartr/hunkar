@@ -2,15 +2,7 @@
 let tab='kisi',lastLen=0;
 function snap(){const p=S.p,t=S.st;return{hp:p.hp,hap:p.hap,sm:p.sm,ch:p.ch,itb:p.itb,destek:p.destek,not:p.not,hz:t.hz,ha:t.ha,ord:t.ord,don:t.don,halk:t.halk,yen:t.yen,ulm:t.ulm,akce:p.akce}}
 function block(){S.log.push({a:S.p.age,y:S.year,l:[],s:snap()});if(S.log.length>120)S.log.shift()}
-function L(t,c,dl,resim){
- const entry=[t,c||'',dl&&dl.length?dl:0];
- if(resim)entry.push(resim);
- S.log[S.log.length-1].l.push(entry)
-}
-function gunlukSatiri([t,c,dl,resim]){
- const icon=simge(resim);
- return `<div class="kayit ${esc(c||'')}">${icon}<div>${esc(t)}${dl?chips(dl):''}</div></div>`
-}
+function L(t,c,dl){S.log[S.log.length-1].l.push([t,c||'',dl&&dl.length?dl:0])}
 function face(o){
  const female=o.sex==='k',age=o.age??20,royal=o.ph==='padisah',baby=age<6;
  const skin=o.skin||'#edbb8e',hair=age>55?'#dad3c4':age>42?'#785c48':'#452b23';
@@ -44,13 +36,11 @@ function render(){if(!S)return;const p=S.p;
  const city=pay(),banner=$('openAtlas');
  if(banner.dataset.city!==city){
   banner.dataset.city=city;
-  banner.innerHTML=`${simge(city)}<span><small>Payitaht</small>${esc(city)}</span><b>${motif('atlas')} Harita</b>`;
+  banner.innerHTML=`<span><small>Payitaht</small>${esc(city)}</span><b>${motif('atlas')} Harita</b>`;
  }
  $('av').innerHTML=avatar();$('nm').textContent=title();
  $('sub').textContent=`${p.age} yaşında · ${role()} · ${S.year}`;
  const ak=$('ak'),akT=fA(p.akce,1);if(ak.textContent!==akT){ak.textContent=akT;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
- const taskIcon=$('bTask').firstElementChild;
- if(taskIcon.dataset.simge!==evreSimge[p.phase])taskIcon.outerHTML=simge(evreSimge[p.phase])||motif('palace');
  $('taskLbl').textContent={bebek:'Bebek',cocuk:edu(),sancak:'Sancak',padisah:'Saltanat',kafes:'Kafes',surgun:'Sürgün'}[p.phase];
  const pad=p.phase==='padisah';if(!pad&&tab==='devlet')tab='kisi';
  let h=`<div class="tabs" role="tablist"><button data-t="kisi" class="${tab==='kisi'?'on':''}">Şahsî</button><button data-t="huner" class="${tab==='huner'?'on':''}">Hüner</button>${pad?`<button data-t="devlet" class="${tab==='devlet'?'on':''}">Devlet</button>`:''}</div>`;
@@ -60,7 +50,7 @@ function render(){if(!S)return;const p=S.p;
  else{const s=S.st;h+=`<div class="bars">${bar('Hazine',s.hz,1,D('ha')?(D('ha')>0?'+':'−')+fA(Math.abs(D('ha')),1):0,fA(s.ha,1))}${bar('Ordu',s.ord,0,D('ord'))}${bar('Donanma',s.don,0,D('don'))}${bar('Halk',s.halk,0,D('halk'))}${bar('Yeniçeri',s.yen,0,D('yen'))}${bar('Ulema',s.ulm,0,D('ulm'))}</div>`}
  $('stats').innerHTML=h;
  const lg=$('log'),isNew=S.log.length!==lastLen;lastLen=S.log.length;
- const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(gunlukSatiri).join('')}</div>`).join('');
+ const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}${x[2]?chips(x[2]):''}</p>`).join('')}</div>`).join('');
  lg.scrollTop=lg.scrollHeight;
  const ab=$('bAge'),pend=S.q.length>0&&!curEv;ab.disabled=S.dead;ab.classList.toggle('pend',pend);
  $('ageLbl').innerHTML=pend?'<b>!</b>Olay':'<b>+</b>Yaş';

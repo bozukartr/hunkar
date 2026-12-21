@@ -14,22 +14,22 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Sefer:** Hedef → komutan → ordu düzeni → öncü → meydan muharebesi → sonuç. Beş adımlı, her adımda karar.
 - **Saray entrikası:** Yaramazlık, dedikodu, sahte mektup, casus, rüşvet, zimmet, zehir.
 - **Mini oyunlar:** Okçuluk ve kılıç (zamanlama), düello, Kafes'ten kaçış (labirent ve muhafız).
-- **Mülk:** 8 kategoride 21 satılık eşya ve ahırda yetişen 2 at. Çarşıda, envanterde ve günlükte aynı eşyanın simgesi değişmez. 5 hediye ve 10 tüccar ürünü de ayrı çizimlere sahiptir.
+- **Mülk:** 8 kategoride 21 eşya, satış, vakıf, hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
 ## Hünkâr Atlası
 
-Payitahtın yanındaki **Harita** düğmesine dokunarak veya menüden atlası aç. Haritayı sürükle, iki parmağınla veya + ve − düğmeleriyle yakınlaştır. Masaüstünde fare tekeri ve ok tuşları da çalışır. Yakın konumların tamamına alttaki yer listesinden ulaşabilirsin.
+Payitaht manzarasına dokunarak veya menüden atlası aç. Haritayı sürükle, iki parmağınla veya + ve − düğmeleriyle yakınlaştır. Masaüstünde fare tekeri ve ok tuşları da çalışır. Yakın konumların tamamına alttaki yer listesinden ulaşabilirsin.
 
 - **Eyaletler** gelir ve huzursuzluğu gösterir. Padişahken seçtiğin eyaletin yönetim ekranını açabilirsin.
 - **Devletler** ilişkileri, güç düzeyini ve fethedilebilir eyalet sayısını gösterir. Padişahken diplomasi ekranından elçi gönderebilir veya sefer ilan edebilirsin.
 - **Hanedan** payitahtı, doğduğun şehri ve sancakbeyliğin sırasında görev yerini gösterir.
 
-Atlas, oyundaki kayda göre güncellenir. İşaretler temsili merkezleri gösterir. Kesin tarihî sınırlar çizilmez. Konumu belirsiz kurgusal eyaletler yalnızca listede görünür.
+Atlas, oyundaki kayda göre güncellenir. İşaretler temsili merkezleri gösterir. Kesin tarihî sınırlar çizilmez. Konumu belirsiz kurgusal eyaletler yalnızca listede görünür. Şehir manzaraları dönemden esinlenen illüstrasyonlardır.
 
 Fizikî zemin [Natural Earth](https://www.naturalearthdata.com/) 1:10m kara, göl, akarsu ve gölgeli rölyef verilerinden hazırlandı. Görsel 9°–55° doğu ve 25°–53° kuzeyi kapsar. Her derece boylam 60, her derece enlem 75 pikseldir. Harita çevrimdışı çalışır.
 
-Testleri çalıştırmak için `node --test tests/*.cjs` komutunu kullan.
+Testleri çalıştırmak için `node --test tests/atlas.test.cjs` komutunu kullan.
 
 ## Tarihi doğruluk
 
@@ -49,7 +49,7 @@ Oyun, iOS ve Android'de ana ekrana eklenebilen bir PWA'dır: `manifest.webmanife
 index.html            kabuk, PWA etiketleri ve betik sırası
 manifest.webmanifest  PWA tanımı
 sw.js                 çevrimdışı önbellek
-art/                  kavuk, 64 simgelik çizim tablosu ve atlas zemini
+art/                  payitaht manzaraları ve atlas zemini
 icons/                uygulama ikonları ve iOS açılış ekranları
 style.css             tüm görünüm (native liste, ekran yığını, olay kartı, mini oyunlar)
 js/

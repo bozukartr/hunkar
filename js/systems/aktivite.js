@@ -1,18 +1,18 @@
 /* aktivite.js — faaliyetler: hünerler, zihin ve beden, eğlence, av, gezi, hekim, entrika, harem, tebdil */
 function aktiviteScr(){const p=S.p,a=p.age,pad=isSultan(),kf=p.phase==='kafes';
- if(a<4)return{t:'Faaliyet',items:[{t:'Bunun için çok küçüksün',resim:'besik',s:'Faaliyetler 4 yaşında açılır.'}]};
+ if(a<4)return{t:'Faaliyet',items:[{t:'Bunun için çok küçüksün',s:'Faaliyetler 4 yaşında açılır.'}]};
  return{t:'Faaliyet',items:[
- {t:'Yaşam',resim:'lale',s:'Yaşam tarzı, günlük düzen, uğraşlar, sosyal hayat',ic:'sun',icc:'var(--gold)',go:yasamScr},
+ {t:'Yaşam',s:'Yaşam tarzı, günlük düzen, uğraşlar, sosyal hayat',ic:'sun',icc:'var(--gold)',go:yasamScr},
  {sec:'Kendini geliştir'},
- {t:'Hünerler',resim:'yay',s:'Kılıç, okçuluk, hat, şiir, musiki, kuyumculuk',ic:'bow',icc:'var(--cob)',go:hunerScr},
- {t:'Zihin ve beden',resim:'kutuphane',s:'Kütüphane, tefekkür, idman, perhiz, hamam',ic:'book',icc:'var(--cob)',go:zihinScr},
+ {t:'Hünerler',s:'Kılıç, okçuluk, hat, şiir, musiki, kuyumculuk',ic:'bow',icc:'var(--cob)',go:hunerScr},
+ {t:'Zihin ve beden',s:'Kütüphane, tefekkür, idman, perhiz, hamam',ic:'book',icc:'var(--cob)',go:zihinScr},
  {sec:'Keyif'},
- {t:'Eğlence',resim:'ud',s:'Satranç, cirit, musiki meclisi, kayık',ic:'lyre',icc:'var(--tur)',go:eglenceScr},
+ {t:'Eğlence',s:'Satranç, cirit, musiki meclisi, kayık',ic:'lyre',icc:'var(--tur)',go:eglenceScr},
  A({k:'av',t:'Ava çık',s:'Av yeri seç',ic:'bow',icc:'var(--tur)',dis:a<12||kf,go:avScr}),
  A({k:'gezi',t:'Gezi',s:'Bursa, Edirne, Konya...',ic:'compass',icc:'var(--tur)',dis:a<10||kf,go:geziScr}),
- {t:'Hekim',resim:'hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--red)',go:hekimScr},
+ {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--red)',go:hekimScr},
  {sec:'Saray hayatı'},
- {resim:'kandil',t:a<12?'Yaramazlık':'Saray entrikası',s:a<12?'Helva aşır, kalem sakla...':'Dedikodu, sahte mektup, casus, zehir',ic:'eye',icc:'var(--red)',go:entrikaScr},
+ {t:a<12?'Yaramazlık':'Saray entrikası',s:a<12?'Helva aşır, kalem sakla...':'Dedikodu, sahte mektup, casus, zehir',ic:'eye',icc:'var(--red)',go:entrikaScr},
  A({k:'harem',t:'Harem\'i ziyaret et',s:'Yeni bir haseki?',ic:'heart',icc:'var(--red)',dis:a<16||kf,fn:()=>{if(S.harem.filter(h=>h.alive).length<5&&chance(.5)){S.q.push({id:'cariye',d:{z:pick(FN)}});return null}FX('hap+3');return'Harem\'de musiki meclisine katıldın.'}}),
  ...(pad?[A({k:'tebdil',t:'Tebdil-i kıyafet gez',s:'Kılık değiştirip halkın arasına karış',ic:'coat',icc:'var(--red)',fn:()=>{const r=R(1,6);
   if(r===1){FX('halk+6 itb+3');return'Bir kadının rüşvet aldığını gördün; hemen azlettirdin.'}
@@ -48,7 +48,7 @@ function avScr(){const go=(t,s,fx,risk,txt)=>({t,s,fn:()=>{S.done.av=1;S.f.av++;
  go('Edirne ormanları','Geyik ve yaban domuzu','hap+7 hp+3 hu.ok+2',.06,()=>`Edirne ormanlarında ${pick(['heybetli bir geyik','bir yaban domuzu'])} avladın.`),
  go('Bursa, Uludağ','Ayı avı · tehlikeli','hap+10 ch+4 hu.ok+3 itb+2',.14,()=>'Uludağ\'da bir ayı avladın! Hikâyesi dilden dile dolaşıyor.'),
  go('Şahinle kuş avı','Zarif bir av','hap+5 hu.ok+1',.01,()=>'Şahinin havada bir turna yakaladı.')]}}
-function geziScr(){const p=S.p,go=(t,s,c,fx,txt)=>({t,resim:({'Bursa':'Bursa','Edirne Sarayı':'Edirne','Konya':'ney'})[t]||'kandil',s:s+' · '+fK(c),e:fA(kA(c),1),dis:p.akce<kA(c),fn:()=>{S.done.gezi=1;FX('akce-'+c+' '+fx);pop();return txt}});
+function geziScr(){const p=S.p,go=(t,s,c,fx,txt)=>({t,s:s+' · '+fK(c),e:fA(kA(c),1),dis:p.akce<kA(c),fn:()=>{S.done.gezi=1;FX('akce-'+c+' '+fx);pop();return txt}});
  return{t:'Gezi',items:[
  go('Bursa','Ecdat türbeleri ve kaplıcalar',20,'hap+6 hp+3','Bursa\'da ecdadının türbelerini ziyaret edip kaplıcada dinlendin.'),
  go('Edirne Sarayı','Av ve şenlikler',30,'hap+8','Edirne Sarayı\'nda şenliklerle bir yaz geçirdin.'),

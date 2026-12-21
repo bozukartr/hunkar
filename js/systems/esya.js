@@ -11,7 +11,7 @@ const esAd=k=>{const i=itm(k),d=esD(k);return d.ad?`${d.ad} · ${i.t}`:i.t};
 const S_DON=()=>S.don||(S.don={});
 function donGuc(){const d=S_DON();let g=0;if(d.at&&S.own.includes(d.at))g+=(AT_GUC[d.at]||0)+Math.round(esD(d.at).bag/30);if(d.silah&&S.own.includes(d.silah))g+=SILAH_GUC[d.silah]||0;return g}
 function esCikar(k){S.own=S.own.filter(x=>x!==k);const d=S_DON();['at','silah','giyim'].forEach(s=>{if(d[s]===k)d[s]=null});if(S.ikamet===k)S.ikamet=null;if(S.esya)delete S.esya[k]}
-function adKoyScr(k){const i=itm(k),d=esD(k),L=ESYA_AD[i.c]||ESYA_AD.Hayvanlar;return{t:'Ad koy',hero:simge(k),note:`${i.t} için bir ad seç.`,items:shuffle(L.slice()).slice(0,6).map(n=>({t:n,fn:()=>{d.ad=n;d.bag=cl(d.bag+5);pop();return`${i.t} artık "${n}" diye anılıyor.`}}))}}
+function adKoyScr(k){const i=itm(k),d=esD(k),L=ESYA_AD[i.c]||ESYA_AD.Hayvanlar;return{t:'Ad koy',note:`${i.t} için bir ad seç.`,items:shuffle(L.slice()).slice(0,6).map(n=>({t:n,fn:()=>{d.ad=n;d.bag=cl(d.bag+5);pop();return`${i.t} artık "${n}" diye anılıyor.`}}))}}
 function hilatScr(k){const i=itm(k),kisi=PEOPLE().filter(x=>x&&x.alive&&!x.gone&&x.age>=14&&x!==S.p);
  return{t:'Kime giydirilsin?',items:[...(isSultan()?[{sec:'Vezirler'},...OFF.map(([o,t])=>({t:S.of[o].name,s:t,fn:()=>{S.of[o].sad=cl(S.of[o].sad+(k==='kurk'?18:10));esCikar(k);pop();pop();FX('itb+1');DL.push([S.of[o].name,'+']);return`${S.of[o].name}'ya ${i.t.toLowerCase()} hil'at olarak giydirildi.`}}))]:[]),
   {sec:'Yakınların'},...kisi.map(x=>({t:x.name,s:x.role||'',fn:()=>{x.rel=cl(x.rel+(k==='kurk'?20:12));esCikar(k);pop();pop();DL.push([x.name,'+']);return`${x.name}'e ${i.t.toLowerCase()} giydirdin.`}}))]}}
@@ -69,7 +69,7 @@ function esyaScr(k){return()=>{const i=itm(k),d=esD(k),c=i.c,p=S.p,dn=S_DON(),ke
  if(ESYA_AD[c]||c==='Atlar')it.push({t:d.ad?'Adını değiştir':'Ad koy',s:d.ad||'',ic:'pen',icc:'var(--mute)',go:()=>adKoyScr(k)});
  if(!['Hayvanlar'].includes(c)&&k!=='tay')it.push({t:'Vakfet',s:'Bir camiye ya da medreseye bağışla · itibar',ic:'palace',icc:'var(--tur)',fn:()=>{esCikar(k);FX(`itb+${Math.min(6,2+Math.round(i.p/40))} ulm+2 hap+1`);pop();return`${i.t} vakfedildi.`}});
  if(!itm(k).gizli||k==='yetis')it.push({t:'Sat',e:fA(kA(i.p/2),1),ic:'coins',icc:'var(--mute)',fn:()=>{esCikar(k);S.p.akce+=kA(i.p/2);FX('hap-1');DL.push(['Kese','+'+fA(kA(i.p/2),1)]);pop();return`${i.t} satıldı.`}});
- return{t:'Eşya',hero:esyaBaslik(k,esAd(k),`${esc(i.s)}<br>${durum}${ozel.length?' · <b>'+ozel.join(', ')+'</b>':''}`),items:it.map(r=>({...r,gunlukResmi:k}))}}}
+ return{t:esAd(k),note:`${esc(i.s)}<br>${durum}${ozel.length?' · <b>'+ozel.join(', ')+'</b>':''}`,items:it}}}
 /* yıllık: yaşlanma, yıpranma, ölüm, tayın büyümesi, kira, rehin süresi, ikamet */
 function esyaYil(){S.own.slice().forEach(k=>{const i=itm(k);if(!i)return;const d=esD(k);
  if(i.c==='Atlar'||i.c==='Hayvanlar'){d.yas++;if(OMUR[k]&&d.yas>=OMUR[k]-3&&chance(.25)){esCikar(k);DL=[];FX('hap-6');L(`${d.ad||i.t} yaşlılıktan öldü. Ahırda yeri boş kaldı.`,'b',DL.slice());return}}
@@ -78,4 +78,4 @@ function esyaYil(){S.own.slice().forEach(k=>{const i=itm(k);if(!i)return;const d
  if(S.kira&&S.kira[k]){S.p.akce+=kA(i.p*.05)}});
  if(S.ikamet&&S.own.includes(S.ikamet))FX(S.ikamet==='kasir'?'hap+2 hp+1':'hap+1 hp+1');
  if(S.rehin)Object.entries(S.rehin).forEach(([k,r])=>{if(S.year>r.y){delete S.rehin[k];L(`${itm(k).t} rehin süresi doldu; sarrafın oldu.`,'b')}})}
-function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,resim:k,s:`${r.y} yılına kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}
+function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,s:`${r.y} yılına kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}
