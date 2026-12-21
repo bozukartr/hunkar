@@ -39,19 +39,20 @@
  <header class="top">
   <button class="av" id="av" aria-label="Profil"></button>
   <button class="who" id="whoBtn" aria-label="Profil"><h1 id="nm">Hünkâr</h1><p id="sub">Bir şehzadenin hayatı</p></button>
-  <button id="keseBtn" class="akce" aria-label="Kese hesabını aç">Kese<b id="ak">0</b></button>
+  <button id="keseBtn" class="akce" aria-label="Kese hesabını aç"><span data-icon="coins"></span><b id="ak">0</b></button>
   <button class="mbtn" id="menuBtn" aria-label="Menü"><svg width="20" height="20" viewBox="0 0 20 20" fill="#fff"><rect y="3" width="20" height="2.4" rx="1"/><rect y="9" width="20" height="2.4" rx="1"/><rect y="15" width="20" height="2.4" rx="1"/></svg></button>
  </header>
  <button id="openAtlas" class="panorama" aria-label="Hünkâr Atlası"></button>
  <main class="log" id="log" aria-live="polite"></main>
  <section class="stats" id="stats"></section>
- <nav class="nav">
-  <button id="bTask"><span data-icon="palace"></span><span id="taskLbl">Görev</span></button>
-  <button id="bAsset"><span data-icon="chest"></span>Mülk</button>
-  <button id="bAge" class="age" aria-label="Bir yıl yaşlan"><span id="ageLbl"><b>+</b>Yaş</span></button>
-  <button id="bRel"><span data-icon="kin"></span>İlişkiler</button>
-  <button id="bAct"><span data-icon="bow"></span>Faaliyet</button>
+ <nav class="nav" aria-label="Oyun">
+  <button id="bTask" aria-label="Görevler"><span data-icon="palace"></span></button>
+  <button id="bAsset" aria-label="Mülk"><span data-icon="chest"></span></button>
+  <button id="bAge" class="age" aria-label="Bir yıl yaşlan"><span><span data-icon="yearPlus"></span></span></button>
+  <button id="bRel" aria-label="İlişkiler"><span data-icon="people"></span></button>
+  <button id="bAct" aria-label="Faaliyet"><span data-icon="compass"></span></button>
  </nav>
+ <div id="hudHint" class="hud-hint" aria-hidden="true" hidden></div>
  <div id="stack"></div>
  <div class="modal" id="modal"><div class="card"><div class="ch"><span class="ico" id="mIco"></span><b id="mT"></b><span class="cat" id="mCat"></span></div><div class="cb" id="mB"></div><div class="cc" id="mC"></div></div></div>
  <div class="toast" id="toast"></div>
@@ -84,6 +85,7 @@
 <script src="js/ui/sinir.js"></script>
 <script src="js/ui/app.js"></script>
 <script src="js/ui/miktar.js"></script>
+<script src="js/ui/hud.js"></script>
 <script src="js/ui/render.js"></script>
 <script src="js/ui/modal.js"></script>
 <script src="js/ui/minigame.js"></script>

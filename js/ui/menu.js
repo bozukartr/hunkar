@@ -25,7 +25,7 @@ function ayarScr(){return{t:'Ayarlar',items:[
  {t:'Titreşim',s:'Destekleyen cihazlarda',e:SET.vib?'Açık':'Kapalı',fn:()=>{SET.vib=!SET.vib;saveSet();refresh();return undefined}}]}}
 function helpScr(){return{t:'Nasıl oynanır',items:[
  {t:'Hünkâr Atlası',s:'Payitaht manzarasına dokun. Haritayı sürükleyebilir, iki parmağınla yakınlaştırabilir veya listeden bir yer seçebilirsin. Tahta çıkınca eyaletleri yönetebilir ve diplomasiye geçebilirsin.'},
- {t:'Yaş butonu',s:'Her basış bir yıl. Altın renge dönerse bekleyen bir olay var.'},
+ {t:'Ana ekran',s:'Simgenin ne yaptığını görmek için üzerine basılı tut. Bir göstergeye dokunarak değerini ve varsa değişimini oku. Alt sıradaki artılı takvim bir yıl ilerletir. Altın ünlem, bekleyen kararı açar.'},
  {t:'Mülk ve inşaat',s:'Çarşıda ad veya etki ara. Aldıklarını Sandık sekmesinden kullan. Konut sekmesinde ev alabilir ya da Mimar defterinde kendi yapını tasarlayabilirsin. İnşaat yaş aldıkça ilerler. Kira ve bakım hesabı için üstteki keseye dokun.'},
  {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
  {t:'Enderun / saray mektebi (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
