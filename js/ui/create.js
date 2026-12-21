@@ -14,7 +14,7 @@ const EMB={
  x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const svgI=k=>`<svg viewBox="0 0 24 24">${EMB[k]||ICO[k]||''}</svg>`;
 const OPT={
- sehir:{icon:k=>simge(sehirSimge(k))||svgI('dome')},
+ sehir:{icon:()=>svgI('dome')},
  anne:{icon:k=>svgI({Haseki:'crown',Cariye:'heart','Prenses':'scroll','Türkmen beyi kızı':'tent'}[k])},
  sira:{icon:k=>`<i>${{'İlk oğul':'1','Ortanca':'2','En küçük':'3+'}[k]}</i>`},
  era:{icon:k=>`<i class="y">${ERA[k].y}</i>`},
@@ -47,7 +47,7 @@ function stepBody(i){const s=STEPS[i];
  return`<div class="ferman"><div class="fhead"><span class="tugra">${svgI('crown')}</span><b>Kader Defteri</b><small>${ERA[CR.era].y} · Saray-ı Hümâyun</small></div><p class="fintro">İşbu defterde kaydı olan şehzadenin kaderi şöyle yazılmıştır:</p>${rows.map(([a,b,j])=>`<button class="frow" data-go="${j}"><span>${a}</span><b>${esc(b)}</b><i class="chev"></i></button>`).join('')}<div class="seal">${svgI('star')}</div></div>`}
 function showStart(){const st=$('start');const i=CR.step;
  if(i<0){const has=!!loadSave();
-  st.innerHTML=`<div class="home"><div class="title-art"><img src="art/kavuk.webp" alt=""></div><h1>Hünkâr</h1><div class="flourish">${motif("tulip")}</div><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>
+  st.innerHTML=`<div class="home"><div class="title-art"></div><div class="flourish">${motif("tulip")}</div><h1>Hünkâr</h1><p class="lead">Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet.</p>
   <div class="hbtns">${has?`<button class="btn" id="contBtn">${motif('book')}Kaldığın yerden devam et</button>`:''}
   <button class="btn r" id="rndBtn">${svgI("dice")}Rastgele hayat</button>
   <button class="btn gold" id="customBtn">${svgI('scroll')}Kader defterini yaz</button>

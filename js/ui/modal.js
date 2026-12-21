@@ -31,9 +31,9 @@ function modal(o){/* o: {title,cat,text,html,btns:[{l,h,dis,p}],pick(i),tone} */
  const wasOpen=m.classList.contains('on')&&!m.classList.contains('closing');
  m.classList.remove('closing');
  const[col,ic]=catStyle(o.cat);card.style.setProperty('--cc',col);
- $('mIco').innerHTML=(!o.urun&&simge(o.resim))||`<svg viewBox="0 0 24 24">${ICO[ic]}</svg>`;
+ $('mIco').innerHTML=`<svg viewBox="0 0 24 24">${ICO[ic]}</svg>`;
  $('mT').textContent=o.title||title();$('mCat').textContent=o.cat==='Enderun'?edu():(o.cat||'Olay');
- $('mB').innerHTML=(o.urun?simge(o.resim):'')+(o.html||esc(o.text||''));
+ $('mB').innerHTML=o.html||esc(o.text||'');
  $('mC').className='cc';
  $('mC').innerHTML=o.btns.map((b,i)=>`<button data-o="${i}" style="--i:${i}" class="${b.p?'p':''}" ${b.dis?'disabled':''}>${esc(b.l)}${b.h?`<small>${esc(b.h)}</small>`:''}</button>`).join('');
  $('mC').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled||_mLock||m.classList.contains('closing'))return;_mLock=true;tap(true);

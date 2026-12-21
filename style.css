@@ -1,13 +1,13 @@
-/* Hünkâr — Zümrüt ve altın, native mobil uygulama görünümü */
+/* Hünkâr — İznik çinisi paleti, native mobil uygulama görünümü */
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0c2422);--grp:light-dark(#f5efe2,#081d1b);--card:light-dark(#ffffff,#12332f);--soft:light-dark(#f7f4ec,#12332f);
- --ink:light-dark(#162e29,#eef1fa);--mute:light-dark(#53665e,#abc4b9);--line:light-dark(#e5decd,#2e514a);
- --cob:#07554d;--cobt:light-dark(#07554d,#72d4c1);--tur:#13958f;--turt:light-dark(#0e7a75,#3fd0c8);--red:#c4302b;--redt:light-dark(#b02a25,#ff7a73);--gold:#d9a521;--hd:light-dark(#073e39,#092e2d);
+ --bg:light-dark(#ffffff,#0b1226);--grp:light-dark(#eef1f8,#070c1c);--card:light-dark(#ffffff,#141d3a);--soft:light-dark(#f1f4fb,#141d3a);
+ --ink:light-dark(#151a2e,#eef1fa);--mute:light-dark(#5a6382,#9aa3c4);--line:light-dark(#dfe4f0,#253058);
+ --cob:#1b3f9a;--cobt:light-dark(#1b3f9a,#8fb0ff);--tur:#13958f;--turt:light-dark(#0e7a75,#3fd0c8);--red:#c4302b;--redt:light-dark(#b02a25,#ff7a73);--gold:#d9a521;--hd:light-dark(#1b3f9a,#101a3d);
  --ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
-body{margin:0;background:light-dark(#d8dfd4,#051310);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body{margin:0;background:light-dark(#dfe5f3,#03060f);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 input{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
@@ -33,10 +33,9 @@ button:active{transform:scale(.97)}
 .yr{margin-bottom:14px}
 .yr h3{font-size:15px;color:var(--cobt);display:flex;gap:8px;align-items:baseline}
 .yr h3 small{font:600 12px "Nunito Sans";color:var(--mute)}
-.yr .kayit{margin:5px 0 0;font-size:15px;display:flex;align-items:flex-start;gap:9px}
-.yr .kayit .simge{width:34px;border:1px solid var(--line)}
-.yr .kayit.g{color:var(--turt);font-weight:700}.yr .kayit.b{color:var(--redt);font-weight:700}
-.yr .kayit.e{padding-left:10px;border-left:3px solid var(--line)}
+.yr p{margin:5px 0 0;font-size:15px}
+.yr p.g{color:var(--turt);font-weight:700}.yr p.b{color:var(--redt);font-weight:700}
+.yr p.e{padding-left:10px;border-left:3px solid var(--line)}
 .yr.new{animation:slide .35s var(--ease)}@keyframes slide{from{opacity:0;transform:translateY(12px)}}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .chip{font:800 11.5px/1 "Nunito Sans";padding:4px 7px;border-radius:20px;background:light-dark(#e3f4f3,#0f3533);color:var(--turt)}
@@ -106,7 +105,7 @@ button:active{transform:scale(.97)}
 .modal.closing{animation:mfadeOut .24s ease both;pointer-events:none}
 @keyframes mfade{from{background:#050a1c00;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes mfadeOut{to{background:#050a1c00;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
-.card{--cc:#07554d;width:100%;max-width:420px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:24px;box-shadow:0 24px 60px #0007;transform-origin:50% 100%;transition:box-shadow .3s}
+.card{--cc:#1b3f9a;width:100%;max-width:420px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:24px;box-shadow:0 24px 60px #0007;transform-origin:50% 100%;transition:box-shadow .3s}
 .card.enter{animation:cardIn .55s cubic-bezier(.17,1.3,.4,1) both}
 @keyframes cardIn{0%{transform:translateY(105%) scale(.94);opacity:.4}60%{opacity:1}100%{transform:none}}
 .modal.closing .card{animation:cardOut .24s cubic-bezier(.5,0,.9,.4) both}
@@ -167,7 +166,7 @@ button:active{transform:scale(.97)}
 /* Yeni hayat: giriş ve Kader Defteri sihirbazı */
 #start{padding:0;justify-content:center}
 .home{width:100%;max-width:360px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;align-items:center}
-
+.home .appicon{animation:splIn .6s cubic-bezier(.2,1.4,.4,1) both}
 .home h1{margin-top:12px}
 .hbtns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .hbtns .btn{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;animation:btnIn .45s var(--ease) both}
@@ -203,7 +202,7 @@ button:active{transform:scale(.97)}
 .wzname{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:6px}
 .wzav{width:116px;height:116px;border-radius:50%;overflow:hidden;border:3px solid #e8c45c;box-shadow:0 10px 26px #0005}
 .nmrow{display:flex;gap:8px;width:100%}
-.nmrow input{flex:1;padding:14px;border-radius:14px;border:0;font-size:17px;font-weight:700;color:#162e29;background:#fff;text-align:center}
+.nmrow input{flex:1;padding:14px;border-radius:14px;border:0;font-size:17px;font-weight:700;color:#151a2e;background:#fff;text-align:center}
 .dice{width:54px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;color:#fff}
 .dice svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
 .sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -262,8 +261,8 @@ button:active{transform:scale(.97)}
 .dpad button{height:52px;border-radius:12px;background:var(--soft);font-size:20px;font-weight:800}
 
 /* açılış */
-.splash{position:absolute;inset:0;z-index:20;background:#073e39;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8c45c;transition:opacity .45s,visibility .45s}
-.splash img{width:132px;height:132px;border-radius:50%;animation:splIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.splash{position:absolute;inset:0;z-index:20;background:#183b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8c45c;transition:opacity .45s,visibility .45s}
+.splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 12px 30px #0006;animation:splIn .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes splIn{from{transform:scale(.6);opacity:0}}
 .splash b{font:700 40px Philosopher,serif;margin-top:8px}
 .splash small{color:#c8d7c8;font-weight:600}
@@ -282,34 +281,36 @@ html.standalone .app{box-shadow:none;max-width:none}
 @media (min-width:600px){html.standalone .app{max-width:520px}}
 img{-webkit-user-drag:none;user-select:none}
 
-/* Zümrüt, pirinç şeritler ve payitaht simgeleri */
+/* İznik mavisi, pirinç şeritler ve payitaht manzaraları */
 svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
 .nav .motif{width:26px;height:26px;color:var(--cobt)}
 .st span{display:flex;align-items:center;gap:5px}
 .st .motif{color:var(--cobt);width:15px;height:15px}
 .cic{box-shadow:inset 0 0 0 1px #0001,inset 0 -4px 8px #0002}
-#start:has(.home){background:#073e39;justify-content:flex-start}
-.home{max-width:none;min-height:100%;margin:0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);padding-top:calc(env(safe-area-inset-top) + 16px);justify-content:center;background:radial-gradient(ellipse at 50% 30%,#12584e,transparent 75%)}
-.title-art{display:grid;place-items:center;width:100%;padding:6px 0 14px}
-.title-art img{width:min(58vw,30dvh,246px);display:block}
-.flourish{display:flex;gap:10px;align-items:center;color:#f8d386;margin:4px 0}
+#start:has(.home){background:#0b2243;justify-content:flex-start}
+.home{max-width:none;min-height:100%;margin:0;padding:0 0 calc(env(safe-area-inset-bottom) + 14px);background:radial-gradient(ellipse at center,#153861,transparent 80%)}
+.title-art{width:100%;height:clamp(154px,36dvh,390px);flex:1 0 auto;background:linear-gradient(0deg,#112f54 0%,transparent 28%),url(art/payitaht.webp) 88% 42%/cover}
+.flourish{display:flex;gap:10px;align-items:center;color:#f8d386;margin-top:-12px}
 .flourish::before,.flourish::after{content:"";width:86px;height:1px;background:linear-gradient(90deg,transparent,#d9b15c)}
 .flourish::after{transform:rotate(180deg)}
 .home h1{color:#fff0c9;letter-spacing:.02em;margin:4px 0;font-size:clamp(44px,7dvh,64px);text-shadow:0 3px 9px #041123}
-.home .lead{font-size:15px;line-height:1.45;margin:6px 22px 16px;color:#ecf5eb}
+.home .lead{font-size:15px;line-height:1.45;margin:6px 22px 16px;color:#e3eaf8}
 .hbtns,.home .inst{width:calc(100% - 48px);max-width:354px}
 .home .inst{margin:14px 0 0}
 .hbtns .btn{border-radius:12px;padding:11px;font-size:15px}
-.hbtns .btn.r{background:#a3342c;border:1px solid #dd7960}
-.hbtns .btn.gold{background:#f2c768;box-shadow:none}
+.hbtns .btn.r{background:linear-gradient(#b03932,#8f2926);border:1px solid #db785b}
+.hbtns .btn.gold{box-shadow:0 4px 12px #0003}
 .hbtns .btn.o{border:1px solid #e5c48766;color:#f1daac}
 .home .fine{margin:16px 0 0}
 .top::after{bottom:0;height:2px;background:linear-gradient(90deg,#ae7b30,#ffe5a3,#ae7b30)}
-.panorama{display:flex;align-items:center;gap:12px;position:relative;flex:none;width:100%;padding:6px 14px;text-align:left;color:#10473d;background:#fdf5e3;border-bottom:1px solid #dbbf87}
-.panorama .simge{width:clamp(46px,8dvh,72px);border-radius:0}
-.panorama>span:not(.simge){flex:1;font:700 23px/1.1 Philosopher,Georgia,serif}
-.panorama small{display:block;font:800 10px/1.7 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#8b561b}
-.panorama b{display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:13px;border:1px solid #b89852;border-radius:10px;color:#10473d}
+.panorama{display:flex;align-items:flex-end;justify-content:space-between;position:relative;flex:none;width:100%;height:min(24vw,12.5dvh,115px);padding:10px 15px;color:white;text-align:left;background:url(art/payitaht.webp) center 36%/cover;border-bottom:2px solid #c6994a}
+.panorama[data-city=Bursa],.panorama[data-city=Edirne]{background-image:url(art/erken.webp);background-size:cover;background-position:50% 2%}
+.panorama[data-city=Edirne]{background-position:50% 98%}
+.panorama::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#041328aa,transparent 80%),linear-gradient(90deg,#0413288c,transparent 55%)}
+.panorama>*{position:relative}
+.panorama span{font:700 24px/1.1 Philosopher,Georgia,serif;text-shadow:0 1px 6px #0009}
+.panorama small{display:block;font:800 10px/1.7 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#ffe4a1}
+.panorama b{display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:13px;border:1px solid #efcf85;border-radius:10px;background:#0b2042e8;color:#ffedc6}
 .panorama:active{transform:none;filter:brightness(.92)}
 /* Atlas */
 .atlas{display:flex;flex-direction:column;padding:0;overflow:auto}
@@ -350,7 +351,7 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .atlas-bottom button{background:var(--hd);color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;flex:none;min-height:44px}
 .atlas-bottom .motif{width:16px;margin-left:5px}
 @media(max-width:355px){.layers button{font-size:12px;gap:3px;padding:2px}.hbtns .btn{font-size:14px}.atlas-bottom h3{font-size:19px}.top{gap:6px}}
-@media(max-height:675px){.panorama{height:58px;padding:6px 14px}.panorama>span:not(.simge){font-size:20px}.title-art img{width:min(40vw,22dvh)}.home .lead{font-size:14px;margin:4px 16px 8px}.hbtns .btn{min-height:45px;padding:8px}}
+@media(max-height:675px){.panorama{height:58px;padding:6px 14px}.panorama span{font-size:20px}.title-art{height:148px}.home .lead{font-size:14px;margin:4px 16px 8px}.hbtns .btn{min-height:45px;padding:8px}}
 @media(max-height:480px){.panorama{display:none}.stats{padding:3px 10px}.st i{height:4px}.top{padding:4px 10px}.av{width:38px;height:38px}.tabs{margin:0}.log{padding-top:6px}.nav button{min-height:34px}.age span{width:55px;height:55px;margin-top:-18px}}
 .atlas-inscription,.atlas-key{display:none;position:absolute;width:100%;height:var(--margin);align-items:center;justify-content:center;pointer-events:none;color:#ffdfa8;text-shadow:0 1px 3px #071322}
 .overview .atlas-inscription{display:flex;flex-direction:column;gap:5px;font:22px Philosopher,Georgia,serif}
@@ -380,7 +381,7 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 
 /* v8 — hazine, ferman ve kanun ekranları */
 .cell small .fx{display:inline-block;margin-top:3px;color:var(--cobt);font-weight:700;font-size:12px;line-height:1.35}
-.hzhero{margin:0 16px 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#07554d,#093d39);color:#fff;box-shadow:0 6px 18px #07554d33;display:flex;flex-direction:column;gap:2px}
+.hzhero{margin:0 16px 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#1b3f9a,#122e65);color:#fff;box-shadow:0 6px 18px #1b3f9a33;display:flex;flex-direction:column;gap:2px}
 .hzhero small{opacity:.75;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
 .hzhero b{font-size:28px;font-variant-numeric:tabular-nums;color:var(--gold)}
 .hzhero b.neg{color:#ff8a84}
@@ -421,40 +422,3 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .msheet .mbar button{flex:1 1 0;min-width:0;width:auto;display:block;text-align:center;padding:15px 10px;border-radius:14px;font-weight:700;font-size:16px;line-height:1;border:0}
 .msheet .mno{background:#0000000d;color:inherit}
 .msheet .mok{background:var(--cob);color:#fff}
-
-/* Minyatürler — aynı kare, farklı yüzeyler */
-.simge{display:inline-block;vertical-align:middle;width:44px;aspect-ratio:1;flex:none;border-radius:10px;background:#fdf5e3 url(art/simgeler.webp) no-repeat;background-size:800% 800%;pointer-events:none}
-.nav .simge{width:32px;border-radius:8px}
-.emb .simge,.ico .simge{width:100%;border-radius:50%}
-.ico:has(.simge){width:40px;height:40px}
-.cb>.simge{width:clamp(72px,13dvh,112px);display:block;margin:0 auto 10px;border:1px solid #e1cca3}
-.sbody>.simge{display:block;width:74px;margin:12px auto}
-.cell .simge{box-shadow:inset 0 0 0 1px #a6752526}
-.cell .ct{overflow-wrap:anywhere}
-.cell.dis:has(.simge){opacity:1}
-.cell.dis:has(.simge) .ct,.cell.dis:has(.simge) em{color:var(--mute)}
-.cell.dis:not(.urun) .simge{opacity:.6;filter:saturate(.55)}
-.cell.dis:has(.simge) .chev{opacity:.2}
-.cell.urun{padding:14px;gap:14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;row-gap:5px;align-items:center}
-.urun .simge{grid-row:1/3;width:clamp(78px,24vw,108px);border-radius:14px}
-.cell.urun .ct{align-self:end}
-.cell.urun .ct b,.esya-baslik h3{font:700 20px/1.1 Philosopher,Georgia,serif;color:var(--ink);margin-bottom:5px}
-.cell.urun em{text-align:left;align-self:start;font-size:14px;font-weight:800}
-.urun strong{display:block;margin-top:4px;font-size:12px;color:var(--redt)}
-.vitrin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.vitrin .cell{padding:0;gap:0;display:grid;grid-template-columns:1fr auto;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.vitrin .cell+.cell::before{display:none}
-.grup-resim{width:100%;grid-column:1/-1;display:flex;gap:2px;justify-content:center;align-items:center;background:#fdf5e3;padding:6px;height:clamp(68px,20vw,86px);border-bottom:1px solid #c5a46542}
-.grup-resim .simge{width:40%;max-width:68px;box-shadow:none;border-radius:0}
-.grup-resim .simge:where(:first-child:nth-last-child(3),:first-child:nth-last-child(3)~span){width:32%}
-.vitrin .ct{padding:8px 10px}
-.vitrin .ct b{font-size:14px}
-.vitrin .chev{margin-right:14px;width:7px;height:7px}
-.vitrin .cell:active{transform:scale(.975)}
-.esya-baslik{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;background:#fdf5e3;border:1px solid #dabb81;border-radius:15px;color:#21433e}
-.esya-baslik .simge{width:36%;max-width:128px;border-radius:0}
-.esya-baslik h3{font-size:22px;color:#073e39;margin:3px 0;overflow-wrap:anywhere}
-.esya-baslik small{color:#875321;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800}
-.esya-baslik p{font-size:13px;line-height:1.35;margin:5px 0}
-@media(max-width:355px){.cell{padding-inline:10px;gap:8px}.cell>.simge:not(.urun .simge){width:36px}.esya-baslik{padding:10px;gap:10px}.cell.urun{padding:10px;gap:6px 10px}}
-@media(max-height:675px){.nav .simge{width:26px}.panorama .simge{width:44px}}
