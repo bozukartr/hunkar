@@ -19,12 +19,12 @@ function atlasRows(layer){
  }
  const rows=S.prov.map((v,i)=>({
   name:v.n,xy:places[v.n],icon:'castle',tone:v.u>70?'risk':'province',kind:v.u>70?'Huzursuz eyalet':'Eyalet',
-  info:`Gelir ${v.w} · Huzursuzluk ${v.u}/100`,action:'Eyaleti yönet',go:()=>provScr(i)
+  info:`Gelir ${fA(provGelir(v),1)} · Huzursuzluk ${v.u}/100`,action:'Eyaleti yönet',go:()=>provScr(i)
  }));
  const seat=rows.find(r=>r.name===capital||(capital==='Bursa'&&r.name==='Hüdavendigâr'));
  const palace={name:capital,xy:places[capital],icon:'palace',tone:'capital',kind:'Payitaht'};
  if(seat)Object.assign(seat, palace,{kind:seat.name===capital?'Payitaht':'Payitaht · '+seat.name});
- else rows.unshift({...palace,info:S.prov.length+' eyalet · Toplam gelir '+sumW()});
+ else rows.unshift({...palace,info:S.prov.length+' eyalet · Yıllık gelir '+fA(gelirTaban(),1)});
  return rows.sort((a,b)=>Number(b.tone==='capital')-Number(a.tone==='capital'));
 }
 function mountAtlas(el,cam){

@@ -41,6 +41,6 @@ $('stack').addEventListener('click',e=>{if(e.target.closest('[data-bk]')){pop();
  $('stack').addEventListener('touchmove',e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0;if(dx>0)el.style.transform=`translateX(${dx}px)`},{passive:true});
  $('stack').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;el.style.transition='';el.style.transform='';x0=null;if(dx>90)pop()},{passive:true})})();
 const A=o=>{const u=o.k&&S.done[o.k];return{...o,dis:u||o.dis,e:u?'bu yıl yapıldı':o.e}};
-function bar(l,v,neg,d){const w=Math.max(0,Math.min(100,v));return`<div class="st"><span>${motif(statIcons[l])}${l}</span><b style="color:${color(v)}">${d?`<sup class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</sup>`:''}${neg&&v<0?'Borç '+(-v):v}</b><i><em style="width:${w}%;background:${color(v)}"></em></i></div>`}
+function bar(l,v,neg,d,txt){const w=Math.max(0,Math.min(100,v)),up=typeof d==='string'?d[0]!=='−':d>0;return`<div class="st"><span>${motif(statIcons[l])}${l}</span><b style="color:${color(v)}">${d?`<sup class="${up?'up':'dn'}">${up?'▲':'▼'}${typeof d==='string'?d.slice(1):Math.abs(d)}</sup>`:''}${txt||(neg&&v<0?'Borç '+(-v):v)}</b><i><em style="width:${w}%;background:${color(v)}"></em></i></div>`}
 function color(v){return v<25?'var(--red)':v<55?'var(--gold)':'var(--tur)'}
 function mini(v,c){return`<span class="mini"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${c||color(v)}"></i></span>`}

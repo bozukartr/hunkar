@@ -25,7 +25,7 @@ function hekimScr(){const p=S.p,h=S.hekim,pad=isSultan();return{t:'Hekim',right:
  A({k:'hkp',t:'Tavsiyesine uy: perhiz ve şerbet',s:'Sağlık artar, keyif biraz kaçar',f:'hp+5 hap-3',r:'Bir ay boyunca hekimin perhizine sadık kaldın.'}),
  A({k:'gezi',t:'Kaplıca kürü',s:'Bursa kaplıcaları · yılın gezisi yerine',dis:p.phase==='kafes'||p.age<6,f:'hp+8 hap+3',r:'Bursa kaplıcalarında bir ay dinlendin.'}),
  {sec:'Hekimin'},
- A({k:'hki',t:'Hekime ihsan ver',s:`İsteğe bağlı ödül · 30 akçe · sadakati ve gayreti artar`,e:'30',dis:p.akce<30,fn:()=>{FX('akce-30 xrel+8',{x:h.id});h.at.sad=cl(h.at.sad+10);h.yet=Math.min(100,h.yet+2);DL.push(['Hekimin sadakati',10],['Ehliyet',2]);return`${h.name}'e bir kese akçe ve kürk ihsan ettin; elini öptü.`}}),
+ A({k:'hki',t:'Hekime ihsan ver',s:`İsteğe bağlı ödül · ${fK(5)} · sadakati ve gayreti artar`,e:fA(kA(5),1),dis:p.akce<kA(5),fn:()=>{FX('akce-5 xrel+8',{x:h.id});h.at.sad=cl(h.at.sad+10);h.yet=Math.min(100,h.yet+2);DL.push(['Hekimin sadakati',10],['Ehliyet',2]);return`${h.name}'e bir kese akçe ve kürk ihsan ettin; elini öptü.`}}),
  {t:'Hekiminle konuş',s:'Kişi ekranı',av:pav(h),go:personScr(h)},
  ...(pad?[{t:'Yeni hekimbaşı ata',s:'Üç aday arasından seç',go:hekimAdayScr}]:[]),
  ...(pad?[A({k:'dsifa',t:'Darüşşifayı ziyaret et',s:'Halk ve itibar',f:'halk+3 itb+3',r:'Darüşşifadaki hastaları bizzat ziyaret ettin.'})]:[])]}}

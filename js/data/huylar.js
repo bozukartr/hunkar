@@ -14,7 +14,7 @@ const TR={
 };
 const STARTTR=['Cesur','Âlim','Şair','Hırslı','Cömert','Sofu','Kurnaz'];
 const DIFF={kolay:['Kolay',.7,'Kayıplar hafif'],normal:['Normal',1,'Dengeli'],zor:['Zor',1.35,'Kayıplar ağır']};
-const K={hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma',itb:'İtibar',akce:'Akçe',destek:'Destek',not:'Ders notu',hz:'Hazine',ord:'Ordu',don:'Donanma',halk:'Halk',yen:'Yeniçeri',ulm:'Ulema',frel:'Baban',mrel:'Annen',vsad:'Sadrazam',vyet:'Sadrazam ehliyeti',eyalet:'Eyalet'};
+const K={hp:'Sağlık',hap:'Mutluluk',sm:'Zekâ',ch:'Karizma',itb:'İtibar',akce:'Kese',huz:'Huzursuzluk',destek:'Destek',not:'Ders notu',hz:'Hazine',ord:'Ordu',don:'Donanma',halk:'Halk',yen:'Yeniçeri',ulm:'Ulema',frel:'Baban',mrel:'Annen',vsad:'Sadrazam',vyet:'Sadrazam ehliyeti',eyalet:'Eyalet'};
 const HU={kilic:'Kılıç',ok:'Okçuluk',hat:'Hat',siir:'Şiir',musiki:'Musiki',kuyum:'Kuyumculuk'};
 /* NPC huyları: sevdiği konular, iltifata/hakarete tepki, sır saklama */
 const NHUY={

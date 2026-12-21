@@ -50,7 +50,7 @@ SP.rusd={cat:'Taht',t:d=>d.erken?`Divanda ayağa kalkıp hükümeti bizzat devra
   {l:'Sadrazamı görevde bırak',fn:()=>bit('Sadrazam minnettar; devlet çarkı sorunsuz dönüyor.','vsad+10')},
   {l:'Sadrazamı azlet, yenisini seç',fn:()=>{const o=S.of.sadr.name;S.of.sadr=newOff();S.of.sadr.sad=R(60,85);return bit(`${o} azledildi; yeni sadrazam ${S.of.sadr.name}.`,'itb+3')}}]}};
 function naibYear(){if(!naibli())return;const v=S.of.sadr,p=S.p;
- const fark=Math.round((v.yet-55)/12);if(fark)S.st.hz=Math.max(-60,Math.min(100,S.st.hz+fark));
+ const fark=Math.round((v.yet-55)/12);if(fark)S.st.hz+=fark;
  if(v.sad<35&&chance(.5)){S.st.hz-=R(3,8);L('Sadrazamın hazineden pay aldığı fısıldanıyor.','b')}
  if(p.age>=RUSD)S.q.push({id:'rusd',d:{}});
  else if(chance(.55)){const ok=NT.map((x,i)=>i).filter(i=>i!==6||alive(S.sibs).some(b=>b.status==='kafes'));const i=pick(ok);const d={i,n:R(0,S.nat.length-1),...(i===6?{kk:pick(alive(S.sibs).filter(b=>b.status==='kafes')).id}:{})};S.q.push({id:'naibTeklif',d})}}

@@ -8,5 +8,5 @@ SP.sefer={cat:'Sefer',t:d=>{const x=nat(d.n);return`${x.n} üzerine sefer karar�
 SP.seferDuzen={cat:'Sefer',t:d=>`Ordu nasıl düzenlensin? ${d.lead==='p'?'Bütün kumandanlar senin emrini bekliyor.':'Serdar senin fermanını bekliyor.'}`,o:d=>{const nx=(m,fx,extra)=>()=>{FX(fx);chain({id:'savas1',d:{...d,m:d.m+m,...(extra||{})}});return null};return[
  {l:'Yeniçeri ağırlıklı',hint:'Güçlü merkez · yeniçeri memnun',fn:nx(5,'yen+3')},
  {l:'Sipahi ağırlıklı',hint:'Hızlı kanatlar · eyaletler asker verir',fn:nx(3,'',{hiz:1})},
- {l:'Topçu ağırlıklı',hint:'Kuşatmada çok güçlü · hazine −6',f:'hz-6',need:s=>s.st.hz>=6,nl:'Hazine 6 gerekiyor',fn:nx(2,'hz-6',{top:1})},
+ {l:'Topçu ağırlıklı',hint:'Kuşatmada çok güçlü',f:'hz-6',need:s=>s.st.hz>=6,nl:'Hazine yetmiyor',fn:nx(2,'hz-6',{top:1})},
  {l:'Akıncıları öne sür',hint:'Ganimet bol · disiplin zayıf',fn:nx(1,'',{akinci:1})}]}};

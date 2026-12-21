@@ -22,7 +22,7 @@ $('tomb').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h
 function heir(id){const k=S.kids.find(x=>x.id===id),old=S;const mom=old.harem.find(h=>h.name===k.mother);
  newLife({gen:old.gen+1,era:old.era,istanbul:old.istanbul,dyn:old.dyn,year:old.year,st:old.st,prov:old.prov,nat:old.nat,of:old.of,build:old.build,laws:old.laws,diff:old.diff,ruler:old.p.name},{rnd:1});
  S.hekim=old.hekim&&old.hekim.alive?old.hekim:newHekim('Hekimbaşı');
- const p=S.p;p.name=k.name;p.age=k.age;p.born=old.year-k.age;p.sm=cl(k.sm||R(30,80));p.hp=R(65,95);p.akce=R(50,120)+Math.round(old.p.akce/2);p.itb=cl(old.p.itb*.6+20);
+ const p=S.p;p.name=k.name;p.age=k.age;p.born=old.year-k.age;p.sm=cl(k.sm||R(30,80));p.hp=R(65,95);p.akce=kA(R(5,20));p.itb=cl(old.p.itb*.6+20);
  if(k.sancak)p.sancak=k.sancak;S.own=old.own.slice();
  S.father={...old.father,id:'f',name:old.p.name,age:old.p.age,alive:old.abd===id,rel:k.rel,sex:'e',at:{}};
  S.mother=mom&&mom.alive?{...mom,id:'m',rel:R(70,95)}:{id:'m',name:k.mother||pick(FN),age:k.age+R(17,25),alive:true,rel:R(70,90),sex:'k',at:{},hy:pick(Object.keys(NHUY))};

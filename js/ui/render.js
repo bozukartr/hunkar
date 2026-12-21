@@ -1,6 +1,6 @@
 /* render.js — üst çubuk, günlük, stat paneli, avatarlar, toast */
 let tab='kisi',lastLen=0;
-function snap(){const p=S.p,t=S.st;return{hp:p.hp,hap:p.hap,sm:p.sm,ch:p.ch,itb:p.itb,destek:p.destek,not:p.not,hz:t.hz,ord:t.ord,don:t.don,halk:t.halk,yen:t.yen,ulm:t.ulm,akce:p.akce}}
+function snap(){const p=S.p,t=S.st;return{hp:p.hp,hap:p.hap,sm:p.sm,ch:p.ch,itb:p.itb,destek:p.destek,not:p.not,hz:t.hz,ha:t.ha,ord:t.ord,don:t.don,halk:t.halk,yen:t.yen,ulm:t.ulm,akce:p.akce}}
 function block(){S.log.push({a:S.p.age,y:S.year,l:[],s:snap()});if(S.log.length>120)S.log.shift()}
 function L(t,c,dl){S.log[S.log.length-1].l.push([t,c||'',dl&&dl.length?dl:0])}
 function face(o){
@@ -40,14 +40,14 @@ function render(){if(!S)return;const p=S.p;
  }
  $('av').innerHTML=avatar();$('nm').textContent=title();
  $('sub').textContent=`${p.age} yaşında · ${role()} · ${S.year}`;
- const ak=$('ak');if(ak.textContent!==String(p.akce)){ak.textContent=p.akce;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
+ const ak=$('ak'),akT=fA(p.akce,1);if(ak.textContent!==akT){ak.textContent=akT;ak.classList.remove('bump');void ak.offsetWidth;ak.classList.add('bump')}
  $('taskLbl').textContent={bebek:'Bebek',cocuk:edu(),sancak:'Sancak',padisah:'Saltanat',kafes:'Kafes',surgun:'Sürgün'}[p.phase];
  const pad=p.phase==='padisah';if(!pad&&tab==='devlet')tab='kisi';
  let h=`<div class="tabs" role="tablist"><button data-t="kisi" class="${tab==='kisi'?'on':''}">Şahsî</button><button data-t="huner" class="${tab==='huner'?'on':''}">Hüner</button>${pad?`<button data-t="devlet" class="${tab==='devlet'?'on':''}">Devlet</button>`:''}</div>`;
  const s0=(S.log[S.log.length-1]||{}).s,now=snap(),D=k=>s0&&s0[k]!=null?now[k]-s0[k]:0;
  if(tab==='kisi')h+=`<div class="bars">${bar('Sağlık',p.hp,0,D('hp'))}${bar('Mutluluk',p.hap,0,D('hap'))}${bar('Zekâ',p.sm,0,D('sm'))}${bar('Karizma',p.ch,0,D('ch'))}${bar('İtibar',p.itb,0,D('itb'))}${p.phase==='sancak'||p.phase==='kafes'||p.phase==='surgun'?bar('Taht desteği',p.destek,0,D('destek')):p.phase==='cocuk'?bar('Ders notu',p.not,0,D('not')):''}</div>`;
  else if(tab==='huner')h+=`<div class="bars">${Object.keys(HU).map(k=>bar(HU[k],p.hu[k])).join('')}</div>`;
- else{const s=S.st;h+=`<div class="bars">${bar('Hazine',s.hz,1,D('hz'))}${bar('Ordu',s.ord,0,D('ord'))}${bar('Donanma',s.don,0,D('don'))}${bar('Halk',s.halk,0,D('halk'))}${bar('Yeniçeri',s.yen,0,D('yen'))}${bar('Ulema',s.ulm,0,D('ulm'))}</div>`}
+ else{const s=S.st;h+=`<div class="bars">${bar('Hazine',s.hz,1,D('ha')?(D('ha')>0?'+':'−')+fA(Math.abs(D('ha')),1):0,fA(s.ha,1))}${bar('Ordu',s.ord,0,D('ord'))}${bar('Donanma',s.don,0,D('don'))}${bar('Halk',s.halk,0,D('halk'))}${bar('Yeniçeri',s.yen,0,D('yen'))}${bar('Ulema',s.ulm,0,D('ulm'))}</div>`}
  $('stats').innerHTML=h;
  const lg=$('log'),isNew=S.log.length!==lastLen;lastLen=S.log.length;
  const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}${x[2]?chips(x[2]):''}</p>`).join('')}</div>`).join('');
@@ -59,6 +59,6 @@ $('stats').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(
 function toast(t,dl){const el=$('toast');el.innerHTML=esc(t)+chips(dl);el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2900)}
 
 /* biten her yılın başlığına o yılın özet değişimleri */
-const YO=[['hp','Sağlık'],['hap','Mutluluk'],['itb','İtibar'],['akce','Akçe'],['hz','Hazine'],['halk','Halk'],['yen','Yeniçeri']];
-function yilOzet(a,b){if(!a||!b)return'';const dl=YO.map(([k,l])=>[l,(b[k]??0)-(a[k]??0)]).filter(x=>x[1]&&(x[0]!=='Hazine'&&x[0]!=='Halk'&&x[0]!=='Yeniçeri'||S.p.phase==='padisah')&&Math.abs(x[1])>=(x[0]==='Akçe'?10:2)).slice(0,5);
+const YO=[['hp','Sağlık'],['hap','Mutluluk'],['itb','İtibar'],['akce','Kese'],['ha','Hazine'],['halk','Halk'],['yen','Yeniçeri']];
+function yilOzet(a,b){if(!a||!b)return'';const para=l=>l==='Kese'||l==='Hazine';const dl=YO.map(([k,l])=>[l,(b[k]??0)-(a[k]??0)]).filter(x=>x[1]&&(x[0]!=='Hazine'&&x[0]!=='Halk'&&x[0]!=='Yeniçeri'||S.p.phase==='padisah')&&(para(x[0])?Math.abs(x[1])>=1000:Math.abs(x[1])>=2)).slice(0,5).map(([l,v])=>para(l)?[l,(v>0?'+':'−')+fA(Math.abs(v),1)]:[l,v]);
  return dl.length?`<div class="yo">${chips(dl)}</div>`:''}
