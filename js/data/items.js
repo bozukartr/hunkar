@@ -3,6 +3,8 @@ const ITEMCAT=['Atlar','Silahlar','Giyim','Mücevher','Musiki','Kitaplar','Hayva
 const ITEMS=[
  {k:'kisrak',c:'Atlar',t:'Rumeli kısrağı',p:3,s:'Sağlam ve uysal',f:'hp+2 hap+2'},
  {k:'at',c:'Atlar',t:'Arap atı',p:12,s:'Karizma +3 · avda kaza riski yarı',f:'ch+3'},
+ {k:'tay',c:'Atlar',t:'Tay',p:2,gizli:1,s:'Kendi ahırında doğdu',f:''},
+ {k:'yetis',c:'Atlar',t:'Ahırında yetişmiş at',p:20,gizli:1,s:'Sana çok bağlı · karizma',f:'ch+3'},
  {k:'kohlan',c:'Atlar',t:'Küheylan aygır',p:40,s:'Karizma +5 · ciritte üstünlük',f:'ch+5 hap+3'},
  {k:'sam',c:'Silahlar',t:'Şam işi kılıç',p:8,s:'Kılıç +5',f:'hu.kilic+5'},
  {k:'yay',c:'Silahlar',t:'Usta işi Türk yayı',p:2,s:'Okçuluk +6',f:'hu.ok+6'},

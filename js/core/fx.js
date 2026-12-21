@@ -6,7 +6,7 @@ function addTrait(t){if(!has(t)&&S.p.tr.length<5){S.p.tr.push(t);DL.push(['Huy: 
 function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
  for(const tk of String(str).split(/\s+/)){if(!tk)continue;
   if(tk.startsWith('tr:')){addTrait(tk.slice(3));continue}
-  const m=tk.match(/^([a-z.]+)([+-]\d+)$/);if(!m)continue;let k=m[1],v=+m[2];
+  const m=tk.match(/^([a-z.]+)([+-]\d*\.?\d+)$/);if(!m)continue;let k=m[1],v=+m[2];
   if(v<0&&!['hz','akce','eyalet','huz','pvu','pvw'].includes(k))v=Math.round(v*DIFF[S.diff][1]);
   if(v>0){if(k==='sm'&&has('Âlim'))v++;if((k==='hu.siir'||k==='hu.musiki')&&has('Şair'))v+=2;if(k==='destek'&&has('Hırslı'))v++;if(k==='halk'&&(has('Cömert')||has('Merhametli')))v++;if(k==='ulm'&&has('Sofu'))v++}
   if(v===0)continue;let lb=K[k];
@@ -41,7 +41,7 @@ function T(str,d){if(str==null)return str;d=d||{};
 function statVal(k){if(k.startsWith('hu.'))return S.p.hu[k.slice(3)];if(k in S.p)return S.p[k];if(k in S.st)return S.st[k];return 50}
 function prob(p){return typeof p==='number'?p:.15+.75*statVal(p)/100}
 function hint(c){const h=[];
- String(c.f||'').split(/\s+/).forEach(t=>{const m=t.match(/^(hz|akce)-(\d+)$/);if(m)h.push(m[1]==='hz'?`Hazine −${fA(m[2]*birim(),1)}`:`Kese −${fA(kA(+m[2]),1)}`)});
+ String(c.f||'').split(/\s+/).forEach(t=>{const m=t.match(/^(hz|akce)-(\d*\.?\d+)$/);if(m)h.push(m[1]==='hz'?`Hazine −${fA(m[2]*birim(),1)}`:`Kese −${fA(kA(+m[2]),1)}`)});
  if(c.p!=null)h.push(typeof c.p==='number'?(c.p<.7?'Riskli':'Küçük risk'):`${c.p.startsWith('hu.')?HU[c.p.slice(3)]:K[c.p]||c.p} belirler`);
  return h.join(' · ')}
 function norm(c){return Array.isArray(c)?{l:c[0],f:c[1],r:c[2],p:c[3],ff:c[4],fr:c[5]}:c}

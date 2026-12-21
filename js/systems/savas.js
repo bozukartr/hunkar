@@ -2,7 +2,7 @@
 function power(lead,n){const st=S.st,x=nat(n),p=S.p;
  let base=x.sea?(lead==='k'?st.don:st.ord*.55+st.don*.45):st.ord;
  base+=lead==='p'?8+p.ch*.1+p.hu.kilic*.08+(has('Cesur')?10:0):lead==='v'?S.of.sadr.yet*.15:S.of.kap.yet*.2;
- return base+S.nat.filter(a=>a.ally&&a!==x).length*3}
+ return base+(lead==='p'?donGuc():0)+S.nat.filter(a=>a.ally&&a!==x).length*3}
 SP.savas1={cat:'Muharebe · öncü',t:d=>{const x=nat(d.n);return`Ordu ${x.p.length?pick(x.p):x.n} önlerine vardı. Düşman öncüleri ileride. İlk hamle ne olsun?`},o:d=>{const nx=(m,txt,fx)=>()=>{if(fx)FX(fx);chain({id:'savas2',d:{...d,m:d.m+m}});return txt};return[
  {l:'Akıncılarla keşif ve baskın',hint:'Düşmanı yıpratır',fn:()=>{const g=chance(d.akinci?.8:.6);return nx(g?6:-3,g?'Akıncılar düşman öncülerini dağıttı.':'Akıncılar pusuya düştü.',g?'':'ord-2')()}},
  {l:'Topçu ateşiyle başla',hint:d.top?'Topçun güçlü':'Topçu azsa etkisiz',fn:()=>nx(d.top?9:2,d.top?'Toplar düşman safında gedikler açtı.':'Birkaç top atıldı; pek etkisi olmadı.')()},
