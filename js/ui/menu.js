@@ -1,14 +1,14 @@
 /* menu.js — menü, profil, lakap koleksiyonu, hanedan şeceresi, ayarlar, yardım, ilişkiler listesi */
 function menuScr(){return{t:'Menü',items:[
- {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
+ {t:'Hünkâr Atlası',resim:'harita',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
  {t:'Profil',s:'Huylar, hünerler, kayıtlar',ic:'turban',go:profileScr},
- {t:'Hedefler',s:`${S.hedef?S.hedef.a.length:0} etkin · ${Object.keys(ACH).length} / ${HEDEF.length} başarım`,ic:'flag',go:hedefScr},
- {t:'Lakap koleksiyonu',s:`${Object.keys(ribs).length} / ${LAKAP.length} lakap`,ic:'star',go:()=>ribsScr()},
- {t:'Hanedan şeceresi',s:`${S.dyn.length} kayıt · ${S.gen}. kuşak`,ic:'tree',go:dynScr},
+ {t:'Hedefler',resim:'yay',s:`${S.hedef?S.hedef.a.length:0} etkin · ${Object.keys(ACH).length} / ${HEDEF.length} başarım`,ic:'flag',go:hedefScr},
+ {t:'Lakap koleksiyonu',resim:'sorguc',s:`${Object.keys(ribs).length} / ${LAKAP.length} lakap`,ic:'star',go:()=>ribsScr()},
+ {t:'Hanedan şeceresi',resim:'taht',s:`${S.dyn.length} kayıt · ${S.gen}. kuşak`,ic:'tree',go:dynScr},
  {t:'Ayarlar',s:'Ses, titreşim',ic:'tune',go:ayarScr},
  {t:'Nasıl oynanır',ic:'q',go:helpScr},
  {sec:''},
- {t:'Yeni hayata başla',s:'Bu hayat silinir',ic:'sun',icc:'var(--red)',fn:()=>{closeAll();ask('Yeni hayat','Bu hayat silinecek. Emin misin?',['Evet, yeni hayat','Vazgeç'],i=>{if(i===0){S=null;try{localStorage.removeItem(SAVE)}catch(e){}showStart()}});return undefined}}]}}
+ {t:'Yeni hayata başla',resim:'besik',s:'Bu hayat silinir',ic:'sun',icc:'var(--red)',fn:()=>{closeAll();ask('Yeni hayat','Bu hayat silinecek. Emin misin?',['Evet, yeni hayat','Vazgeç'],i=>{if(i===0){S=null;try{localStorage.removeItem(SAVE)}catch(e){}showStart()}});return undefined}}]}}
 function profileScr(){const p=S.p;const tg=p.tr.map(t=>`<div class="tag">${esc(t)}<small>${esc(TR[t])}</small></div>`).join('');
  const sm=[['Yaş',p.age],['Kuşak',S.gen],['Zorluk',DIFF[S.diff][0]],['Dönem',ERA[S.era]?ERA[S.era].t:''],['Saltanat',p.reign+' yıl'],['Eyalet',S.prov.length],['Zafer',S.f.zafer],['Eser',S.build.length],['Çocuk',alive(S.kids).length],['İdam',S.f.idam],['Entrika',S.f.entrika],['Doğum yeri',p.sehir||'İstanbul']];
  return{t:'Profil',hero:`<div class="pc"><span class="pcav">${avatar()}</span><div><h3>${esc(title())}</h3><p>${esc(role())} · ${p.born} doğumlu</p></div></div>`,items:[
@@ -23,7 +23,7 @@ function ayarScr(){return{t:'Ayarlar',items:[
  {t:'Dokunma sesi',e:SET.ses?'Açık':'Kapalı',fn:()=>{SET.ses=!SET.ses;saveSet();refresh();return undefined}},
  {t:'Titreşim',s:'Destekleyen cihazlarda',e:SET.vib?'Açık':'Kapalı',fn:()=>{SET.vib=!SET.vib;saveSet();refresh();return undefined}}]}}
 function helpScr(){return{t:'Nasıl oynanır',items:[
- {t:'Hünkâr Atlası',s:'Payitaht manzarasına dokun. Haritayı sürükleyebilir, iki parmağınla yakınlaştırabilir veya listeden bir yer seçebilirsin. Tahta çıkınca eyaletleri yönetebilir ve diplomasiye geçebilirsin.'},
+ {t:'Hünkâr Atlası',resim:'harita',s:'Payitahtın yanındaki Harita düğmesine dokun. Haritayı sürükleyebilir, iki parmağınla yakınlaştırabilir veya listeden bir yer seçebilirsin. Tahta çıkınca eyaletleri yönetebilir ve diplomasiye geçebilirsin.'},
  {t:'Yaş butonu',s:'Her basış bir yıl. Altın renge dönerse bekleyen bir olay var.'},
  {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
  {t:'Enderun / saray mektebi (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},

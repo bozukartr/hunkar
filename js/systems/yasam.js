@@ -20,14 +20,14 @@ const MAHLAS=['Muhibbî','Adlî','Avnî','Selîmî','Bahtî','Fârisî','Cürmî
 const LALE=['Nûr-ı Sabah','Gül-i Rânâ','Hüsn-i Yûsuf','Bâd-ı Sabâ','Mahbûb','Şem-i Şebistân','Nâzik-endâm','Gülnâr','Dürr-i Yektâ','Mâh-ı Münir'];
 const tarz=()=>S.tarz||'mutad';const duzen=()=>S.duzen||(S.duzen=[]);
 function yasamScr(){const p=S.p,t=TARZ[tarz()];return{t:'Yaşam',note:`Yaşam tarzın: <b>${t.t}</b>. Günlük düzenin: <b>${duzen().map(k=>DUZEN[k].t).join(', ')||'yok'}</b>.${p.mahlas?` Mahlasın: <b>${p.mahlas}</b>.`:''}${(S.lale||[]).length?` Yetiştirdiğin laleler: ${S.lale.join(', ')}.`:''}`,items:[
- {t:'Yaşam tarzı',s:t.t+' · '+t.s,ic:'coat',icc:'var(--gold)',go:tarzScr},
- {t:'Günlük düzen',s:'En çok iki alışkanlık · her yıl etkisini görürsün',ic:'sun',icc:'var(--tur)',go:duzenScr},
- {t:'Uğraşlar ve eserler',s:'Mahlas, divan, lale, nişan taşı, kendi elinle yaptıkların',ic:'pen',icc:'var(--cob)',go:ugrasScr},
- {t:'Sosyal hayat',s:'Ziyafet, mesire, iftar, güreş, sohbet meclisi',ic:'kin',icc:'var(--tur)',go:sosyalScr},
- ...(isSultan()?[{t:'Büyük niyetler',s:'Hac, inziva, saltanatın yükü',ic:'star',icc:'var(--red)',go:niyetScr}]:[])]}}
-function tarzScr(){return{t:'Yaşam tarzı',note:'Şatafat ve zevk ü safa her yıl kesenin bir kısmını tüketir.',items:Object.entries(TARZ).map(([k,v])=>({t:v.t,s:v.s+(v.y?'<br><span class="fx">Her yıl: '+fxOzet(v.y)+'</span>':'')+(v.m?` · kesenin %${Math.round(v.m*100)}'i`:''),e:tarz()===k?'seçili':'',ic:'coat',icc:tarz()===k?'var(--gold)':'var(--mute)',fn:()=>{S.tarz=k;pop();return`Artık ${v.t.toLowerCase()} bir hayat sürüyorsun.`}}))}}
+ {t:'Yaşam tarzı',resim:'kaftan',s:t.t+' · '+t.s,ic:'coat',icc:'var(--gold)',go:tarzScr},
+ {t:'Günlük düzen',resim:'saat',s:'En çok iki alışkanlık · her yıl etkisini görürsün',ic:'sun',icc:'var(--tur)',go:duzenScr},
+ {t:'Uğraşlar ve eserler',resim:'kalem',s:'Mahlas, divan, lale, nişan taşı, kendi elinle yaptıkların',ic:'pen',icc:'var(--cob)',go:ugrasScr},
+ {t:'Sosyal hayat',resim:'sofra',s:'Ziyafet, mesire, iftar, güreş, sohbet meclisi',ic:'kin',icc:'var(--tur)',go:sosyalScr},
+ ...(isSultan()?[{t:'Büyük niyetler',resim:'kandil',s:'Hac, inziva, saltanatın yükü',ic:'star',icc:'var(--red)',go:niyetScr}]:[])]}}
+function tarzScr(){return{t:'Yaşam tarzı',note:'Şatafat ve zevk ü safa her yıl kesenin bir kısmını tüketir.',items:Object.entries(TARZ).map(([k,v])=>({t:v.t,resim:({zahid:'tespih',sade:'keten',mutad:'kaftan',satafat:'sorguc',zevk:'ud'})[k],s:v.s+(v.y?'<br><span class="fx">Her yıl: '+fxOzet(v.y)+'</span>':'')+(v.m?` · kesenin %${Math.round(v.m*100)}'i`:''),e:tarz()===k?'seçili':'',ic:'coat',icc:tarz()===k?'var(--gold)':'var(--mute)',fn:()=>{S.tarz=k;pop();return`Artık ${v.t.toLowerCase()} bir hayat sürüyorsun.`}}))}}
 function duzenScr(){const d=duzen(),p=S.p;return{t:'Günlük düzen',note:'En fazla iki alışkanlık seçebilirsin. Seçili olana dokunursan bırakırsın.',items:Object.entries(DUZEN).map(([k,v])=>{const on=d.includes(k),ok=(!v.need||v.need())&&p.age>=v.a;
- return{t:v.t,s:v.s+'<br><span class="fx">Her yıl: '+fxOzet(v.y)+'</span>'+(ok?'':' · <b>'+(p.age<v.a?v.a+' yaşında açılır':v.nl)+'</b>'),e:on?'✓':'',ic:'sun',icc:on?'var(--tur)':'var(--mute)',dis:!on&&(!ok||d.length>=2),
+ return{t:v.t,resim:({talim:'yay',kitap:'divan',fasil:'ud',ibadet:'tespih',siir:'kalem',hat:'murakka',binis:'at',bahce:'lale',divanIs:'ferman',kuyum:'yuzuk'})[k],s:v.s+'<br><span class="fx">Her yıl: '+fxOzet(v.y)+'</span>'+(ok?'':' · <b>'+(p.age<v.a?v.a+' yaşında açılır':v.nl)+'</b>'),e:on?'✓':'',ic:'sun',icc:on?'var(--tur)':'var(--mute)',dis:!on&&(!ok||d.length>=2),
   fn:()=>{if(on){S.duzen=d.filter(x=>x!==k);return`${v.t} alışkanlığını bıraktın.`}d.push(k);return`${v.t} artık günlük düzeninin parçası.`}}})}}
 function ugrasScr(){const p=S.p,h=p.hu,f=S.f;return{t:'Uğraşlar ve eserler',items:[
  {sec:'Şiir'},
