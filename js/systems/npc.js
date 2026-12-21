@@ -45,7 +45,7 @@ function togetherScr(x){return{t:`${x.name} ile`,items:[
  {t:'Bahçede gezin',fn:()=>{S.done[x.id+':bir']=1;pop();FX(`xrel+${R(3,7)} hap+3`,{x:x.id});return`${x.name} ile lâle tarhları arasında gezindiniz.`}}].map(r=>({...r,dis:r.dis||S.done[x.id+':bir'],e:S.done[x.id+':bir']?'bu yıl yapıldı':''}))}}
 function giftScr(x){const p=S.p;const own=S.own.map(k=>ITEMS.find(i=>i.k===k)).filter(Boolean);
  return{t:'Hediye seç',note:`Kesende <b>${fA(p.akce)}</b> var.`,items:[{sec:'Satın alıp ver'},...HEDIYE.map(g=>({t:g.t,e:fA(kA(g.p),1),dis:p.akce<kA(g.p),fn:()=>{S.done[x.id+':hed']=1;pop();FX(`akce-${g.p} xrel+${g.r}`,{x:x.id});return`${x.name}'e ${g.t.toLowerCase()} hediye ettin.`}})),
-  ...(own.length?[{sec:'Eşyalarından ver'},...own.map(i=>({t:i.t,s:'Eşya senden çıkar',fn:()=>{S.done[x.id+':hed']=1;S.own=S.own.filter(k=>k!==i.k);pop();FX(`xrel+${Math.min(30,8+Math.round(i.p/8))}`,{x:x.id});return`${i.t} artık ${x.name}'in.`}}))]:[])]}}
+  ...(own.length?[{sec:'Eşyalarından ver'},...own.map(i=>({t:i.t,s:'Eşya senden çıkar',fn:()=>{S.done[x.id+':hed']=1;esCikar(i.k);pop();FX(`xrel+${Math.min(30,8+Math.round(i.p/8))}`,{x:x.id});return`${i.t} artık ${x.name}'in.`}}))]:[])]}}
 
 /* Kişilerin kendiliğinden başlattığı olaylar */
 function npcYear(){const pool=shuffle(PEOPLE().filter(x=>x&&x.alive&&!x.gone&&x.age>=6&&x.status!=='sultan'&&x!==S.father||(x===S.father&&x.alive&&S.p.age>=6)));let n=0;

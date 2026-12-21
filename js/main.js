@@ -41,7 +41,7 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.phase==='bebek'&&p.age<=5)L(pick(['İlk adımlarını attın.','Dadın sana ninni söyledi.',...(S.father.alive?['Babanın sakalını çektin; herkes güldü.']:[]),'Bahçede kelebek kovaladın.','Havuza taş attın.','Annenin dizinde masal dinledin.']));
  if(p.phase==='bebek'&&p.age>=6){p.phase='cocuk';enderunStart()}
  else if(p.phase==='cocuk'){enderunYear();if(p.age>=14&&S.father.alive){p.phase='sancak';sancakStart()}}
- keseYil();
+ keseYil();esyaYil();yasamYil();
  if(p.phase==='padisah'){p.reign++;economy()}
  if(p.phase==='kafes'||p.phase==='surgun'){p.kafes+=p.phase==='kafes'?1:0;p.hap=cl(p.hap-R(1,4));L(p.phase==='surgun'?pick(['Yabancı sarayda bir yıl daha geçti.','Vatan hasreti içini yakıyor.']):pick(['Kafes\'te bir yıl daha geçti.','Pencereden bayram alaylarını seyrettin.','Kafes\'in duvarları seni boğuyor.']))}
  S.sibs.forEach(b=>{if(!b.alive)return;if(b.sex==='e'&&b.age>=14&&!b.status)b.destek=Math.min(100,(b.destek||10)+R(0,4));

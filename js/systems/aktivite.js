@@ -2,6 +2,7 @@
 function aktiviteScr(){const p=S.p,a=p.age,pad=isSultan(),kf=p.phase==='kafes';
  if(a<4)return{t:'Faaliyet',items:[{t:'Bunun için çok küçüksün',s:'Faaliyetler 4 yaşında açılır.'}]};
  return{t:'Faaliyet',items:[
+ {t:'Yaşam',s:'Yaşam tarzı, günlük düzen, uğraşlar, sosyal hayat',ic:'sun',icc:'var(--gold)',go:yasamScr},
  {sec:'Kendini geliştir'},
  {t:'Hünerler',s:'Kılıç, okçuluk, hat, şiir, musiki, kuyumculuk',ic:'bow',icc:'var(--cob)',go:hunerScr},
  {t:'Zihin ve beden',s:'Kütüphane, tefekkür, idman, perhiz, hamam',ic:'book',icc:'var(--cob)',go:zihinScr},
