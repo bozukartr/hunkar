@@ -12,17 +12,17 @@ function economy(){const st=S.st,o=S.of,p=S.p;
  OFF.forEach(([k])=>o[k].sad=cl(o[k].sad-R(0,2)));
  DL=[];S.laws.forEach(k=>{const l=law(k);if(l&&l.yr)FX(l.yr,{pv:pick(S.prov).n,n:R(0,S.nat.length-1)})});DL=[];
  if(st.ha<0){S.f.borc++;FX('yen-4');L(`Hazine ${fA(-st.ha)} borçta; yeniçeri ulufeleri gecikti.`,'b')}
- sonucYil();
+ sonucYil();beyYil();haracYil();
  const hot=S.prov.filter(v=>v.u>80);if(hot.length&&chance(.35))S.q.push({id:'eyaletIsyan',d:{pv:pick(hot).n}});
  natYear();naibYear();
  if(st.yen<18&&p.itb<70&&chance(.75))S.q.unshift({id:'isyanYen'});else if(st.halk<15&&chance(.75))S.q.unshift({id:'celali'});
  else{if(st.yen<32)L('Ocakta homurtu var; yeniçeriler huzursuz.','b');if(st.halk<28)L('Şehirlerde halk söyleniyor; isyan kokusu var.','b')}
  kanunTeklifYil();arzYil()}
 /* yıllık bütçe: gerçek akçe. Gelir kalemleri vergi tabanından, giderler ordu, donanma, saray ve kalelerden */
-function butce(){const G=gelirTaban(),st=S.st,v=[.85,1,1.15][S.vergi-1]||1,df=S.of.def;
- const g=G*v*(1+(df.yet-50)/500)*(1+lawGel()/100),af=S.year>=1560?'Avarız ve nüzul':'Örfî vergiler';
+function butce(){const G=gelirTaban(),st=S.st,v=vergiP()/100,df=S.of.def;
+ const g=G*v*(1+(df.yet-50)/500)*(1+lawGel()/100)*beyGelir(),af=S.year>=1560?'Avarız ve nüzul':'Örfî vergiler';
  const gl=[['Cizye',g*.27],['Mukataalar ve iltizam',g*.33],[af,g*.13],['Has-ı hümâyun ve öşür',g*.12],['Gümrük, madenler ve darphane',g*.15]];
- const tr=S.nat.filter(n=>n.trib);if(tr.length)gl.push(['Haraç ('+tr.map(n=>n.n).slice(0,2).join(', ')+(tr.length>2?'…':'')+')',G*.015*tr.length]);
+ const tr=S.nat.filter(n=>n.trib);if(tr.length)gl.push(['Haraç ('+tr.map(n=>n.n).slice(0,2).join(', ')+(tr.length>2?'…':'')+')',tr.reduce((a,n)=>a+G*.015*(n.harac||1),0)]);
  const cm=has('Cömert')?1.12:1,lg=1+lawGid()/100;
  const zam=Math.max(0,S.year-1520)*.0006;
  const cl=[['Kapıkulu ulufesi',G*(.30+.004*st.ord+zam)*lg],['Cebehane, top ve barut',G*.04],['Tersâne-i Âmire',G*.003*st.don*lg],['Saray ve Harem',G*(.10+.004*S.harem.length)*cm],

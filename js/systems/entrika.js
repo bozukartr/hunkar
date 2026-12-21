@@ -1,5 +1,5 @@
 /* entrika.js — saray entrikası (BitLife'taki suç menüsünün karşılığı): yaramazlıktan zehire */
-function caught(base){return chance(base*(has('Kurnaz')?.55:1))}
+function caught(base){const sd=S.sirdas&&byId(S.sirdas);return chance(base*(has('Kurnaz')?.55:1)*(sd&&sd.alive&&!sd.gone?.7:1))}
 function targets(){const t=[];alive(S.sibs).filter(b=>b.sex==='e'&&b.status!=='sultan').forEach(b=>t.push(b));if(isSultan())OFF.forEach(([k])=>t.push({...S.of[k],off:k}));return t}
 function entrikaScr(){const p=S.p,a=p.age;
  if(a<12)return{t:'Yaramazlık',note:'Henüz entrika için küçüksün; ama yaramazlık için değil.',items:[

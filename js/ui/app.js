@@ -19,11 +19,12 @@ function cells(items){let h='',open=false;
   if(r.sec!=null){close();h+=`<h3 class="gh">${esc(r.sec)}</h3>`;return}
   if(r.html){close();h+=r.html;return}
   if(!open){h+='<div class="gl">';open=true}
-  const act=!!(r.fn||r.f||r.r||r.go),dis=act&&r.dis;
+  const act=!!(r.fn||r.f||r.r||r.go||r.amt),dis=act&&r.dis;
   h+=`<button class="cell${act?'':' info'}${dis?' dis':''}" data-i="${i}" ${dis||!act?'aria-disabled="true"':''}>${r.av?`<span class="cav">${r.av}</span>`:r.ic?`<span class="cic" style="background:${r.icc||'var(--cob)'}">${motif(r.ic)||esc(r.ic)}</span>`:''}<span class="ct"><b>${esc(r.t)}${r.nb&&naibli()&&!dis?'<span class="nbt">Naib onayı</span>':''}</b>${r.s?`<small>${r.s}</small>`:''}</span>${r.e!=null&&r.e!==''?`<em class="${r.en?'n':''}">${esc(r.e)}</em>`:''}${r.go?'<i class="chev"></i>':''}</button>`});
  close();return h}
 function runItem(r){if(!r||r.dis)return;
  if(r.nb&&!naibKapi(r))return;
+ if(r.amt){miktarAc(r);return}
  if(r.go){push(r.go);return}
  if(!(r.fn||r.f||r.r))return;
  tap();DL=[];let out;

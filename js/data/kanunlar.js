@@ -87,5 +87,7 @@ const LAWS=[
 ];
 const law=k=>LAWS.find(x=>x.k===k);
 const lawOk=l=>!S.laws.includes(l.k)&&inYears(l.y0,l.y1)&&(!l.ist||S.istanbul)&&!(l.zit||[]).some(z=>S.laws.includes(z));
-const lawGel=()=>S.laws.reduce((a,k)=>a+((law(k)||{}).gel||0),0);
-const lawGid=()=>S.laws.reduce((a,k)=>a+((law(k)||{}).gid||0),0);
+/* kanunların toplam etkisi azalan getiriyle: ilk %15'ten sonrası üçte bir etkili */
+const lawYum=x=>x>15?15+(x-15)/3:x<-15?-15+(x+15)/3:x;
+const lawGel=()=>lawYum(S.laws.reduce((a,k)=>a+((law(k)||{}).gel||0),0));
+const lawGid=()=>lawYum(S.laws.reduce((a,k)=>a+((law(k)||{}).gid||0),0));

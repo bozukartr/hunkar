@@ -17,7 +17,8 @@ function profileCard(x){const h=NHUY[x.hy]||{};const a=x.at||{};
  <div class="pstats">${[['Sadakat',a.sad],['Hırs',a.hirs],['Dindarlık',a.din],['Cömertlik',a.comert],['Huysuzluk',a.huysuz],['Zekâ',x.sm]].filter(z=>z[1]!=null).map(([l,v])=>`<div><small>${l}</small>${mini(v,'var(--cob)')}</div>`).join('')}</div>`}
 function iact(x,k,o){return A({...o,k:x.id+':'+k,d:{x:x.id}})}
 function personScr(x){return()=>{const p=S.p,age=p.age,h=NHUY[x.hy]||{il:1,hk:1,sir:.7,k:[]};const it=[];
- if(!x.alive)return{t:x.name,hero:profileCard(x),items:[{t:'Vefat etti',s:'Ruhu şad olsun.'}]};
+ if(!x.alive)return{t:x.name,hero:profileCard(x),items:[{t:x.sur==='azat'?'Haremden ayrıldı':'Vefat etti',s:x.sur==='azat'?'Azat edilip evlendirildi.':'Ruhu şad olsun.'}]};
+ if(x.gone)return gonePersonScr(x);
  it.push({sec:'Etkileşim'});
  it.push(iact(x,'soh',{t:'Sohbet et',s:'Konu seç',ic:'chat',icc:'var(--tur)',fn:()=>{push(()=>({t:'Sohbet konusu',items:KONU.map(kn=>({t:kn[0].toUpperCase()+kn.slice(1),fn:()=>{S.done[x.id+':soh']=1;pop();FX(h.k.includes(kn)?`xrel+${R(8,14)} hap+3`:chance(.75)?`xrel+${R(2,5)} sm+1`:'xrel-2',{x:x.id});return h.k.includes(kn)?`${x.name} ${kn} konusunu çok seviyormuş; saatlerce konuştunuz.`:chance(.5)?`${x.name} ile ${kn} üzerine sohbet ettin.`:`${kn} konusu ${x.name}'i pek sarmadı.`}}))}));return undefined}}));
  it.push(iact(x,'ilt',{t:'İltifat et',ic:'tulip',icc:'var(--tur)',fn:()=>{const ok=chance(Math.min(.95,(.45+p.ch/250+x.rel/400)*h.il));if(ok){FX(`xrel+${Math.round(R(5,10)*h.il)}`,{x:x.id});return`${x.name}'e ${pick(['zekâsını','cesaretini','zarafetini','sadakatini','güzel sözlerini'])} övdün; yüzü aydınlandı.`}FX('xrel-3',{x:x.id});return`${x.name} iltifatını dalkavukluk saydı.`}}));
