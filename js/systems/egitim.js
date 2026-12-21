@@ -13,7 +13,7 @@ function enderunYear(){const p=S.p;p.not=cl(p.not+Math.round((p.sm-55)/12)+R(-3,
 function enderunScr(){const p=S.p;const h0=(S.hoca||[]).find(h=>h.alive)||{rel:0};return{t:edu(),right:'Not '+p.not,note:`${edu()} notun <b>${p.not}</b>. İmtihanlar 8, 11 ve 13 yaşında. İyi bir derece, iyi bir sancak ve taht desteği demek.`,items:[
  {sec:'Dersler'},
  A({k:'ders',t:'Derse çalış',s:'Not ve zekâ',f:'not+5 sm+2',r:'Hocalarının önünde diz çöküp ders çalıştın.'}),
- A({k:'ders',t:'Gece gündüz çalış',s:'Daha çok not · mutluluk düşer',f:'not+9 sm+3 hap-4',r:'Kandil ışığında sabahladın.',e:''}),
+ A({k:'ders',resim:'kandil',t:'Gece gündüz çalış',s:'Daha çok not · mutluluk düşer',f:'not+9 sm+3 hap-4',r:'Kandil ışığında sabahladın.',e:''}),
  A({k:'kir',t:'Dersi kır',s:'Eğlence · yakalanırsan baban duyar',fn:()=>{if(chance(.6)){FX('hap+5 not-4');return'Bahçeye kaçıp güvercin besledin; kimse fark etmedi.'}FX('hap+2 not-6 frel-6');return'Kapıağası seni yakaladı ve babana bildirdi.'}}),
  A({k:'ozel',t:'Hocadan özel ders iste',s:'Hocalar maaşlıdır; ama gönlü olmalı · yakınlık 50+',dis:(S.hoca||[]).every(h=>!h.alive||h.rel<50),f:'not+7 sm+3',r:'Hocan seni akşam ayrıca çalıştırdı.'}),
  A({k:'babaz',t:'Babanın huzuruna çık',s:'Zekâ belirler',dis:!S.father.alive,f:'frel+8',r:'Babanın sorularına parlak cevaplar verdin.',p:'sm',ff:'frel-3',fr:'Babanın huzurunda kekeledin.'}),

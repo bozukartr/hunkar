@@ -20,10 +20,10 @@ const ITEMS=[
  {k:'kutuphane',c:'Kitaplar',t:'Özel kütüphane',p:60,s:'Zekâ +5, her yıl +1',f:'sm+5',y:'sm+1'},
  {k:'murakka',c:'Kitaplar',t:'Hat murakkaı',p:8,s:'Hat +5',f:'hu.hat+5'},
  {k:'sahin',c:'Hayvanlar',t:'Av şahini',p:6,s:'Avda daha çok av',f:'hap+4'},
- {k:'kedi',c:'Hayvanlar',t:'Van kedisi',p:0.2,s:'Her yıl biraz mutluluk',f:'hap+4',y:'hap+1'},
+ {k:'kedi',c:'Hayvanlar',t:'Van kedisi',p:0.2,s:'Her yıl mutluluk +1',f:'hap+4',y:'hap+1'},
  {k:'aslan',c:'Hayvanlar',t:'Aslan yavrusu',p:30,s:'Herkes konuşur · biraz tehlikeli',f:'ch+6 itb+4'},
  {k:'kosk',c:'Köşkler',t:'Bahçeli köşk',p:800,s:'Mutluluk +6, her yıl +1',f:'hap+6',y:'hap+1'},
  {k:'kasir',y0:1453,c:'Köşkler',t:'Boğaz\'da kasır',p:3000,s:'Mutluluk +10, her yıl +2',f:'hap+10',y:'hap+2'}
 ];
 /* fiyatlar bin akçe, 1500 yılı fiyatıyla; para.js kA() ile o yılın akçesine çevrilir */
-const HEDIYE=[{t:'İşlemeli mendil',p:.3,r:3},{t:'İpek kumaş',p:2,r:7},{t:'Gümüş tepsi',p:5,r:11},{t:'Altın bilezik',p:15,r:16},{t:'Mücevher kutusu',p:60,r:24}];
+const HEDIYE=[{resim:'mendil',t:'İşlemeli mendil',p:.3,r:3},{resim:'ipek',t:'İpek kumaş',p:2,r:7},{resim:'tepsi',t:'Gümüş tepsi',p:5,r:11},{resim:'bilezik',t:'Altın bilezik',p:15,r:16},{resim:'kutu',t:'Mücevher kutusu',p:60,r:24}];

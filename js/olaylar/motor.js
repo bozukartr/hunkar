@@ -39,12 +39,13 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  let ops=(typeof e.o==='function'?e.o(d):e.o).map(norm).filter(o=>famOk([o.l,o.f,o.ff,o.r,o.fr].join(' ')));
  if(ops.length)ops=ops.concat(ekSecenek(it.id,d,ops).filter(o=>famOk([o.l,o.f,o.r].join(' '))));
  if(!ops.length){S.q.shift();curEv=null;return nextEvent()}
+ const resim=olayResmi(it.id,d,e.cat);
  tap(true);
- modal({cat:e.cat,...(e.html?{html:text}:{text}),btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
+ modal({cat:e.cat,resim,urun:it.id==='tuccar',...(e.html?{html:text}:{text}),btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
   if(S.dead){curEv=null;modalClose();return}
-  if(out)L(out,'e',dl);
+  if(out)L(out,'e',dl,resim);
   if(!out){modalClose();curEv=null;afterEvent();return}
-  modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
+  modal({cat:e.cat,resim,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
  render()}
 function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();if(S.q.length)setTimeout(()=>{if(!curEv)nextEvent()},260)}

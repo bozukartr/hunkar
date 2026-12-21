@@ -7,14 +7,14 @@ function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][
  const dash=`<div class="dash">${[['Hazine',st.hz,'coins',fA(st.ha,1)],['Ordu',st.ord,'shield'],['Donanma',st.don,'ship'],['Halk',st.halk,'kin'],['Yeniçeri',st.yen,'sword'],['Ulema',st.ulm,'scroll']].map(([l,v,i,x])=>`<div style="--c:${color(v)}">${motif(i)}<b>${x||v}</b><small>${l}</small></div>`).join('')}</div>`;
  const T={
  devlet:[
-  {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
+  {t:'Hünkâr Atlası',resim:'harita',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
   A({k:'divan',t:'Divan-ı Hümâyun\'u topla',s:'Gündem seç',ic:'palace',go:divanScr}),
-  {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)}`,ic:'turban',go:officesScr},
-  {t:'Eyaletler',s:`${S.prov.length} eyalet · gelir ${fA(gelirTaban(),1)}`,ic:'castle',go:provsScr},
-  {t:'Dış ilişkiler',s:`${S.nat.filter(n=>n.trib).length} haraçgüzar · ${S.nat.filter(n=>n.ally).length} müttefik`,ic:'flag',go:natsScr},
-  {t:'Hazine-i Âmire',s:`Bakiye ${fA(st.ha,1)} · vergi ${vt.toLowerCase()}`,ic:'coins',go:hazineScr},
-  {t:'Ferman yaz',s:`${FERMAN.length} ferman ve buyruk · bu yıl ${ferKalan()} hak`,ic:'scroll',e:ferKalan()>0?String(ferKalan()):'',go:fermanScr},
-  {t:'Kanunlar',s:`${S.laws.length} kanun yürürlükte · ${LAWS.filter(lawOk).length} tasarı hazır`,ic:'scales',go:kanunlarScr}],
+  {t:'Vezirler',resim:'sorguc',s:`Sadrazam ${esc(S.of.sadr.name)}`,ic:'turban',go:officesScr},
+  {t:'Eyaletler',resim:'kale',s:`${S.prov.length} eyalet · gelir ${fA(gelirTaban(),1)}`,ic:'castle',go:provsScr},
+  {t:'Dış ilişkiler',resim:'mektup',s:`${S.nat.filter(n=>n.trib).length} haraçgüzar · ${S.nat.filter(n=>n.ally).length} müttefik`,ic:'flag',go:natsScr},
+  {t:'Hazine-i Âmire',resim:'hazine',s:`Bakiye ${fA(st.ha,1)} · vergi ${vt.toLowerCase()}`,ic:'coins',go:hazineScr},
+  {t:'Ferman yaz',resim:'ferman',s:`${FERMAN.length} ferman ve buyruk · bu yıl ${ferKalan()} hak`,ic:'scroll',e:ferKalan()>0?String(ferKalan()):'',go:fermanScr},
+  {t:'Kanunlar',resim:'adalet',s:`${S.laws.length} kanun yürürlükte · ${LAWS.filter(lawOk).length} tasarı hazır`,ic:'scales',go:kanunlarScr}],
  ordu:[
   A({k:'sefer',t:'Sefere çık',s:'Hedef seç · hazine −'+fA(10*birim(),1),ic:'sword',icc:'var(--red)',nb:1,dis:st.hz<10,go:seferScr}),
   A({k:'asker',t:'Asker topla',s:'Kaç bin nefer yazılacağını sen seç',ic:'shield',icc:'var(--red)',nb:1,amt:{min:2,max:30,v:8,birim:v=>v+' bin nefer',on:v=>`Maliyet <b>${fA(Math.round(v*.8)*birim())}</b> · Ordu +${Math.round(v*.7)} · Halk −${Math.max(1,Math.round(v*.2))}`,fn:v=>{const c=Math.round(v*.8);if(S.st.hz<c)return'Hazine bu kadar askere yetmiyor.';FX(`hz-${c} ord+${Math.round(v*.7)} halk-${Math.max(1,Math.round(v*.2))}`);return`${v} bin yeni nefer yazıldı.`}}}),
@@ -31,8 +31,8 @@ function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][
  saray:[
   A({k:'insa',t:'Eser inşa ettir',s:`${S.build.length} eser`,ic:'palace',icc:'var(--gold)',nb:1,go:insaScr}),
   A({k:'nedimM',t:'Nedimlerinle sohbet meclisi',s:'Mutluluk',ic:'chat',icc:'var(--gold)',f:'hap+5 sm+1',r:'Gece şiir, musiki ve sohbetle geçti.'}),
-  {t:'Hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--gold)',go:hekimScr},
-  {t:'Tahttan feragat et',s:'Bir oğluna tahtı bırak',ic:'flag',icc:'var(--gold)',dis:!S.kids.some(k=>k.alive&&k.sex==='e'&&k.age>=12&&!k.kafes),go:feragatScr}]};
+  {t:'Hekim',resim:'hekim',s:S.hekim?S.hekim.name+' · '+S.hekim.unv:'Sağlığın için',ic:'cross',icc:'var(--gold)',go:hekimScr},
+  {t:'Tahttan feragat et',resim:'taht',s:'Bir oğluna tahtı bırak',ic:'flag',icc:'var(--gold)',dis:!S.kids.some(k=>k.alive&&k.sex==='e'&&k.age>=12&&!k.kafes),go:feragatScr}]};
  return{t:'Saltanat',right:p.unvan,hero:dash,
   note:nb?`<b>Naiplik sürüyor.</b> "Naib onayı" yazan kararlar ${esc(naibKim().kisa)}'nın onayına bağlı.`:`İtibarın <b>${p.itb}</b>. Yüksek itibar isyanları önler; düşük itibarla sert kararlar tehlikelidir.`,
   segs:[['devlet','Devlet'],['ordu','Ordu'],['hunkar','Hünkârlık'],['saray','Saray']],items:[...(seg==='devlet'?naibSection():[]),{sec:''},...T[seg]]}}

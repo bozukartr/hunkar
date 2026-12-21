@@ -25,7 +25,7 @@ function newLife(keep,o){o=o||{};
  if(o.sehir&&SEHIR[o.sehir])FX(SEHIR[o.sehir].f);
  if(o.anne&&ANNE[o.anne]){FX(ANNE[o.anne].f);p.destek=cl(p.destek+ANNE[o.anne].destek)}
  if(o.pts){p.hp=cl(p.hp+o.pts.hp*3);p.hap=cl(p.hap+o.pts.hap*3);p.sm=cl(p.sm+o.pts.sm*3);p.ch=cl(p.ch+o.pts.ch*3)}
- L(`${S.year}. ${p.sehir} sarayında bir şehzade olarak dünyaya geldin. Adını ${p.name} koydular.`);
+ L(`${S.year}. ${p.sehir} sarayında bir şehzade olarak dünyaya geldin. Adını ${p.name} koydular.`,'',null,'besik');
  L(`Baban Sultan ${father.name} Han (${father.age}), annen ${o.anne&&o.anne!=='Haseki'?o.anne.toLowerCase()+' ':''}${mother.name} Hatun (${mother.age}).`);
  L(`Dönem: ${era.t} (${era.d.toLowerCase()}). Huyun: ${tr}.`);
  const b=S.sibs.filter(x=>x.sex==='e').length;
@@ -67,7 +67,7 @@ function yearPop(a){const el=document.createElement('div');el.className='ypop';e
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
 function begin(){if(S){hazineBagla();if(!S.hedef)hedefInit()}$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};
-document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=motif(el.dataset.icon));
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=simge(el.dataset.icon)||motif(el.dataset.icon));
 $('openAtlas').onclick=()=>S&&!S.dead&&push(atlasScreen());
 $('bTask').onclick=()=>S&&!S.dead&&push(PHSCR[S.p.phase]);
 $('bAsset').onclick=()=>S&&!S.dead&&push(mulkScr);

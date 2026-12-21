@@ -30,21 +30,21 @@ function fermanScr(e){const d=ferD(),kal=ferKalan(),seg=(e&&e.seg)||FCAT[0];
  return{t:'Ferman yaz',right:kal+' / '+FER_YIL,
   note:kal>0?`Bu yıl <b>${kal}</b> ferman daha verebilirsin. Hazine: <b>${fA(S.st.ha)}</b> · Kese: <b>${fA(S.p.akce)}</b>`:'Bu yıl ferman hakkın doldu. Divan yeni yılda toplanacak.',
   segs:FCAT.map(c=>[c,c]),
-  items:[{sec:seg+(seg==='Vezirlere'?' buyruk':'')},...(list.length?list.map(x=>{const why=ferYeter(x);return{t:T(x.t,d),ic:FICO[x.c],icc:'var(--cob)',nb:1,
+  items:[{sec:seg+(seg==='Vezirlere'?' buyruk':'')},...(list.length?list.map(x=>{const why=ferYeter(x);return{t:T(x.t,d),resim:bolumSimge[x.c],ic:FICO[x.c],icc:'var(--cob)',nb:1,
    s:T(x.s,d)+(x.f?'<br><span class="fx">'+esc(fxOzet(x.f,d))+'</span>':'')+(why?' · <b>'+why+'</b>':'')+(x.risk?' · <i>riskli</i>':''),
    dis:kal<=0||!!why,fn:()=>ferUygula(x,d)}}):[{t:'Bu dönemde bu alanda verilebilecek ferman yok'}]),
-   ...((S.fcd&&FERMAN.some(x=>x.c===seg&&S.fcd[x.k]>S.year))?[{sec:'Yakında yeniden verilebilir'},...FERMAN.filter(x=>x.c===seg&&S.fcd[x.k]>S.year).map(x=>({t:T(x.t,d),s:`${S.fcd[x.k]} yılında`,ic:FICO[x.c],icc:'var(--line)'}))]:[])]}}
+   ...((S.fcd&&FERMAN.some(x=>x.c===seg&&S.fcd[x.k]>S.year))?[{sec:'Yakında yeniden verilebilir'},...FERMAN.filter(x=>x.c===seg&&S.fcd[x.k]>S.year).map(x=>({t:T(x.t,d),s:`${S.fcd[x.k]} yılında`,resim:bolumSimge[x.c],ic:FICO[x.c],icc:'var(--line)'}))]:[])]}}
 
 /* ---------- Kanunlar ---------- */
 function lawOzet(l){const a=[];if(l.y)a.push('Hemen: '+fxOzet(l.y));if(l.yr)a.push('Her yıl: '+fxOzet(l.yr));if(l.gel)a.push(`Devlet geliri ${l.gel>0?'+':'−'}%${Math.abs(l.gel)}`);if(l.gid)a.push(`Giderler ${l.gid>0?'+':'−'}%${Math.abs(l.gid)}`);return a.join(' · ')}
 function kanunlarScr(){const yur=S.laws.map(law).filter(Boolean),yeni=LAWS.filter(lawOk);
  return{t:'Kanunlar',right:yur.length+' kanun',note:`Yılda bir kanun çıkarabilir ya da kaldırabilirsin. Kanunların gelir ve gider etkileri <b>Hazine-i Âmire</b> hesabına yansır.${S.done.kanunY?' <b>Bu yılın kanun hakkı kullanıldı.</b>':''}`,items:[
  {sec:'Yeni kanun teklif et'},
- ...KCAT.map(c=>{const n=yeni.filter(l=>l.c===c).length;return{t:c,s:n?`${n} tasarı hazır`:'Şu an tasarı yok',ic:KICO[c],icc:'var(--cob)',dis:!n,go:()=>kanunKatScr(c)}}),
+ ...KCAT.map(c=>{const n=yeni.filter(l=>l.c===c).length;return{t:c,s:n?`${n} tasarı hazır`:'Şu an tasarı yok',resim:bolumSimge[c],ic:KICO[c],icc:'var(--cob)',dis:!n,go:()=>kanunKatScr(c)}}),
  {sec:`Yürürlükteki kanunlar (${yur.length})`},
- ...(yur.length?yur.map(l=>({t:l.t,s:lawOzet(l)||l.d,ic:KICO[l.c],icc:'var(--tur)',go:()=>kanunScr(l.k)})):[{t:'Henüz kanun yok',s:'Yeni bir kanun teklif ederek başla.'}])]}}
+ ...(yur.length?yur.map(l=>({t:l.t,s:lawOzet(l)||l.d,resim:bolumSimge[l.c],ic:KICO[l.c],icc:'var(--tur)',go:()=>kanunScr(l.k)})):[{t:'Henüz kanun yok',s:'Yeni bir kanun teklif ederek başla.'}])]}}
 function kanunKatScr(c){return{t:c,note:'Bir tasarı seç; Divan-ı Hümâyun müzakere edecek.',items:LAWS.filter(l=>l.c===c&&lawOk(l)).map(l=>{const ok=!l.req||l.req();
- return{t:l.t,s:esc(l.d)+'<br><span class="fx">'+esc(lawOzet(l))+'</span>'+(l.fetva?' · <i>fetva gerekir</i>':'')+(ok?'':' · <b>'+esc(l.rq||'Şartlar uygun değil')+'</b>'),ic:KICO[c],icc:'var(--cob)',nb:1,
+ return{t:l.t,s:esc(l.d)+'<br><span class="fx">'+esc(lawOzet(l))+'</span>'+(l.fetva?' · <i>fetva gerekir</i>':'')+(ok?'':' · <b>'+esc(l.rq||'Şartlar uygun değil')+'</b>'),resim:bolumSimge[c],ic:KICO[c],icc:'var(--cob)',nb:1,
   dis:!ok||!!S.done.kanunY,fn:()=>{closeAll();S.q.push({id:'kanunMeclis',d:{l:l.k}});return null}}})}}
 function kanunScr(k){const l=law(k);return{t:l.t,note:esc(l.d)+(l.n?`<br><i>${esc(l.n)}</i>`:''),items:[
  {sec:'Etkiler'},{t:lawOzet(l)||'Kalıcı etkisi yok'},

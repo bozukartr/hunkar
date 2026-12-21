@@ -18,9 +18,10 @@ function cells(items){let h='',open=false;
  (items||[]).forEach((r,i)=>{
   if(r.sec!=null){close();h+=`<h3 class="gh">${esc(r.sec)}</h3>`;return}
   if(r.html){close();h+=r.html;return}
-  if(!open){h+='<div class="gl">';open=true}
+  if(!open){h+=r.vitrin?'<div class="vitrin">':'<div class="gl">';open=true}
+  const picture=simge(r.resim||eylemSimge[r.k]);
   const act=!!(r.fn||r.f||r.r||r.go||r.amt),dis=act&&r.dis;
-  h+=`<button class="cell${act?'':' info'}${dis?' dis':''}" data-i="${i}" ${dis||!act?'aria-disabled="true"':''}>${r.av?`<span class="cav">${r.av}</span>`:r.ic?`<span class="cic" style="background:${r.icc||'var(--cob)'}">${motif(r.ic)||esc(r.ic)}</span>`:''}<span class="ct"><b>${esc(r.t)}${r.nb&&naibli()&&!dis?'<span class="nbt">Naib onayı</span>':''}</b>${r.s?`<small>${r.s}</small>`:''}</span>${r.e!=null&&r.e!==''?`<em class="${r.en?'n':''}">${esc(r.e)}</em>`:''}${r.go?'<i class="chev"></i>':''}</button>`});
+  h+=`<button class="cell${r.urun?' urun':''}${act?'':' info'}${dis?' dis':''}" data-i="${i}" ${dis||!act?'aria-disabled="true"':''}>${r.vitrin?`<span class="grup-resim">${r.vitrin.map(simge).join('')}</span>`:r.av?`<span class="cav">${r.av}</span>`:picture|| (r.ic?`<span class="cic" style="background:${r.icc||'var(--cob)'}">${motif(r.ic)||esc(r.ic)}</span>`:'')}<span class="ct"><b>${esc(r.t)}${r.nb&&naibli()&&!dis?'<span class="nbt">Naib onayı</span>':''}</b>${r.s?`<small>${r.s}</small>`:''}</span>${r.e!=null&&r.e!==''?`<em class="${r.en?'n':''}">${esc(r.e)}</em>`:''}${r.go?'<i class="chev"></i>':''}</button>`});
  close();return h}
 function runItem(r){if(!r||r.dis)return;
  if(r.nb&&!naibKapi(r))return;
@@ -30,7 +31,7 @@ function runItem(r){if(!r||r.dis)return;
  tap();DL=[];let out;
  if(r.fn&&!r.f&&!r.r)out=r.fn();else out=runC(r,r.d||{});
  if(out!==undefined&&r.k)S.done[r.k]=1;
- if(typeof out==='string'){const dl=DL.slice();L(out,'',dl);toast(out,dl)}
+ if(typeof out==='string'){const dl=DL.slice();L(out,'',dl,r.resim||eylemSimge[r.k]||r.gunlukResmi);toast(out,dl)}
  if(out!==undefined)afterAct()}
 function afterAct(){if(!S||S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');hedefCheck();render();if(S.q.length){closeAll();nextEvent()}else refresh()}
 $('stack').addEventListener('click',e=>{if(e.target.closest('[data-bk]')){pop();return}
