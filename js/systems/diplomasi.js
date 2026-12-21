@@ -11,6 +11,7 @@ function natScr(i){const x=S.nat[i],k='nt'+i,D={n:i};return{t:x.n,note:`İlişki
  A({k:k+'t',t:'Ticaret ahitnamesi öner',s:'Hazineye gelir',dis:x.rel<0,fn:()=>{if(chance(.4+x.rel/150)){FX('hz+8 nrel+5',D);return`${x.n} ile ticaret ahitnamesi imzalandı.`}FX('nrel-3',D);return`${x.n} teklifini geri çevirdi.`}}),
  A({k:k+'a',nb:1,t:x.ally?'İttifakı boz':'İttifak teklif et',s:x.ally?'':'İlişki 40+ olmalı',dis:!x.ally&&x.rel<40,fn:()=>{if(x.ally){x.ally=0;FX('nrel-25 itb-2',D);return`${x.n} ile ittifak bozuldu.`}x.ally=1;FX('nrel+10',D);return`${x.n} ile ittifak ahitnamesi imzalandı.`}}),
  A({k:k+'ev',nb:1,t:'Kızını iste (evlilik ittifakı)',s:'Haremine bir prenses gelir',dis:S.p.age<16||x.rel<20||S.harem.filter(h=>h.alive).length>=5,fn:()=>{const h=addHaseki(pick(['Despina','Mara','Tamara','Olivera','Elena','Mariya','Pari','Ana']));h.prenses=x.n;FX('nrel+20 ulm-2',D);return`${x.n} prensesi ${h.name} haremine geldi.`}}),
+ ...natEk(i),
  {sec:'Kılıç yolu'},
  A({k:k+'tr',nb:1,t:'Haraç iste',s:'Ordun çok güçlüyse kabul ederler',dis:!!x.trib,fn:()=>{if(S.st.ord+R(0,30)>x.pw+15){x.trib=1;FX('nrel-15 ch+3 itb+3',D);return`${x.n} haraç ödemeyi kabul etti.`}FX('nrel-20',D);return`${x.n} haraç talebini hakaretle reddetti.`}}),
  A({k:k+'tz',nb:1,t:'Tehdit mektubu gönder',s:'İlişki düşer · ordu ve itibarın güçlüyse geri adım atarlar',fn:()=>{if(S.st.ord+S.p.itb/2>x.pw+40){FX('hz+6 nrel-8',D);return`${x.n} korkup tazminat gönderdi.`}FX('nrel-15',D);return`${x.n} mektubunu yırttı.`}}),
