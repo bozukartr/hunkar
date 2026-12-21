@@ -13,8 +13,8 @@ EVS.push(
 ['eskiya','s',14,99,'Sancak','Sancak sınırında eşkıyalar bir köyü bastı.',[
  ['Bizzat at sür','destek+8 ch+3 hu.kilic+3','Eşkıyayı bizzat dağıttın. Adın her yerde.','hu.kilic','hp-15 destek+4','Eşkıyayı dağıttın ama kolundan ok yarası aldın.'],
  ['Beylerini gönder','destek+2','Beylerin eşkıyayı yakaladı.']]],
-['vezirPara','s',14,99,'Sancak','Babanın sadrazamı {v}, desteği karşılığında 50 akçe istiyor.',[
- {l:'Öde',f:'akce-50 destek+9 vsad+10',r:'Paşa artık senin tarafında.',need:s=>s.p.akce>=50,nl:'50 akçe gerekiyor'},
+['vezirPara','s',14,99,'Sancak','Babanın sadrazamı {v}, desteği karşılığında 200 bin akçe istiyor.',[
+ {l:'Öde',f:'akce-200 destek+9 vsad+10',r:'Paşa artık senin tarafında.',need:s=>s.p.akce>=kA(200),nl:'Kesen yetmiyor'},
  ['Reddet','vsad-10','Paşa seni unutmayacak.']]],
 ['lalaOgut','s',14,30,'Sancak','Lalan {y} Paşa, babana karşı sabırsız davrandığını söylüyor.',[
  ['Öğüdünü dinle','sm+2 frel+3','Babana daha hürmetli mektuplar yazmaya başladın.'],
@@ -40,7 +40,7 @@ EVS.push(
  ['Reddet','krel-10 destek+2','{k}\'in yüzü asıldı.'],
  ['Mektubu babana göster','frel+8 krel-25','Baban {k}\'i azarladı.']]],
 ['sel','s',14,99,'Sancak','Sancağında sel felaketi oldu; köprüler yıkıldı.',[
- {l:'Kendi kesenden yardım et',f:'akce-40 destek+7 hap+2',r:'Yıkılan köprüleri kendi akçenle yaptırdın.',need:s=>s.p.akce>=40,nl:'40 akçe gerekiyor'},
+ {l:'Kendi kesenden yardım et',f:'akce-100 destek+7 hap+2',r:'Yıkılan köprüleri kendi akçenle yaptırdın.',need:s=>s.p.akce>=kA(100),nl:'Kesen yetmiyor'},
  ['Beylere yükle','destek-2','Beyler homurdandı ama yaptılar.']]],
 ['vezirKizi','s',16,40,'Harem','Babanın vezirlerinden biri kızı {z} Hanım\'ı sana vermek istiyor.',[
  {l:'Kabul et',fn:d=>{addHaseki(d.z);FX('destek+6 hap+4');return'{z} Hanım ile evlendin. Vezir artık senin tarafında.'}},

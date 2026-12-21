@@ -27,7 +27,7 @@ function personScr(x){return()=>{const p=S.p,age=p.age,h=NHUY[x.hy]||{il:1,hk:1,
  if(isFam(x)&&age<16||x===S.mother||S.harem.includes(x)||S.kids.includes(x))it.push(iact(x,'sar',{t:'Sarıl',ic:'heart',icc:'var(--red)',fn:()=>{FX(`xrel+${R(5,9)} hap+3`,{x:x.id});return`${x.name}'e sıkıca sarıldın.`}}));
  if(age>=8)it.push(iact(x,'sir',{t:'Sır paylaş',s:'Güvenebilir misin?',ic:'lock',icc:'var(--cob)',fn:()=>{if(chance(h.sir*((x.at||{}).sad||50)/100+.2)){FX('xrel+10',{x:x.id});return`${x.name} sırrını sakladı; aranızda derin bir bağ oluştu.`}FX('xrel+2 itb-6');return`${x.name} sırrını saraydaki herkese anlattı!`}}));
  if(age>=6&&(x.age>age||x.role==='hoca'||x.role==='bey'))it.push(iact(x,'nas',{t:'Nasihat iste',ic:'book',icc:'var(--cob)',fn:()=>{FX('sm+2 xrel+3',{x:x.id});return`${x.name}: "${pick(['Sabır acıdır, meyvesi tatlıdır.','Dostunu az, düşmanını çok say.','Kılıç kınında keskin kalır.','Hazineyi halkın gönlü doldurur.','Ulemayı küstürme, ocağı aç bırakma.','Kardeşinin gözüne değil, eline bak.'])}"`}}));
- if(age>=6&&(x===S.father||x===S.mother||(S.sibs.includes(x)&&x.age>age)||x.role==='bey'))it.push(iact(x,'par',{t:'Akçe iste',ic:'coins',icc:'var(--gold)',fn:()=>{const c=((x.at||{}).comert||50)/100;if(chance(.2+c*.5+x.rel/300)){const a=R(10,30)*(x===S.father&&S.father.alive?3:1);FX(`akce+${a}`);return`${x.name} sana ${a} akçe verdi.`}FX('xrel-4',{x:x.id});return`${x.name}: "Akçe ağaçta mı yetişiyor?"`}}));
+ if(age>=6&&(x===S.father||x===S.mother||(S.sibs.includes(x)&&x.age>age)||x.role==='bey'))it.push(iact(x,'par',{t:'Akçe iste',ic:'coins',icc:'var(--gold)',fn:()=>{const c=((x.at||{}).comert||50)/100;if(chance(.2+c*.5+x.rel/300)){const a=R(2,8)*(x===S.father&&S.father.alive?4:1);FX(`akce+${a}`);return`${x.name} sana ${fK(a)} verdi.`}FX('xrel-4',{x:x.id});return`${x.name}: "Akçe ağaçta mı yetişiyor?"`}}));
  if(age>=5)it.push(iact(x,'sak',{t:'Şaka yap',ic:'dice',icc:'var(--gold)',fn:()=>{const ok=chance(x.hy==='Neşeli'?.8:x.hy==='Kibirli'||x.hy==='Hırçın'?.3:.55);if(ok){FX('xrel+6 hap+3',{x:x.id});return`${x.name}'in ${pick(['sarığına tüy iliştirdin','şerbetine tuz kattın','yolunu bir tavus kuşuyla kestin'])}; kahkahalarla güldü.`}FX('xrel-8',{x:x.id});return`${x.name} şakanı hiç komik bulmadı.`}}));
  it.push({sec:'Sert yollar'});
  if(age>=8)it.push(iact(x,'tar',{t:'Tartış',s:'Karizma belirler',ic:'fire',icc:'var(--red)',fn:()=>{if(chance(prob('ch'))){FX('ch+2 xrel-2',{x:x.id});return`${x.name} ile tartıştın; sonunda sana hak verdi.`}FX('xrel-8 hap-3',{x:x.id});return`${x.name} ile tartışma kavgaya döndü.`}}));
@@ -43,7 +43,7 @@ function togetherScr(x){return{t:`${x.name} ile`,items:[
  {t:'Ok yarışı yap',s:'Mini oyun',dis:S.p.age<8,fn:()=>{S.done[x.id+':bir']=1;pop();miniOk({title:`${x.name} ile ok yarışı`,shots:3,speed:1},sc=>{DL=[];const win=sc>.5;FX(win?`hu.ok+4 ch+2 xrel-1`:`hu.ok+2 xrel+5`,{x:x.id});const t=win?`Ok yarışını kazandın (${Math.round(sc*100)} puan).`:`${x.name} ok yarışını kazandı (${Math.round(sc*100)} puan).`;L(t,'',DL.slice());toast(t,DL.slice());afterAct()});return undefined}},
  {t:'Bahçede gezin',fn:()=>{S.done[x.id+':bir']=1;pop();FX(`xrel+${R(3,7)} hap+3`,{x:x.id});return`${x.name} ile lâle tarhları arasında gezindiniz.`}}].map(r=>({...r,dis:r.dis||S.done[x.id+':bir'],e:S.done[x.id+':bir']?'bu yıl yapıldı':''}))}}
 function giftScr(x){const p=S.p;const own=S.own.map(k=>ITEMS.find(i=>i.k===k)).filter(Boolean);
- return{t:'Hediye seç',note:`Kesende <b>${p.akce} akçe</b> var.`,items:[{sec:'Satın alıp ver'},...HEDIYE.map(g=>({t:g.t,e:g.p+' akçe',dis:p.akce<g.p,fn:()=>{S.done[x.id+':hed']=1;pop();FX(`akce-${g.p} xrel+${g.r}`,{x:x.id});return`${x.name}'e ${g.t.toLowerCase()} hediye ettin.`}})),
+ return{t:'Hediye seç',note:`Kesende <b>${fA(p.akce)}</b> var.`,items:[{sec:'Satın alıp ver'},...HEDIYE.map(g=>({t:g.t,e:fA(kA(g.p),1),dis:p.akce<kA(g.p),fn:()=>{S.done[x.id+':hed']=1;pop();FX(`akce-${g.p} xrel+${g.r}`,{x:x.id});return`${x.name}'e ${g.t.toLowerCase()} hediye ettin.`}})),
   ...(own.length?[{sec:'Eşyalarından ver'},...own.map(i=>({t:i.t,s:'Eşya senden çıkar',fn:()=>{S.done[x.id+':hed']=1;S.own=S.own.filter(k=>k!==i.k);pop();FX(`xrel+${Math.min(30,8+Math.round(i.p/8))}`,{x:x.id});return`${i.t} artık ${x.name}'in.`}}))]:[])]}}
 
 /* Kişilerin kendiliğinden başlattığı olaylar */
@@ -57,7 +57,7 @@ SP.npc={cat:'Kişiler',t:d=>{const x=byId(d.x)||{name:'?'};return{
  nasihat:`${x.name} seninle baş başa konuşmak, sana bir nasihatte bulunmak istiyor.`,
  yardim:`${x.name} bir derde düşmüş; senden yardım istiyor.`,
  dert:`${x.name} yanına gelip içini dökmeye başladı.`,
- para:`${x.name} senden ${d.a||(d.a=R(15,50))} akçe borç istiyor.`,
+ para:`${x.name} senden ${fK(d.a||(d.a=R(3,15)))} borç istiyor.`,
  hakaret:`${x.name} herkesin önünde seninle alay etti!`,
  iftira:`${x.name}'in senin hakkında yalanlar yaydığını öğrendin.`,
  kavga:`${x.name} seninle kavgaya tutuştu!`}[d.ty]},
@@ -68,7 +68,7 @@ SP.npc={cat:'Kişiler',t:d=>{const x=byId(d.x)||{name:'?'};return{
  nasihat:[['Dikkatle dinle','sm+3 xrel+5','Sözleri aklına kazındı.'],['Sabırsızlan','xrel-6','Nasihati yarıda kestin.']],
  yardim:[['Yardım et','akce-15 xrel+12 itb+2 hap+2','Derdine derman oldun.'],['Elinden geleni yap','xrel+5','Bir mektup yazıp işini kolaylaştırdın.'],['Reddet','xrel-10','Kapıyı yüzüne kapattın.']],
  dert:[['Teselli et','xrel+8 hap-1','Uzun uzun dinledin; rahatladı.'],['Konuyu değiştir','xrel-3','Sözünü kestin.']],
- para:[{l:'Ver',fn:()=>{if(S.p.akce<d.a)return'O kadar akçen yok; mahcup oldun.';FX(`akce-${d.a} xrel+10`,D);if(chance(.5)){FX(`akce+${d.a}`);return'Borcunu bir yıl içinde geri ödedi.'}return'Borcu hiç ödemeyecek gibi görünüyor.'},hint:'Akçe ister'},['Reddet','xrel-6','"Kesem boş" dedin.']],
+ para:[{l:'Ver',fn:()=>{if(S.p.akce<kA(d.a))return'O kadar akçen yok; mahcup oldun.';FX(`akce-${d.a} xrel+10`,D);if(chance(.5)){FX(`akce+${d.a}`);return'Borcunu bir yıl içinde geri ödedi.'}return'Borcu hiç ödemeyecek gibi görünüyor.'},hint:'Akçe ister'},['Reddet','xrel-6','"Kesem boş" dedin.']],
  hakaret:[['Gülüp geç','itb+3 hap-2','Kalabalık senin soğukkanlılığını takdir etti.'],['Ağır bir cevap ver','xrel-10 ch+3','Cevabın dillere düştü.','ch','xrel-10 itb-3','Cevabın pek yerini bulmadı.'],['Babana şikâyet et','xrel-15 frel-2','Şikâyet ettin; biraz çocukça göründü.']],
  iftira:[['Yüzleş','xrel+4 itb+3','Yüz yüze konuştunuz; özür diledi.','ch','xrel-12','Yüzleşme kavgaya döndü.'],['Sen de onun hakkında konuş','xrel-15 itb-2','Dedikodu savaşı başladı.'],['Sessiz kal','itb-4','Yalanlar yayıldı.']],
  kavga:[['Karşılık ver','ch+3 xrel-6','Kavgadan galip çıktın.','hp','hp-8 hap-4','Kavgada hırpalandın.'],['Uzaklaş','itb+2 xrel-2','Kavgaya girmedin.']]}[d.ty].map(c=>Array.isArray(c)?{l:c[0],f:c[1],r:c[2],p:c[3],ff:c[4],fr:c[5],d:D}:c)}};

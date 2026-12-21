@@ -47,7 +47,7 @@ function avScr(){const go=(t,s,fx,risk,txt)=>({t,s,fn:()=>{S.done.av=1;S.f.av++;
  go('Edirne ormanları','Geyik ve yaban domuzu','hap+7 hp+3 hu.ok+2',.06,()=>`Edirne ormanlarında ${pick(['heybetli bir geyik','bir yaban domuzu'])} avladın.`),
  go('Bursa, Uludağ','Ayı avı · tehlikeli','hap+10 ch+4 hu.ok+3 itb+2',.14,()=>'Uludağ\'da bir ayı avladın! Hikâyesi dilden dile dolaşıyor.'),
  go('Şahinle kuş avı','Zarif bir av','hap+5 hu.ok+1',.01,()=>'Şahinin havada bir turna yakaladı.')]}}
-function geziScr(){const p=S.p,go=(t,s,c,fx,txt)=>({t,s:s+' · '+c+' akçe',e:c+'',dis:p.akce<c,fn:()=>{S.done.gezi=1;FX('akce-'+c+' '+fx);pop();return txt}});
+function geziScr(){const p=S.p,go=(t,s,c,fx,txt)=>({t,s:s+' · '+fK(c),e:fA(kA(c),1),dis:p.akce<kA(c),fn:()=>{S.done.gezi=1;FX('akce-'+c+' '+fx);pop();return txt}});
  return{t:'Gezi',items:[
  go('Bursa','Ecdat türbeleri ve kaplıcalar',20,'hap+6 hp+3','Bursa\'da ecdadının türbelerini ziyaret edip kaplıcada dinlendin.'),
  go('Edirne Sarayı','Av ve şenlikler',30,'hap+8','Edirne Sarayı\'nda şenliklerle bir yaz geçirdin.'),

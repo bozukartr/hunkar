@@ -14,7 +14,7 @@ function newLife(keep,o){o=o||{};
   nat:keep&&keep.nat?keep.nat:newNats(era),
   f:{zafer:0,yenilgi:0,fetih:0,insa:0,av:0,siir:0,divan:0,kanun:0,borc:0,idam:0,sehit:0,entrika:0,firar:0},
   log:[],done:{},seen:{},q:[],dead:false,tomb:null,mahlu:false,abd:null};
- const p=S.p;p.born=S.year;if(has('Hastalıklı'))p.hp=R(40,70);
+ hazineBagla();const p=S.p;p.born=S.year;if(has('Hastalıklı'))p.hp=R(40,70);
  if(p.sehir&&SEHIR[p.sehir]&&SEHIR[p.sehir].y0>S.year)p.sehir='Bursa';
  S.hekim=newHekim('Hassa hekimi');
  const ag=o.sira?SIRA[o.sira].ag:R(0,3);
@@ -41,8 +41,8 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.phase==='bebek'&&p.age<=5)L(pick(['İlk adımlarını attın.','Dadın sana ninni söyledi.',...(S.father.alive?['Babanın sakalını çektin; herkes güldü.']:[]),'Bahçede kelebek kovaladın.','Havuza taş attın.','Annenin dizinde masal dinledin.']));
  if(p.phase==='bebek'&&p.age>=6){p.phase='cocuk';enderunStart()}
  else if(p.phase==='cocuk'){enderunYear();if(p.age>=14&&S.father.alive){p.phase='sancak';sancakStart()}}
- if(p.phase==='sancak')p.akce+=R(15,35);
- if(p.phase==='padisah'){p.akce+=R(40,70);p.reign++;economy()}
+ keseYil();
+ if(p.phase==='padisah'){p.reign++;economy()}
  if(p.phase==='kafes'||p.phase==='surgun'){p.kafes+=p.phase==='kafes'?1:0;p.hap=cl(p.hap-R(1,4));L(p.phase==='surgun'?pick(['Yabancı sarayda bir yıl daha geçti.','Vatan hasreti içini yakıyor.']):pick(['Kafes\'te bir yıl daha geçti.','Pencereden bayram alaylarını seyrettin.','Kafes\'in duvarları seni boğuyor.']))}
  S.sibs.forEach(b=>{if(!b.alive)return;if(b.sex==='e'&&b.age>=14&&!b.status)b.destek=Math.min(100,(b.destek||10)+R(0,4));
   if(chance(.004+(b.age>50?.03:0))){b.alive=false;L(`${b.sex==='e'?'Kardeşin':'Kız kardeşin'} ${b.name} vefat etti.`,'b');p.hap=cl(p.hap-5);
@@ -65,7 +65,7 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
 
 function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
-function begin(){if(S&&!S.hedef)hedefInit();$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
+function begin(){if(S){hazineBagla();if(!S.hedef)hedefInit()}$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=motif(el.dataset.icon));
 $('openAtlas').onclick=()=>S&&!S.dead&&push(atlasScreen());

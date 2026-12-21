@@ -7,7 +7,7 @@ const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 function load(){
  const sandbox=vm.createContext({});
- for(const f of ['core/random','core/state','data/dunya','data/tarih','data/atlas','systems/diplomasi','ui/atlas'])
+ for(const f of ['core/random','core/state','data/dunya','data/tarih','core/para','data/atlas','systems/diplomasi','ui/atlas'])
   vm.runInContext(read('js/'+f+'.js'),sandbox);
  return code=>vm.runInContext(code,sandbox);
 }

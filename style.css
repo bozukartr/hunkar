@@ -378,3 +378,14 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 @keyframes supIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .yr .yo{margin:-2px 0 6px;opacity:.85}
 .yr .yo .chips{margin-top:0}
+
+/* v8 — hazine, ferman ve kanun ekranları */
+.cell small .fx{display:inline-block;margin-top:3px;color:var(--cobt);font-weight:700;font-size:12px;line-height:1.35}
+.hzhero{margin:0 16px 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#1b3f9a,#122e65);color:#fff;box-shadow:0 6px 18px #1b3f9a33;display:flex;flex-direction:column;gap:2px}
+.hzhero small{opacity:.75;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+.hzhero b{font-size:28px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.hzhero b.neg{color:#ff8a84}
+.hzhero span{font-size:13px;opacity:.85}
+.hzhero em{color:#ff8a84;font-style:normal;font-weight:700}
+.sseg{overflow-x:auto;scrollbar-width:none}.sseg::-webkit-scrollbar{display:none}
+.sseg button{flex:1 0 auto;padding-left:10px;padding-right:10px;white-space:nowrap}

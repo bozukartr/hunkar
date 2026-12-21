@@ -7,12 +7,14 @@ function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
  for(const tk of String(str).split(/\s+/)){if(!tk)continue;
   if(tk.startsWith('tr:')){addTrait(tk.slice(3));continue}
   const m=tk.match(/^([a-z.]+)([+-]\d+)$/);if(!m)continue;let k=m[1],v=+m[2];
-  if(v<0&&!['hz','akce','eyalet'].includes(k))v=Math.round(v*DIFF[S.diff][1]);
+  if(v<0&&!['hz','akce','eyalet','huz','pvu','pvw'].includes(k))v=Math.round(v*DIFF[S.diff][1]);
   if(v>0){if(k==='sm'&&has('Âlim'))v++;if((k==='hu.siir'||k==='hu.musiki')&&has('Şair'))v+=2;if(k==='destek'&&has('Hırslı'))v++;if(k==='halk'&&(has('Cömert')||has('Merhametli')))v++;if(k==='ulm'&&has('Sofu'))v++}
   if(v===0)continue;let lb=K[k];
   if(['hp','hap','sm','ch','destek','itb','not'].includes(k))p[k]=cl((p[k]||0)+v);
-  else if(k==='akce')p.akce=Math.max(0,p.akce+v);
-  else if(k==='hz')st.hz=Math.max(-60,Math.min(100,st.hz+v));
+  else if(k==='akce'){const a=Math.max(-p.akce,kA(v));p.akce+=a;if(a)DL.push(['Kese',(a>0?'+':'−')+fA(Math.abs(a),1)]);continue}
+  else if(k==='hz'){const b0=st.ha;st.hz=st.hz+v;const a=st.ha-b0;if(a)DL.push(['Hazine',(a>0?'+':'−')+fA(Math.abs(a),1)]);continue}
+  else if(k==='huz'){S.prov.forEach(x=>x.u=Math.max(0,Math.min(100,x.u+v)));lb='Huzursuzluk'}
+  else if(k==='pvu'||k==='pvw'){const x=S.prov.find(y=>y.n===d.pv);if(!x)continue;if(k==='pvu')x.u=Math.max(0,Math.min(100,x.u+v));else x.w=Math.max(1,x.w+v);lb=x.n+(k==='pvu'?' huzursuzluk':' geliri')}
   else if(k in st)st[k]=cl(st[k]+v);
   else if(k.startsWith('hu.')){const h=k.slice(3);p.hu[h]=cl(p.hu[h]+v);lb=HU[h]}
   else if(k==='frel'){if(!S.father.alive)continue;S.father.rel=cl(S.father.rel+v)}
@@ -27,7 +29,7 @@ function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
   else if(k==='eyalet'){for(let i=0;i<Math.abs(v);i++)v>0?addProv():loseProv()}
   else continue;
   DL.push([lb||k,v])}}
-function chips(dl){return dl&&dl.length?`<div class="chips">${dl.map(([l,v],i)=>`<span style="--i:${i}" class="chip${typeof v==='number'&&v<0?' n':''}">${esc(l)} ${v==='+'?'':typeof v==='string'?v:v>0?'+'+v:'−'+Math.abs(v)}</span>`).join('')}</div>`:''}
+function chips(dl){return dl&&dl.length?`<div class="chips">${dl.map(([l,v],i)=>`<span style="--i:${i}" class="chip${(typeof v==='number'&&v<0)||(typeof v==='string'&&v[0]==='−')?' n':''}">${esc(l)} ${v==='+'?'':typeof v==='string'?v:v>0?'+'+v:'−'+Math.abs(v)}</span>`).join('')}</div>`:''}
 function T(str,d){if(str==null)return str;d=d||{};
  return String(str).replace(/\{(\w+)\}/g,(m,k)=>{
   if(k==='k'||k==='kk')return sib(d[k]).name;if(k==='h')return hrm(d.h).name;
@@ -39,7 +41,7 @@ function T(str,d){if(str==null)return str;d=d||{};
 function statVal(k){if(k.startsWith('hu.'))return S.p.hu[k.slice(3)];if(k in S.p)return S.p[k];if(k in S.st)return S.st[k];return 50}
 function prob(p){return typeof p==='number'?p:.15+.75*statVal(p)/100}
 function hint(c){const h=[];
- String(c.f||'').split(/\s+/).forEach(t=>{const m=t.match(/^(hz|akce)-(\d+)$/);if(m)h.push(`−${m[2]} ${m[1]==='hz'?'Hazine':'Akçe'}`)});
+ String(c.f||'').split(/\s+/).forEach(t=>{const m=t.match(/^(hz|akce)-(\d+)$/);if(m)h.push(m[1]==='hz'?`Hazine −${fA(m[2]*birim(),1)}`:`Kese −${fA(kA(+m[2]),1)}`)});
  if(c.p!=null)h.push(typeof c.p==='number'?(c.p<.7?'Riskli':'Küçük risk'):`${c.p.startsWith('hu.')?HU[c.p.slice(3)]:K[c.p]||c.p} belirler`);
  return h.join(' · ')}
 function norm(c){return Array.isArray(c)?{l:c[0],f:c[1],r:c[2],p:c[3],ff:c[4],fr:c[5]}:c}

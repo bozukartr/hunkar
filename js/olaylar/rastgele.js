@@ -1,9 +1,9 @@
 /* rastgele.js — her seferinde farklı üretilen olaylar: tüccar, seyyah, arzuhal, kehanet, düello */
-const MAL=[['Çin porseleni',40,'hap+4 ch+1'],['Hint baharatı',20,'hp+2 hap+2'],['Venedik aynası',35,'ch+3'],['Acem halısı',50,'hap+5'],['Yemen kahvesi',15,'hap+3 sm+1',1555],['Frenk saati',60,'sm+4',1500],['Semerkant kâğıdı',25,'hu.hat+4'],['Mısır keteni kaftan',30,'ch+2 hap+1'],['Eski bir harita',30,'sm+3'],['Habeş fildişi',45,'ch+2 hap+3']];
-function mkTuccar(){const m=pick(MAL.filter(x=>!x[3]||S.year>=x[3]));return{it:m[0],w:m[1]+R(-5,15),fx:m[2],y:pick(['Ragusalı','Halepli','Venedikli','Yahudi','Ermeni','Hintli'])}}
-SP.tuccar={cat:'Çarşı',t:d=>`${d.y} bir tüccar sana ${d.it} getirdi. "Sadece sizin için, ${d.w} akçe" diyor.`,o:d=>[
- {l:`Satın al (${d.w} akçe)`,need:s=>s.p.akce>=d.w,nl:'Akçen yetmiyor',fn:()=>{FX(`akce-${d.w} ${d.fx}`);return`${d.it} artık senin.`}},
- {l:'Pazarlık et',hint:'Karizma belirler',fn:()=>{const w=Math.round(d.w*.55);if(chance(prob('ch'))&&S.p.akce>=w){FX(`akce-${w} ${d.fx} ch+1`);return`Tüccarı ikna ettin: ${d.it} sadece ${w} akçeye senin.`}FX('hap-1');return'Tüccar kırıldı ve malını toplayıp gitti.'}},
+const MAL=[['Çin porseleni',12,'hap+4 ch+1'],['Hint baharatı',3,'hp+2 hap+2'],['Venedik aynası',8,'ch+3'],['Acem halısı',20,'hap+5'],['Yemen kahvesi',1,'hap+3 sm+1',1555],['Frenk saati',25,'sm+4',1500],['Semerkant kâğıdı',2,'hu.hat+4'],['Mısır keteni kaftan',4,'ch+2 hap+1'],['Eski bir harita',6,'sm+3'],['Habeş fildişi',15,'ch+2 hap+3']];
+function mkTuccar(){const m=pick(MAL.filter(x=>!x[3]||S.year>=x[3]));return{it:m[0],w:kA(m[1]*R(80,140)/100),fx:m[2],y:pick(['Ragusalı','Halepli','Venedikli','Yahudi','Ermeni','Hintli'])}}
+SP.tuccar={cat:'Çarşı',t:d=>`${d.y} bir tüccar sana ${d.it} getirdi. "Sadece sizin için, ${fA(d.w)}" diyor.`,o:d=>[
+ {l:`Satın al (${fA(d.w,1)})`,need:s=>s.p.akce>=d.w,nl:'Kesen yetmiyor',fn:()=>{S.p.akce-=d.w;DL.push(['Kese','−'+fA(d.w,1)]);FX(d.fx);return`${d.it} artık senin.`}},
+ {l:'Pazarlık et',hint:'Karizma belirler',fn:()=>{const w=Math.round(d.w*.55);if(chance(prob('ch'))&&S.p.akce>=w){S.p.akce-=w;DL.push(['Kese','−'+fA(w,1)]);FX(`${d.fx} ch+1`);return`Tüccarı ikna ettin: ${d.it} sadece ${fA(w)} karşılığında senin.`}FX('hap-1');return'Tüccar kırıldı ve malını toplayıp gitti.'}},
  ['İstemem','','Tüccar başka kapılara gitti.']]};
 SP.seyyah={cat:'Misafir',t:d=>`${d.y} adında bir seyyah ${pick(['Hindistan','Habeşistan','Çin','Frengistan','Kafkasya'])}'dan dönmüş; sana anlatacakları var.`,o:d=>[
  ['Saatlerce dinle','sm+3 hap+2','Dünyanın öbür ucundaki şehirleri hayal ettin.'],

@@ -7,7 +7,7 @@ function natsScr(){return{t:'Dış ilişkiler',note:'Düşman devletler sınıra
 function natScr(i){const x=S.nat[i],k='nt'+i,D={n:i};return{t:x.n,note:`İlişki <b>${x.rel}</b> · Güç <b>${pwWord(x.pw)}</b>${x.p.length?' · Fethedilebilir: '+x.p.join(', '):''}`,items:[
  {sec:'Barış yolu'},
  A({k:k+'e',t:'Elçi gönder',s:'İlişki iyileşir',fn:()=>{FX('nrel+'+R(6,12),D);return`${x.n} sarayına elçi gönderdin.`}}),
- A({k:k+'h',t:'Hediye gönder',s:'İlişki çok iyileşir',dis:S.st.hz<6,e:'−6',en:1,fn:()=>{FX('hz-6 nrel+15',D);return`${x.n} hükümdarına değerli hediyeler gönderdin.`}}),
+ A({k:k+'h',t:'Hediye gönder',s:'İlişki çok iyileşir',dis:S.st.hz<6,e:'−'+fA(6*birim(),1),en:1,fn:()=>{FX('hz-6 nrel+15',D);return`${x.n} hükümdarına değerli hediyeler gönderdin.`}}),
  A({k:k+'t',t:'Ticaret ahitnamesi öner',s:'Hazineye gelir',dis:x.rel<0,fn:()=>{if(chance(.4+x.rel/150)){FX('hz+8 nrel+5',D);return`${x.n} ile ticaret ahitnamesi imzalandı.`}FX('nrel-3',D);return`${x.n} teklifini geri çevirdi.`}}),
  A({k:k+'a',nb:1,t:x.ally?'İttifakı boz':'İttifak teklif et',s:x.ally?'':'İlişki 40+ olmalı',dis:!x.ally&&x.rel<40,fn:()=>{if(x.ally){x.ally=0;FX('nrel-25 itb-2',D);return`${x.n} ile ittifak bozuldu.`}x.ally=1;FX('nrel+10',D);return`${x.n} ile ittifak ahitnamesi imzalandı.`}}),
  A({k:k+'ev',nb:1,t:'Kızını iste (evlilik ittifakı)',s:'Haremine bir prenses gelir',dis:S.p.age<16||x.rel<20||S.harem.filter(h=>h.alive).length>=5,fn:()=>{const h=addHaseki(pick(['Despina','Mara','Tamara','Olivera','Elena','Mariya','Pari','Ana']));h.prenses=x.n;FX('nrel+20 ulm-2',D);return`${x.n} prensesi ${h.name} haremine geldi.`}}),

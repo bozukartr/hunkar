@@ -39,7 +39,7 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  const ops=(typeof e.o==='function'?e.o(d):e.o).map(norm).filter(o=>famOk([o.l,o.f,o.ff,o.r,o.fr].join(' ')));
  if(!ops.length){S.q.shift();curEv=null;return nextEvent()}
  tap(true);
- modal({cat:e.cat,text,btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
+ modal({cat:e.cat,...(e.html?{html:text}:{text}),btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
   if(S.dead){curEv=null;modalClose();return}
   if(out)L(out,'e',dl);

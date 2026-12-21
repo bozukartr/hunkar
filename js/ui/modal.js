@@ -25,7 +25,7 @@ function catStyle(c){c=c||'';
  if(/Halk|Arzuhal|Sancak/.test(c))return['#2e7d4f','people'];
  if(/Soru/.test(c))return['#1b3f9a','q'];
  return['#1b3f9a','star']}
-function tone(dl){let g=0,b=0;(dl||[]).forEach(([,v])=>{if(typeof v==='number')v>0?g++:b++;else if(v==='+')g++});return g>b?'good':b>g?'bad':''}
+function tone(dl){let g=0,b=0;(dl||[]).forEach(([,v])=>{if(typeof v==='number')v>0?g++:b++;else if(typeof v==='string'&&v[0]==='−')b++;else if(typeof v==='string'&&v[0]==='+')g++});return g>b?'good':b>g?'bad':''}
 function modal(o){/* o: {title,cat,text,html,btns:[{l,h,dis,p}],pick(i),tone} */
  clearTimeout(_mcT);_mLock=false;const m=$('modal'),card=m.querySelector('.card');
  const wasOpen=m.classList.contains('on')&&!m.classList.contains('closing');
