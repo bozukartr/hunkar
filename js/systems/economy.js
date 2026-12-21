@@ -12,10 +12,9 @@ function economy(){const st=S.st,o=S.of,p=S.p;
  p.itb=cl(p.itb+Math.round((st.halk-p.itb)*.08));
  OFF.forEach(([k])=>o[k].sad=cl(o[k].sad-R(0,2)));
  DL=[];S.laws.forEach(k=>{const l=LAWS.find(x=>x.k===k);if(l&&l.yr)FX(l.yr)});const lawDL=DL;DL=[];
- L('Yıllık devlet hesabı','',[['Hazine',st.hz-before],['Halk',st.halk-hb],...lawDL].filter(x=>x[1]));
  if(st.hz<0){S.f.borc++;FX('yen-4');L('Hazine borçta; yeniçeri ulufeleri gecikti.','b')}
  const hot=S.prov.filter(v=>v.u>80);if(hot.length&&chance(.35))S.q.push({id:'eyaletIsyan',d:{pv:pick(hot).n}});
- natYear();
+ natYear();naibYear();
  if(st.yen<18&&p.itb<70&&chance(.75))S.q.unshift({id:'isyanYen'});else if(st.halk<15&&chance(.75))S.q.unshift({id:'celali'});
  else{if(st.yen<32)L('Ocakta homurtu var; yeniçeriler huzursuz.','b');if(st.halk<28)L('Şehirlerde halk söyleniyor; isyan kokusu var.','b')}
  if(p.reign>0&&p.reign%2===0&&chance(.45)&&LAWS.some(lawOk))S.q.push({id:'kanunTasari',d:{l:pick(LAWS.filter(lawOk)).k}})}

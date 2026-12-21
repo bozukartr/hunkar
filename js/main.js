@@ -38,7 +38,7 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.age>35)p.hp=cl(p.hp-R(0,p.age>60?5:2));if(has('Hastalıklı'))p.hp=cl(p.hp-1);
  p.hap=cl(p.hap+R(-4,3));
  itemsYear();
- if(p.phase==='bebek'&&p.age<=5)L(pick(['İlk adımlarını attın.','Dadın sana ninni söyledi.','Babanın sakalını çektin; herkes güldü.','Bahçede kelebek kovaladın.','Havuza taş attın.','Annenin dizinde masal dinledin.']));
+ if(p.phase==='bebek'&&p.age<=5)L(pick(['İlk adımlarını attın.','Dadın sana ninni söyledi.',...(S.father.alive?['Babanın sakalını çektin; herkes güldü.']:[]),'Bahçede kelebek kovaladın.','Havuza taş attın.','Annenin dizinde masal dinledin.']));
  if(p.phase==='bebek'&&p.age>=6){p.phase='cocuk';enderunStart()}
  else if(p.phase==='cocuk'){enderunYear();if(p.age>=14&&S.father.alive){p.phase='sancak';sancakStart()}}
  if(p.phase==='sancak')p.akce+=R(15,35);
@@ -61,11 +61,11 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(p.phase==='padisah'){const reb=S.sibs.filter(b=>b.alive&&b.sex==='e'&&(b.status==='sancak'||b.status==='surgun'));if(reb.length&&chance(.12-(p.itb>70?.05:0)))S.q.push({id:'kardesIsyan',d:{k:pick(reb).id}})}
  const dp=p.hp<=0?1:((p.age>50?((p.age-50)**2)*.0006:0)+(p.hp<20?.08:0)+.002)*(1.15-(S.hekim?S.hekim.yet:50)/330);
  if(chance(dp)){die(p.hp<=0?'Ağır hastalık':p.age>60?pick(['Yaşlılık','Nikris hastalığı','Kalp sektesi']):pick(['Ani bir humma','Zatürre','Kalp sektesi']));return}
- tap(true);render();yearPop(p.age);nextEvent()}
+ hedefCheck();if(S.dead)return;tap(true);render();yearPop(p.age);nextEvent()}
 
 function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};
-function begin(){$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
+function begin(){if(S&&!S.hedef)hedefInit();$('start').classList.remove('on');$('tomb').classList.remove('on');$('stack').classList.remove('over');closeAll();curEv=null;lastLen=0;render();nextEvent()}
 $('bAge').onclick=()=>{if(!S||S.dead)return;if(S.q.length||curEv){nextEvent();return}ageUp()};
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=motif(el.dataset.icon));
 $('openAtlas').onclick=()=>S&&!S.dead&&push(atlasScreen());

@@ -9,6 +9,10 @@
  Özel olaylar (SP) sistem dosyalarında tanımlanır: {cat, t:(d)=>metin, o:(d)=>seçenekler} */
 let EVM={};
 function buildEVM(){EVM={};EVS.forEach(e=>EVM[e[0]]={id:e[0],ph:e[1],a0:e[2],a1:e[3],cat:e[4],t:e[5],o:e[6],x:e[7]||{}})}
+/* Ölmüş baba ya da anneyi anan olaylar ve seçenekler gösterilmez */
+const RX_F=/frel|\{f\}|[Bb]aban\b|[Bb]abana|[Bb]abanın|[Bb]abanı\b|[Bb]abandan/,RX_M=/mrel|\{m\}|[Aa]nnen\b|[Aa]nnene|[Aa]nnenin|[Aa]nneni\b|[Vv]alide/;
+function famFlags(e){if(e._ff==null){const s=e.t+JSON.stringify(e.o.map(c=>Array.isArray(c)?c:[c.l,c.r,c.f,c.ff,c.fr]));e._ff=RX_F.test(s);e._fm=RX_M.test(s)}return e}
+const famOk=s=>!((!S.father.alive&&RX_F.test(s))||(!S.mother.alive&&RX_M.test(s)));
 const PH={bebek:'b',cocuk:'c',sancak:'s',padisah:'p',kafes:'k',surgun:'g'};
 function tok(k){
  const sel={k:()=>alive(S.sibs).filter(b=>b.sex==='e'&&b.status!=='sultan'&&b.status!=='kafes'),kk:()=>alive(S.sibs).filter(b=>b.status==='kafes'),h:()=>alive(S.harem).filter(h=>!h.gone),
@@ -20,7 +24,8 @@ const _tokCache={};
 function needToks(e){if(_tokCache[e.id])return _tokCache[e.id];const s=e.t+JSON.stringify(e.o.map(c=>Array.isArray(c)?[c[0],c[2],c[5]]:[c.l,c.r]));return _tokCache[e.id]=[...new Set([...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))]}
 function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===null)return null;if(v!==undefined)d[k]=v}return d}
 function eligible(e){const p=S.p,ph=PH[p.phase];
- if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;if(p.age<e.a0||p.age>e.a1)return false;
+ if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;
+ famFlags(e);if((e._ff&&!S.father.alive)||(e._fm&&!S.mother.alive))return false;if(p.age<e.a0||p.age>e.a1)return false;
  if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&S.year-S.seen[e.id]<7)return false;
  const yy=YIL[e.id];if(yy&&(!inYears(yy[0],yy[1])||(yy[2]&&!S.istanbul)))return false;
  if(e.x.c&&!e.x.c(S))return false;return true}
@@ -31,7 +36,8 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  const it=S.q[0];const e=SP[it.id]||EVM[it.id];if(!e){S.q.shift();return nextEvent()}
  curEv=it;const d=it.d||(it.d={});
  const text=T(typeof e.t==='function'?e.t(d):e.t,d);
- const ops=(typeof e.o==='function'?e.o(d):e.o).map(norm);
+ const ops=(typeof e.o==='function'?e.o(d):e.o).map(norm).filter(o=>famOk([o.l,o.f,o.ff,o.r,o.fr].join(' ')));
+ if(!ops.length){S.q.shift();curEv=null;return nextEvent()}
  tap(true);
  modal({cat:e.cat,text,btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();

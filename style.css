@@ -362,3 +362,19 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .overview .north{color:#ffe19b;text-shadow:none}
 .overview .north i{background:#ffe2a9}
 @media(max-height:675px){.panorama{height:min(24vw,58px)}}
+
+/* v7 — ekran içi sekmeler, devlet panosu, naib etiketi, değişim rozetleri, yıllık özet */
+.sseg{position:sticky;top:0;z-index:3;display:flex;gap:4px;margin:2px 16px 12px;padding:3px;border-radius:11px;background:var(--fill,#7676801f);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sseg button{flex:1;min-width:0;padding:7px 2px;border-radius:9px;font:600 13px/1.1 inherit;color:inherit;opacity:.75;transition:background .2s,opacity .2s,box-shadow .2s}
+.sseg button.on{background:var(--card,#fff);opacity:1;box-shadow:0 1px 4px #0002}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px 14px}
+.dash div{background:var(--card,#fff);border-radius:14px;padding:9px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:inset 0 -3px 0 var(--c)}
+.dash .motif{width:18px;height:18px;color:var(--c)}
+.dash b{font-size:17px;color:var(--c);font-variant-numeric:tabular-nums}
+.dash small{font-size:11px;opacity:.65}
+.nbt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700;vertical-align:2px;background:var(--gold);color:#fff;letter-spacing:.2px}
+.st b sup{font-size:9px;font-weight:800;margin-right:3px;vertical-align:3px;animation:supIn .4s ease}
+.st b sup.up{color:var(--tur)}.st b sup.dn{color:var(--red)}
+@keyframes supIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.yr .yo{margin:-2px 0 6px;opacity:.85}
+.yr .yo .chips{margin-top:0}

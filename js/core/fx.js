@@ -15,8 +15,8 @@ function FX(str,d){if(!str)return;d=d||{};const p=S.p,st=S.st;
   else if(k==='hz')st.hz=Math.max(-60,Math.min(100,st.hz+v));
   else if(k in st)st[k]=cl(st[k]+v);
   else if(k.startsWith('hu.')){const h=k.slice(3);p.hu[h]=cl(p.hu[h]+v);lb=HU[h]}
-  else if(k==='frel')S.father.rel=cl(S.father.rel+v);
-  else if(k==='mrel')S.mother.rel=cl(S.mother.rel+v);
+  else if(k==='frel'){if(!S.father.alive)continue;S.father.rel=cl(S.father.rel+v)}
+  else if(k==='mrel'){if(!S.mother.alive)continue;S.mother.rel=cl(S.mother.rel+v)}
   else if(k==='krel'){const x=sib(d.k||d.kk);x.rel=cl(x.rel+v);lb=x.name}
   else if(k==='hrel'){const x=hrm(d.h);x.rel=cl(x.rel+v);lb=x.name}
   else if(k==='crel'||k==='drel'){const x=kid(k==='crel'?(d.c||d.cc):d.dk);x.rel=cl(x.rel+v);lb=x.name}

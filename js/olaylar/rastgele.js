@@ -15,7 +15,7 @@ SP.arzuhal={cat:'Arzuhal',t:d=>`${d.pv}'den gelen ${ARZ[d.i][0]}.`,o:d=>[
  ['Kadıya havale et','','Arzuhal kadıya gönderildi.'],
  ['Görmezden gel','itb-3 halk-2','Arzuhal sahibi kapıdan ağlayarak döndü.']]};
 SP.duello={cat:'Meydan okuma',t:d=>`Genç bir sipahi, ${d.y}, kılıç hünerinin seninkinden üstün olduğunu herkesin önünde iddia etti.`,o:d=>[
- {l:'Kılıçla karşılık ver',hint:'Mini oyun · kılıç hünerin',fn:()=>{miniOk({title:`${d.y} ile kılıç düellosu`,sub:'Her vuruşu tam zamanında yap.',shots:3,speed:1.1},sc=>{DL=[];const w=sc+S.p.hu.kilic/300>.55;FX(w?'ch+5 itb+4 hu.kilic+4':'hap-4 hu.kilic+2 itb-2');const t=w?`${d.y}'i düelloda yendin; kılıcını yere attı.`:`${d.y} seni düelloda yendi; ama kimse yaralanmadı.`;L(t,'e',DL.slice());toast(t,DL.slice());afterEvent()});return null}},
+ {l:'Kılıçla karşılık ver',hint:'Mini oyun · kılıç hünerin',fn:()=>{miniOk({title:`${d.y} ile kılıç düellosu`,sub:'Her vuruşu tam zamanında yap.',shots:3,speed:1.1},sc=>{DL=[];const w=sc+S.p.hu.kilic/300>.55;FX(w?'ch+5 itb+4 hu.kilic+4':'hap-4 hu.kilic+2 itb-2');if(w)S.f.duello=(S.f.duello||0)+1;const t=w?`${d.y}'i düelloda yendin; kılıcını yere attı.`:`${d.y} seni düelloda yendi; ama kimse yaralanmadı.`;L(t,'e',DL.slice());toast(t,DL.slice());afterEvent()});return null}},
  ['Gülüp geç','itb+1','"Kılıcını düşmana sakla" dedin.'],
  ['Onu cezalandır','itb-3 ch+1','Sipahi zindana atıldı; bazıları korkaklık dedi.']]};
 function rastgeleYear(){const p=S.p;if(p.age<10||!chance(.3))return;const o=[];
