@@ -32,6 +32,9 @@ function newLife(keep,o){o=o||{};
  if(b)L(`${b} ağabeyin var. Taht yolu kalabalık.`,'b');else L('Babanın tek oğlusun. Taht yolu açık görünüyor.','g')}
 
 function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
+ if(S.ertelenen){
+  S.q.push(S.ertelenen);delete S.ertelenen;return nextEvent()
+ }
  const p=S.p,ay=gecenAy()+adimAy();
  S.ay=ay%12;DL=[];
  if(ay<12){
@@ -75,7 +78,7 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(!S.q.length)donemOlayi();
  adimBitir()}
 function adimBitir(){
- hedefCheck();if(S.dead)return;tap(true);if(!S.q.length)yearPop(S.p.age);nextEvent()}
+ sozVakti();hedefCheck();if(S.dead)return;tap(true);if(!S.q.length)yearPop(S.p.age);nextEvent()}
 
 function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=ayli()?yasMetni(a,gecenAy())+' · '+tarihMetni(S.year,gecenAy()):a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};

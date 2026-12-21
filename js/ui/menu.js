@@ -30,6 +30,8 @@ function ayarScr(){return{t:'Ayarlar',note:'Takvime her dokunuşunda seçtiğin 
 function helpScr(){return{t:'Nasıl oynanır',items:[
  {t:'Hünkâr Atlası',s:'Payitaht manzarasına dokun. Haritayı sürükleyebilir, iki parmağınla yakınlaştırabilir veya listeden bir yer seçebilirsin. Tahta çıkınca eyaletleri yönetebilir ve diplomasiye geçebilirsin.'},
  {t:'Ana ekran',s:'Simgenin ne yaptığını görmek için üzerine basılı tut. Bir göstergeye dokunarak değerini ve varsa değişimini oku. Artılı takvim Ayarlar’da seçtiğin süre kadar ilerletir. Altın ünlem, bekleyen kararı açar.'},
+ {t:'Karar özgürlüğü',s:'Dönem olaylarında olası sonuçları incele. Bir kararı bekletip önce başka işlerini yapabilirsin. Altın ünlemle karara geri dönmeden zaman geçmez.'},
+ {t:'Ortak planlar',s:'İlişkiler veya Faaliyet üzerinden birini seç ve birlikte bir işe giriş. Hazırlık yapabilir ya da şartları değiştirebilirsin. Sonraki turda son kararı sen verirsin. Sözlerini tutman o kişinin sana güvenini etkiler.'},
  {t:'Mülk ve inşaat',s:'Çarşıda ad veya etki ara. Aldıklarını Sandık sekmesinden kullan. Konut sekmesinde ev alabilir ya da Mimar defterinde kendi yapını tasarlayabilirsin. İnşaat yaş aldıkça ilerler. Kira ve bakım hesabı için üstteki keseye dokun.'},
  {t:'Menüler',s:'Alttaki sekmelerden görevlerine, mülküne, ilişkilerine ve faaliyetlere ulaşırsın. Sol kenardan sağa kaydırarak geri dönebilirsin.'},
  {t:'Enderun / saray mektebi (6–13)',s:'Notunu yükselt, hocaların ve arkadaşlarınla ilişki kur. İmtihanlar 8, 11, 13 yaşında.'},
@@ -38,7 +40,7 @@ function helpScr(){return{t:'Nasıl oynanır',items:[
  {t:'Kişiler',s:'Her kişinin bir huyu var: bazıları iltifat sever, bazıları sırrını saklamaz. Profillerine bak.'},
  {t:'Mini oyunlar',s:'Okçuluk ve kılıç talimi, düellolar ve Kafes\'ten kaçış birer mini oyundur.'},
  {t:'Ölüm ve hanedan',s:'Ölünce lakap kazanırsın. Veliahdın ya da başka bir oğlunla hanedanı sürdürebilirsin.'}]}}
-function relScr(){const g=[['Aile',[S.father,S.mother]],['Kardeşler',S.sibs],['Harem',S.harem.filter(h=>!h.gone)],['Çocuklar',S.kids],['Hocalar',S.p.phase==='cocuk'?S.hoca||[]:[]],[edu()+' arkadaşları',S.arkadas||[]],['Sancak beyleri',S.p.phase==='sancak'?S.beyler||[]:[]],['Nedimler',S.nedim||[]],['Saray',S.hekim?[S.hekim]:[]]];const it=[];
+function relScr(){const g=[['Aile',[S.father,S.mother]],['Kardeşler',S.sibs],['Harem',S.harem.filter(h=>!h.gone)],['Çocuklar',S.kids],['Hocalar',S.p.phase==='cocuk'?S.hoca||[]:[]],[edu()+' arkadaşları',S.arkadas||[]],['Sancak beyleri',S.p.phase==='sancak'?S.beyler||[]:[]],['Nedimler',S.nedim||[]],['Saray',S.hekim?[S.hekim]:[]]];const it=[sozSatir()];
  g.forEach(([t,a])=>{if(!a.length)return;it.push({sec:t});a.forEach(x=>{const ds=x.sex==='e'&&S.sibs.includes(x)&&S.p.phase==='sancak'&&!x.status&&x.age>=14?` · destek ${x.destek}`:'';
   it.push({t:x.name+(x.sex==='k'?(S.harem.includes(x)||x===S.mother?' Hatun':' Sultan'):''),s:`${esc(relRole(x))} · ${x.alive?x.age+' yaşında':'vefat etti'}${ds}${x.alive?mini(x.rel):''}`,av:pav(x),go:personScr(x)})})});
  return{t:'İlişkiler',items:it}}

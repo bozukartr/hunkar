@@ -16,7 +16,7 @@ function oyun(){
   run(f==='js/main.js'?read(f).split("$('bAge')")[0]:read(f));
  }
  run(`Math.random=()=>0.81;buildEVM();
-  function tap(){} function toast(){} function yearPop(){} function nextEvent(){save()}
+  function tap(){} function mini(){return ""} function toast(){} function yearPop(){} function nextEvent(){save()}
   newLife(null,{era:'duraklama',sehir:'Bursa'});
   const yeni=Object.values(EVM).filter(e=>e.x.donem);
   function ilerle(n){SET.adim=n;S.q=[];ageUp()}`);
@@ -28,7 +28,7 @@ test('204 farklı öykünün seçenekleri, etkileri ve riskli sonuçları çöz�
  run(`assert.equal(yeni.length,204);
  assert.equal(new Set(yeni.map(e=>e.t)).size,yeni.length);
  for(const e of yeni){
-  assert(!SP[e.id]);assert(e.o.length>=2);
+  assert(!SP[e.id]);assert.equal(e.o.length,3);
   S.p.phase=e.ph==='*'?'sancak':Object.keys(PH).find(k=>PH[k]===e.ph[0]);
   S.p.sancak='Manisa';S.p.age=e.a0;
   assert(eligible(e),e.id);
@@ -126,4 +126,75 @@ test('Bir kararın tekrarından önce tam yedi yıl geçer',()=>{
  run(`S.p.phase='sancak';S.p.age=20;S.ay=9;
  const e=EVM.dv_kopru;assert(enq(e.id));S.year+=7;S.ay=8;
  assert(!eligible(e));S.ay=9;assert(eligible(e))`)
+});
+
+test('204 kararda önizleme var, bütçe boşken de en az bir yol açık',()=>{
+ const run=oyun();
+ run(`S.p.akce=0;S.st.ha=0;S.p.sancak='Manisa';
+ for(const e of yeni){
+  const it={id:e.id,d:mkD(e)},ops=e.o.map(norm);
+  const arac=kararAraclari(it,ops);
+  assert.equal(arac.ozet.match(/<p>/g).length,3,e.id);
+  assert.doesNotMatch(arac.ozet,/undefined|NaN|[{}]/);
+  assert(ops.some(o=>!ferYeter(o)),e.id)
+ }`)
+});
+test('Karar bekletme sırayı korur, kayıt açılınca zaman geçmeden aynı olaya döner',()=>{
+ const run=oyun();
+ run(`function modalClose(){} function afterEvent(){save()}
+ enq('dv_kopru');enq('dv_degirmen');
+ const beklet=()=>kararAraclari(curEv=S.q[0],EVM[curEv.id].o.map(norm)).beklet;
+ const ilk=beklet();ilk();ilk();
+ assert.equal(S.q.length,1);assert.equal(S.q[0].id,'dv_degirmen');assert.equal(beklet(),null);
+ S=loadSave();S.q=[];curEv=null;
+ const y=S.year;ageUp();assert.equal(S.year,y);assert.equal(S.ay,0);
+ assert.equal(S.q[0].id,'dv_kopru');assert(!S.ertelenen)`)
+});
+test('15 ortak planın güvenli, başarılı ve başarısız yolları farklı sonuç verir',()=>{
+ const run=oyun();
+ run(`const x=S.mother,d={x:x.id};assert.equal(Object.keys(PLANLAR).length,15);
+ for(const k of Object.keys(PLANLAR)){
+  const p=PLANLAR[k];
+  for(const [i,z,metin,guven] of [[0,0,6,1],[1,0,9,2],[1,0.99,10,0]]){
+   Math.random=()=>z;x.guven=0;S.soz={x:x.id,k,ad:x.name,yol:'esit'};
+   const ops=SP.sozVakti.o(d);
+   assert.equal(ops.length,4);
+   assert(!ops[i].hint.includes('undefined'));
+   const out=runC(ops[i],d);
+   assert(out.includes(p[metin]),k);
+   assert.equal(x.guven,guven);assert(!S.soz);
+   assert(x.sonSoz.includes(p[0]))
+  }
+ }`)
+});
+test('Ortak plan bir tur sonra gelir, bir kez uzar, sözden dönmek yalnızca ortağın güvenini azaltır',()=>{
+ for(const n of [3,4,12]){
+  const run=oyun();
+  run(`function closeAll(){} const x=S.mother;
+  const a=teklifScr(x,'bez').items.filter(i=>i.fn);
+  assert.equal(a.length,2);a[0].fn();assert(S.soz);
+  const hazir=aktifSozScr().items.find(i=>i.fn);
+  hazir.fn();assert.equal(S.soz.hazir,6);
+  save();S=loadSave();hazineBagla();
+  ilerle(${n});assert.equal(S.q[0].id,'sozVakti');assert(S.q.length>=2);
+  const d=S.q[0].d;
+  runC(sozKararlari(d)[2],d);assert(S.soz.uzadi);
+  ilerle(${n});assert.equal(S.q[0].id,'sozVakti');
+  const ops=sozKararlari(d);assert.equal(ops.length,3);
+  runC(ops.at(-1),d);assert(!S.soz);
+  assert.equal(ortakGuven(S.mother),-2);assert.equal(ortakGuven(S.father),0)`)
+ }
+});
+test('Ortak tercihi, masraf, yaş sınırları ve artık katılamayan kişiler',()=>{
+ const run=oyun();
+ run(`function closeAll(){} const x=S.mother;
+ assert(!projeler(x).includes('ordu'));assert(!projeler(x).includes('divan'));
+ S.p.age=22;S.p.phase='padisah';assert(projeler(x).includes('divan'));
+ x.hy='Hırslı';x.rel=55;assert.equal(ortakTercihi(x)[0],'lider');
+ const teklifler=()=>teklifScr(x,'divan').items.filter(i=>i.fn);
+ assert(teklifler()[2].dis);teklifler()[2].fn();assert(!S.soz);
+ S.p.akce=kA(1);teklifler()[2].fn();assert.equal(S.p.akce,0);
+ assert.equal(S.soz.destek,20);x.gone=true;sozVakti();assert(!S.soz);assert.equal(S.q.length,0);
+ x.gone=false;teklifler()[1].fn();assert.equal(S.soz.destek,8+Math.round(x.sm/6));
+ x.alive=false;sozVakti();assert(!S.soz);assert(!sozKisi(x))`)
 });

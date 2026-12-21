@@ -558,3 +558,17 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 @media(max-height:480px) and (max-width:399px){
  .stats{display:block}.tabs{margin:auto}.tabs button{min-height:34px;width:52px}
 }
+
+/* Olay kartındaki isteğe bağlı önizleme ve karar bekletme. */
+#mAlt{border-top:1px solid var(--line);margin:0 14px 10px;display:flex;align-items:start;gap:4px;flex-wrap:wrap}
+#mAlt[hidden]{display:none}
+#mAlt details,#mAlt button{flex:1 1 120px}
+#mAlt summary,#mAlt button{cursor:pointer;font-size:13px;font-weight:750;min-height:48px;color:var(--cobt);padding:12px 6px;text-align:center}
+#mAlt summary{display:flex;align-items:center;justify-content:center;gap:6px}
+#mAlt summary::before{content:'+';font-size:17px}
+#mAlt details[open]{flex-basis:100%;padding:0 10px 12px;background:var(--soft);border-radius:12px;margin-top:8px}
+#mAlt details[open] summary::before{content:'−'}
+#mAlt p{margin:0 0 8px;font-size:13px;color:var(--mute);line-height:1.5}
+#mAlt p b{display:block;color:var(--ink)}
+#mAlt small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+#mAlt button:active,#mAlt summary:active{background:var(--soft)}

@@ -1,7 +1,7 @@
 /* tomb.js — ölüm, mezar taşı, lakap, veraset (hanedanı sürdürme) */
 function ctxL(){const p=S.p;return{p,f:S.f,st:S.st,sultan:p.phase==='padisah'&&S.ruler===p.name,reign:p.reign,eyalet:S.prov.length,kids:S.kids.length,mahlu:S.mahlu}}
 const curLakap=()=>LAKAP.find(l=>l.f(ctxL())).k;
-function die(cause){if(S.dead)return;const p=S.p;const ctx=ctxL();S.dead=true;S.q=[];curEv=null;modalClose();closeAll();mgClose();
+function die(cause){if(S.dead)return;const p=S.p;const ctx=ctxL();S.dead=true;S.q=[];delete S.ertelenen;delete S.soz;curEv=null;modalClose();closeAll();mgClose();
  const lk=LAKAP.find(l=>l.f(ctx)).k;ribs[lk]=(ribs[lk]||0)+1;saveRibs();
  S.dyn.push({n:(ctx.sultan?title():'Şehzade '+p.name),l:lk,y:`${p.born}–${S.year}`,a:p.age,ay:gecenAy(),r:ctx.sultan?`${p.reign} yıl saltanat`:cause});
  L(`${yasMetni(p.age,gecenAy())} · ${cause==='Tahttan feragat etti'?'tahttan feragat ettin':'vefat ettin. Sebep: '+cause}.`,'b');

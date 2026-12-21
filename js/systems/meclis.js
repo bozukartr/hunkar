@@ -16,6 +16,7 @@ function ferD(){if(S.ferD&&S.ferD.y===S.year&&S.prov.some(v=>v.n===S.ferD.pv))re
 /* etki dizgisini okunur özete çevirir */
 function fxOzet(f,d){if(!f)return'';return String(f).split(/\s+/).map(t=>{const m=t.match(/^([a-z.]+)([+-])(\d+)$/);if(!m)return'';const[,k,s,n]=m,sg=s==='+'?'+':'−';
  if(k==='hz')return`Hazine ${sg}${fA(+n*birim(),1)}`;if(k==='akce')return`Kese ${sg}${fA(kA(+n),1)}`;
+ if(k==='xrel')return`Yakınlık ${sg}${n}`;
  if(k==='pvu')return`${d&&d.pv||'Eyalet'} huzursuzluğu ${sg}${n}`;if(k==='pvw')return`${d&&d.pv||'Eyalet'} geliri ${sg}`;
  if(k==='huz')return`Huzursuzluk ${sg}${n}`;if(k==='nrel')return`${d?nat(d.n).n:'Devlet'} ${sg}${n}`;
  const l=k.startsWith('hu.')?HU[k.slice(3)]:K[k];return l?`${l} ${sg}${n}`:''}).filter(Boolean).join(' · ')}

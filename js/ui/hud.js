@@ -29,12 +29,12 @@ function renderHud(){
  $('keseBtn').setAttribute('aria-label','Kese · '+tamAkce(p.akce));
  const [icon,name]=hudTask(p.phase);
  task.innerHTML=motif(icon);task.setAttribute('aria-label',p.phase==='sancak'?name+' · '+p.sancak:name);
- const age=$('bAge'),pend=S.q.length>0&&!curEv;
+ const age=$('bAge'),pend=!!(S.q.length||S.ertelenen)&&!curEv;
  age.disabled=S.dead;
  age.classList.toggle('pend',pend);
  age.firstElementChild.innerHTML=motif(pend?'alert':'yearPlus');
  age.dataset.ay=pend||adimAy()===12?'':adimAy();
- age.setAttribute('aria-label',pend?'Bekleyen olayı aç':adimAy()===12?'Bir yıl yaşlan':adimAdi()+' ilerle');
+ age.setAttribute('aria-label',pend?(S.ertelenen&&!S.q.length?'Beklettiğin karara dön':'Bekleyen olayı aç'):adimAy()===12?'Bir yıl yaşlan':adimAdi()+' ilerle');
  renderMeters()
 }
 

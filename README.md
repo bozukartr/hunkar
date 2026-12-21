@@ -23,6 +23,14 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 
 Her turda günlük açılır. Yeni 204 olayın 24’ü tur sırasında yaşanan mevsimlere bağlıdır. Bir olay en erken yedi yıl sonra yeniden çıkabilir. Olay kartında kısa turlar için tarih ve yaş görünür. Eğitim, aile üyelerinin yaşı, bütçe, kira, bakım ve yıllık haklar yıl değiştiğinde bir kez işlenir. İnşaat, ferman ve rehin süreleri başlangıç ayını dikkate alır.
 
+## Kararlar ve ortak planlar
+
+204 dönem olayının her birinde üç farklı yol var. **Olası sonuçları gör** bölümünden etkileri ve varsa başarı ihtimalini karşılaştır. **Kararı beklet** ile bir olayı ayırabilir, aynı turda hazırlık yapabilir ve altın ünlemden devam edebilirsin. Beklettiğin karar çözülene kadar takvim ilerlemez. Diğer sıradaki olaylar kendi akışında devam eder.
+
+**İlişkiler → Ortak planlar** veya **Faaliyet → Ortak planlar** üzerinden birini seç. Bir kişinin profilinden de teklif götürebilirsin. Yaşa, yaşam evresine ve yakınlığa bağlı 15 plan bulunur. Aynı anda bir plan yürütülür. İşi paylaşabilir, öncülüğü ortağına bırakabilir veya 8 yaşından itibaren masrafı üstlenebilirsin. Ödemeler plan başlarken yapılır. Ortağının tercihi başarı şansına 8 puan ekler.
+
+Tur bitmeden planı açarak hazırlık yap. Sonraki turda güvenli ya da riskli yolu seçebilir, bir kez ek süre isteyebilir veya sözünden dönebilirsin. Her kişiyle güvenin ayrı tutulur. Planın sonucu bir sonraki teklifte görünür.
+
 ## Mülk ve mimar defteri
 
 Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Katalogdaki 100 yeni eşyadan 10 tanesi Kiler bölümündedir ve kullanıldığında tükenir. Diğer yeni eşyaları yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
@@ -93,6 +101,7 @@ js/
     mimar.js          mimar defteri ve cephe önizlemesi
     menu.js           menü, profil, ayarlar, ilişkiler listesi
   systems/
+    soz.js            ortak planlar ve kişiye göre güven
     npc.js            kişi üretimi, etkileşim menüsü, kişi kaynaklı olaylar
     egitim.js         bebeklik ve Enderun
     sancak.js         sancakbeyliği
