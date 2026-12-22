@@ -1,5 +1,11 @@
 /* Ortak 24 birimlik çizimler. Renkleri, kullanıldıkları yüzeyden alırlar. */
 const motifs={
+ seal:'M6 17v-4q0-2 3-3L8 6a4 4 0 1 1 8 0l-1 4q3 1 3 3v4M4 17h16v4H4zM9 10h6',
+ anchor:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 8v14M6 11h12M2 15q3 6 10 7 7-1 10-7M2 19v-4h4m12 0h4v4',
+ tent:'M12 7V2l6 2-6 2M2 21 12 7l10 14H2Zm6 0 4-8 4 8',
+ basin:'M2 13h20q-1 8-10 8T2 13ZM7 10q-2-2 0-4t0-3m5 7q-2-2 0-4t0-3m5 7q-2-2 0-4t0-3',
+ hammer:'M8 4l3 3-8 8a3 3 0 0 0 4 4l8-8 3 3 3-3L11 1zM8 11l4 4',
+ stage:'M2 3h20v18H2ZM3 4q0 8 5 10l-5 6m18-16q0 8-5 10l5 6M3 14h5m8 0h5M8 4q4 6 8 0',
  yearPlus:'M14 21H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M7 2v4m10-4v4M3 9h18M18 15v7m-3.5-3.5h7M7 13h1m3 0h1m-5 4h1',
  calendar:'M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM7 2v4m10-4v4M3 10h18',
  hourglass:'M5 3h14M5 21h14M7 3v3q0 3 5 6-5 3-5 6v3M17 3v3q0 3-5 6 5 3 5 6v3M9 18h6',
@@ -41,7 +47,11 @@ function motif(k){
  const shape=motifs[k]?`<path d="${motifs[k]}"/>`:ICO[k]||EMB[k];
  return shape?`<svg class="motif" aria-hidden="true" viewBox="0 0 24 24">${shape}</svg>`:'';
 }
-const shopIcons=['horse','sword','coat','gem','lyre','book','horse','palace','pen','gift','coat','tulip','compass','bow','chest'];
+const shopIcons={
+ Atlar:'horse',Silahlar:'sword',Giyim:'coat',Mücevher:'gem',Musiki:'lyre',Kitaplar:'book',Hayvanlar:'horse',Köşkler:'palace',
+ 'Hat ve nakış':'pen',Sofra:'gift',Dokuma:'coat',Bahçe:'tulip',İlim:'compass','Oyun ve spor':'bow',Kiler:'chest',
+ Divan:'seal',Denizcilik:'anchor',Sefer:'tent',Hamam:'basin',Zanaat:'hammer',Seyirlik:'stage'
+};
 const statIcons={'Sağlık':'heart',Mutluluk:'sun','Zekâ':'book',Karizma:'gem','İtibar':'star','Taht desteği':'turban','Ders notu':'pen',
  Hazine:'coins',Ordu:'shield',Donanma:'ship',Halk:'kin','Yeniçeri':'sword',Ulema:'scroll',
  'Kılıç':'sword','Okçuluk':'bow',Hat:'pen','Şiir':'scroll',Musiki:'lyre',Kuyumculuk:'gem'};

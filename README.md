@@ -43,7 +43,9 @@ Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanı
 
 ## Mülk ve mimar defteri
 
-Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Katalogdaki 100 yeni eşyadan 10 tanesi Kiler bölümündedir ve kullanıldığında tükenir. Diğer yeni eşyaları yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
+Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Çarşıdaki 180 özel kullanım eyleminden 14’ü tek kullanımlık kiler ürünlerine ait. Kalan 166 eşyayı yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
+
+**Mülk → Sandık → Birlikte kullan** bölümünde birbirini tamamlayan 10 eşya çifti için ikişer seçenek bulunur. Örneğin parşömen portolan ile kurşun iskandili kullanarak demir yeri bulabilir veya kıyı haritanı geliştirebilirsin. İki parçanın da sağlam olması ve o yıl henüz kullanılmamış olması gerekir. Birlikte kullanım ikisinin de yıllık hakkını harcar. Eksik parçayı sandıktan seçerek çarşıda inceleyebilirsin.
 
 **Mülk → Konut → Özel yapı yaptır** yoluyla köşk, yalı veya saray tasarla. Arsa, kat, oda, üslup, malzeme, cephe rengi, iç bezeme, bahçe, ustalar ve 12 özel bölüm arasından seç. Yalı ve iskele için kıyı arsası gerekir. İki oda aileye ayrılır. Keşif defterinde maliyeti, teslim yılını ve yıllık giderleri incele. Taslağın otomatik kaydolur. Başlatınca bedel şahsi kesenden peşin düşer. İnşaat yaş aldıkça ilerler. Yılda bir kez ek ekip tutarak son yıl hariç teslimi bir yıl öne alabilirsin.
 

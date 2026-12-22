@@ -13,11 +13,11 @@ function load(){
  run(`S={year:1810,istanbul:true,own:[],p:{age:22,phase:'padisah',akce:1e9,tr:[],hu:{hat:0,ok:0,kilic:0,musiki:0,siir:0,kuyum:0},hp:40,hap:40},st:{},done:{},diff:'normal'}`);
  return run;
 }
-test('100 yeni eşyanın ve 18 konutun anahtarları, etkileri ve satın alma bedelleri geçerli',()=>{
+test('180 kullanılabilir eşyanın ve 18 konutun anahtarları, etkileri ve satın alma bedelleri geçerli',()=>{
  const run=load();
- assert.equal(run('new Set(ITEMS.map(i=>i.k)).size'),141);
- assert.equal(run('new Set(ITEMS.map(i=>i.t)).size'),141);
- assert.equal(run('ITEMS.filter(i=>i.use).length'),100);
+ assert.equal(run('new Set(ITEMS.map(i=>i.k)).size'),221);
+ assert.equal(run('new Set(ITEMS.map(i=>i.t)).size'),221);
+ assert.equal(run('ITEMS.filter(i=>i.use).length'),180);
  assert.equal(run('ITEMS.filter(i=>i.arsa).length'),18);
  assert.ok(run(`ITEMS.filter(i=>i.use||i.arsa).every(i=>{
   const once=S.p.akce;
@@ -85,7 +85,44 @@ test('Her yapı türü için en küçük ve en geniş plan hesaplanabilir',()=>{
 test('Türkçe arama, tüketim sonrası kilit ve silah gücü çalışır',()=>{
  const run=load();
  assert.ok(run("bulMetin('İşlemeli')==='islemeli'&&bulMetin('Gökyüzü')==='gokyuzu'"));
- assert.ok(run("const bal=itm('mal_bal');satinAl(bal);esyaKullan(bal);S.done.kullan_mal_bal=1;!satinAl(bal)&&!S.own.includes(bal.k)"));
+ assert.ok(run("const bal=itm('mal_bal');satinAl(bal);esyaKullan(bal);!satinAl(bal)&&!S.own.includes(bal.k)"));
  assert.ok(run("S.done={};satinAl(bal)&&S.own.includes(bal.k)"));
  assert.ok(run("const i=itm('mal_yatag');satinAl(i);S.don={silah:i.k};donGuc()===i.guc"));
+});
+
+test('Çarşıdaki altı yeni bölümün simgeleri ve dönem sınırları geçerli',()=>{
+ const run=load();
+ assert.equal(run('ITEMS.filter(i=>i.tek).length'),14);
+ assert.ok(run(`['Divan','Denizcilik','Sefer','Hamam','Zanaat','Seyirlik'].every(c=>
+  ITEMCAT.includes(c)&&TEZGAH[c].length===10&&motif(malIkon(c)).includes('<path'))`));
+ assert.ok(run(`ITEMS.filter(i=>i.use&&i.y0).every(i=>{
+  S.year=i.y0-1;if(satisAcik(i))return false;
+  S.year++;return satisAcik(i)
+ })`))
+});
+
+test('On takımın yirmi seçeneği iki parçayı da yılda yalnız bir kez kullanır',()=>{
+ const run=load();
+ assert.equal(run('TAKIMLAR.length'),10);
+ assert.equal(run('new Set(TAKIMLAR.flatMap(t=>t.slice(0,2))).size'),20);
+ assert.ok(run(`TAKIMLAR.every(([a,b,...sec])=>{
+  const x=itm(a),y=itm(b);
+  if(sec.length!==2||x.tek||y.tek||takimEsi(x)!==y||takimEsi(y)!==x)return false;
+  if(!satinAl(x)||!takimSatirlari(x)[1].go().hero.includes(y.t)||!satinAl(y))return false;
+  return sec.every(([ad,fx,r],j)=>{
+   S.done={};DL=[];
+   const satir=takimSatirlari(j?x:y).find(z=>z.t===ad);
+   if(satir.dis||satir.fn()!==r||DL.length!==fx.split(' ').length)return false;
+   return !satir.fn()&&!esyaKullan(x)&&!esyaKullan(y)&&
+    [x,y].every(i=>esD(i.k).dur===98-2*j&&takimSatirlari(i).slice(2).every(o=>o.dis))
+  })
+ })`))
+});
+
+test('Tek başına kullanılmış, satılmış veya yıpranmış parça ikinci bir etki vermez',()=>{
+ const run=load();
+ run("const x=itm('mal_iskandil'),y=itm('mal_portolan');satinAl(x);satinAl(y);esyaKullan(x)");
+ assert.ok(run("takimSatirlari(y)[2].dis&&!takimSatirlari(y)[2].fn()"));
+ assert.ok(run("S.done={};esD(x.k).dur=0;takimSatirlari(y)[2].dis&&!takimSatirlari(y)[2].fn()"));
+ assert.ok(run("esD(x.k).dur=100;const satir=takimSatirlari(y)[2];esCikar(x.k);!satir.fn()&&esD(y.k).dur===100"));
 });
