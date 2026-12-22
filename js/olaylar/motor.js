@@ -26,12 +26,31 @@ function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===nul
 function eligible(e){const p=S.p,ph=PH[p.phase];
  if(!(e.ph.includes(ph)||(e.ph==='*'&&ph!=='b')))return false;
  famFlags(e);if((e._ff&&!S.father.alive)||(e._fm&&!S.mother.alive))return false;if(p.age<e.a0||p.age>e.a1)return false;
- if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&S.year-S.seen[e.id]<7)return false;
+ if(e.x.once&&S.seen[e.id]!=null)return false;if(S.seen[e.id]!=null&&kalanAy(S.seen[e.id]+7,S.seenAy?.[e.id])>0)return false;
  const yy=YIL[e.id];if(yy&&(!inYears(yy[0],yy[1])||(yy[2]&&!S.istanbul)))return false;
  if(e.x.c&&!e.x.c(S))return false;return true}
-function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;return true}return false}
-function rollEvents(n){const pool=shuffle(Object.values(EVM).filter(eligible));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}
+function enq(id){const e=EVM[id];if(!e)return false;const d=mkD(e);if(d){S.q.push({id,d});S.seen[id]=S.year;(S.seenAy??={})[id]=gecenAy();return true}return false}
+function rollEvents(n,filter=eligible){const pool=shuffle(Object.values(EVM).filter(filter));let c=0;for(const e of pool){if(c>=n)break;if(enq(e.id))c++}}
+// Kısa turlarda önce yeni öyküler. Son yedi yılda görülenleri tekrarlama.
+function donemOlayi(){
+ if(S.p.age<3)rollEvents(1,e=>e.x.donem&&e.a1===2&&eligible(e));
+ if(!S.q.length)rollEvents(1,e=>e.x.donem&&eligible(e));
+ if(!S.q.length)rollEvents(1);
+ if(!S.q.length)L('Bu dönemi sakin geçirdin.')
+}
 function chain(x){if(curEv)S.q.splice(1,0,x);else S.q.push(x)}
+// Sadece dönem hikâyeleri bekletilebilir. Asıl olay ve seçilmiş kişiler korunur.
+function kararAraclari(it,ops){
+ const ozet=ops.map(o=>{
+  const etkiler=esc(fxOzet(o.f,it.d));
+  const s=o.p==null?etkiler:`%${Math.round(100*prob(o.p))} başarı · ${etkiler}<br>Başarısızlık · ${esc(fxOzet(o.ff,it.d))}`;
+  return `<p><b>${esc(T(o.l,it.d))}</b>${s}</p>`
+ }).join('');
+ return {ozet,beklet:S.ertelenen?null:()=>{
+  if(curEv!==it||S.q[0]!==it||S.ertelenen)return;
+  S.ertelenen=S.q.shift();curEv=null;modalClose();afterEvent()
+ }}
+}
 function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  const it=S.q[0];const e=SP[it.id]||EVM[it.id];if(!e){S.q.shift();return nextEvent()}
  curEv=it;const d=it.d||(it.d={});
@@ -39,11 +58,13 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
  let ops=(typeof e.o==='function'?e.o(d):e.o).map(norm).filter(o=>famOk([o.l,o.f,o.ff,o.r,o.fr].join(' ')));
  if(ops.length)ops=ops.concat(ekSecenek(it.id,d,ops).filter(o=>famOk([o.l,o.f,o.r].join(' '))));
  if(!ops.length){S.q.shift();curEv=null;return nextEvent()}
+ const karar=e.x?.donem?kararAraclari(it,ops):null;
  tap(true);
- modal({cat:e.cat,...(e.html?{html:text}:{text}),btns:ops.map(o=>{const ok=!o.need||o.need(S);return{l:T(o.l,d),h:ok?(o.hint||hint(o)):o.nl,dis:!ok}}),pick:i=>{
+ modal({cat:e.cat,karar,...(e.html?{html:text}:{text}),btns:ops.map(o=>{const engel=karar&&ferYeter(o),ok=!engel&&(!o.need||o.need(S));return{l:T(o.l,d),h:ok?(o.hint||hint(o)):engel||o.nl,dis:!ok}}),pick:i=>{
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
   if(S.dead){curEv=null;modalClose();return}
-  if(out)L(out,'e',dl);
+  if(out)L(karar?T(ops[i].l,d)+' — '+out:out,'e',dl);
+  if((karar||it.id==='sozVakti'||it.id==='vezirRapor'||it.id==='ahd')&&S.p.hp>0)save();
   if(!out){modalClose();curEv=null;afterEvent();return}
   modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
  render()}

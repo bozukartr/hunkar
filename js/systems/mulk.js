@@ -1,7 +1,7 @@
 /* Çarşı, konutlar, sandık ve şahsi hesap aynı ekranın sekmeleridir. */
 const malTab=[['carsi','Çarşı'],['konut','Konut'],['sandik','Sandık'],['kese','Kese']];
 const mulkSekme=seg=>e=>{e.seg??=seg;return mulkScr(e)};
-const malIkon=c=>shopIcons[ITEMCAT.indexOf(c)]||'chest';
+const malIkon=c=>shopIcons[c]||'chest';
 const malRenk=c=>['#885435','#ac3940','#3656a3','#946719','#7d4674','#247779','#586735','#183f79'][ITEMCAT.indexOf(c)%8];
 const satisAcik=i=>!i.gizli&&inYears(i.y0)&&(!i.arsa||arsaAcik(i.arsa));
 const tamAkce=n=>n.toLocaleString('tr-TR')+' akçe';
@@ -26,9 +26,10 @@ function satinAl(i){
 }
 function urunScr(i){
  const fiyat=kA(i.p),engel=satinEngel(i);
- const detay=konutMu(i)?konutOzeti(i):esc(i.s);
+ const detay=konutMu(i)?konutOzeti(i):esc(i.s),es=takimEsi(i);
  return {t:'Satın al',hero:`<div class="mal-kart">${motif(malIkon(i.c))}<small>${konutMu(i)?'Konut':i.c}</small><h3>${esc(i.t)}</h3><p>${detay}</p>
  ${i.use?`<strong>${fxOzet(i.use)} · ${i.tek?'Tüketilir':'Yılda bir'}</strong>`:''}
+ ${es?`<p>Birlikte kullanılabilir · ${esc(es.t)}${S.own.includes(es.k)?' (sandıkta)':''}</p>`:''}
  ${i.guc?`<strong>Kuşanıldığında güç +${i.guc}</strong>`:''}</div>
  <div class="kesif"><div>Şahsi kese<b>${tamAkce(S.p.akce)}</b></div><div>Bedel<b>${tamAkce(fiyat)}</b></div>
  <div>${S.p.akce>=fiyat?'Kalan':'Eksik'}<b>${tamAkce(Math.abs(S.p.akce-fiyat))}</b></div></div>`,
@@ -66,7 +67,7 @@ function mulkScr(e={}){
  const giris=[];
  if(ev){
   const aktif=S.santiye;
-  giris.push({t:aktif?aktif.t:'Özel yapı yaptır',s:aktif?`${insaatAsama(aktif)} · ${aktif.teslim-S.year} yıl kaldı`:S.taslak?'Taslağa dön · '+esc(yapiAdi(S.taslak)):'Köşk, yalı veya saray tasarla',ic:'palace',icc:'#a67528',go:aktif?santiyeScr:mimarScr});
+  giris.push({t:aktif?aktif.t:'Özel yapı yaptır',s:aktif?`${insaatAsama(aktif)} · ${aySure(insaatKalan(aktif))} kaldı`:S.taslak?'Taslağa dön · '+esc(yapiAdi(S.taslak)):'Köşk, yalı veya saray tasarla',ic:'palace',icc:'#a67528',go:aktif?santiyeScr:mimarScr});
   const evler=own.filter(konutMu);
   if(evler.length)giris.push({t:'Konutlarım',s:S.ikamet?'İkamet · '+esc(esAd(S.ikamet)):'Taşın, kiraya ver veya onar',ic:'chest',e:evler.length,go:()=>({t:'Konutlarım',items:S.own.map(itm).filter(i=>i&&konutMu(i)).map(sahipSatir)})});
  }

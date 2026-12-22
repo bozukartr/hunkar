@@ -2,7 +2,7 @@
 
 BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı, native mobil uygulama hissi veren bir oyun.
 
-Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet. Her yıl bir karar.
+Şehzade olarak doğ, taht kavgasından sağ çık, imparatorluğu yönet. Takvimi 3 ay, 4 ay ya da 1 yıl ilerleterek hayatına yön ver.
 
 ## Oynanış
 
@@ -17,9 +17,35 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Mülk:** 14 alışveriş kategorisi, 20 hazır konut, özel yapılar, kira, satış, vakıf ve hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
+## Takvim ve olaylar
+
+**Menü → Ayarlar → Yaşlanma aralığı** bölümünde 3 ay (yılda 4 tur), 4 ay (yılda 3 tur) veya 1 yıl (varsayılan) seçebilirsin. Süreyi değiştirdiğinde geçen aylar korunur. Örneğin 9 aylıkken 4 ay ilerlersen 1 yaş 1 aylık olursun. Tercihin cihazda saklanır. Eski kayıtlar ocak ayından devam eder.
+
+Her turda günlük açılır. Yeni 204 olayın 24’ü tur sırasında yaşanan mevsimlere bağlıdır. Bir olay en erken yedi yıl sonra yeniden çıkabilir. Olay kartında kısa turlar için tarih ve yaş görünür. Eğitim, aile üyelerinin yaşı, bütçe, kira, bakım ve yıllık haklar yıl değiştiğinde bir kez işlenir. İnşaat, ferman ve rehin süreleri başlangıç ayını dikkate alır.
+
+## Kararlar ve ortak planlar
+
+204 dönem olayının her birinde üç farklı yol var. **Olası sonuçları gör** bölümünden etkileri ve varsa başarı ihtimalini karşılaştır. **Kararı beklet** ile bir olayı ayırabilir, aynı turda hazırlık yapabilir ve altın ünlemden devam edebilirsin. Beklettiğin karar çözülene kadar takvim ilerlemez. Diğer sıradaki olaylar kendi akışında devam eder.
+
+**İlişkiler → Ortak planlar** veya **Faaliyet → Ortak planlar** üzerinden birini seç. Bir kişinin profilinden de teklif götürebilirsin. Yaşa, yaşam evresine ve yakınlığa bağlı 15 plan bulunur. Aynı anda bir plan yürütülür. İşi paylaşabilir, öncülüğü ortağına bırakabilir veya 8 yaşından itibaren masrafı üstlenebilirsin. Ödemeler plan başlarken yapılır. Ortağının tercihi başarı şansına 8 puan ekler.
+
+Tur bitmeden planı açarak hazırlık yap. Sonraki turda güvenli ya da riskli yolu seçebilir, bir kez ek süre isteyebilir veya sözünden dönebilirsin. Her kişiyle güvenin ayrı tutulur. Planın sonucu bir sonraki teklifte görünür.
+
+## Saltanat ve şehzade kararları
+
+**Saltanat → Devlet → Vezirler** içinden bir makam sahibi seç. Hususi kabulde devletin durumuna göre değişen dosyayı görüşebilir, iki kişiyi yüzleştirebilir veya bire bir görüşme yapabilirsin. Sadakat, ehliyet ve son beş görüşme kişinin sicilinde görünür.
+
+**Vazife ver** ile her makama üç görevden birini ver. Yetki biçimini, masrafı ve başarı ihtimalini karşılaştır. Aynı turda kâtip veya denetçi gönderebilir, emri geri alabilirsin. Sonraki turda raporu değerlendirebilir, başarısız vazifeye bir defa ek süre tanıyabilirsin. Makamın sahibi değişirse eski emir kapanır.
+
+Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanın hedefini seç veya sıradaki kanun için destek topla. Bütçe önceliği, sefer düzeni ve saray himayesi değiştirilene kadar sürer. Sefer gücü hemen, bütçe ve yıllık etkiler yıl değiştiğinde güncellenir.
+
+**Şehzade → Vezirlerle yazış** üzerinden olumlu cevap aldığın kişiden sonraki turda destek isteyebilirsin. Tek bir hami seçebilirsin. Rakiplerin varsa taht yarışında onun yardımına başvurabilirsin. Tahta çıkınca sözünü tutmak, kendi kesenden hediye vermek veya ahdinden dönmek sana kalır.
+
 ## Mülk ve mimar defteri
 
-Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Katalogdaki 100 yeni eşyadan 10 tanesi Kiler bölümündedir ve kullanıldığında tükenir. Diğer yeni eşyaları yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
+Çarşıda ürün, etki veya kullanım adıyla ara. Fiyatları sırala, bütçe filtresini aç ve satın almadan önce kalan akçeyi incele. Alışveriş 8 yaşında açılır. Çarşıdaki 180 özel kullanım eyleminden 14’ü tek kullanımlık kiler ürünlerine ait. Kalan 166 eşyayı yılda bir kullanabilirsin. Eşya ve konutların bir kısmı dönem ilerledikçe açılır.
+
+**Mülk → Sandık → Birlikte kullan** bölümünde birbirini tamamlayan 10 eşya çifti için ikişer seçenek bulunur. Örneğin parşömen portolan ile kurşun iskandili kullanarak demir yeri bulabilir veya kıyı haritanı geliştirebilirsin. İki parçanın da sağlam olması ve o yıl henüz kullanılmamış olması gerekir. Birlikte kullanım ikisinin de yıllık hakkını harcar. Eksik parçayı sandıktan seçerek çarşıda inceleyebilirsin.
 
 **Mülk → Konut → Özel yapı yaptır** yoluyla köşk, yalı veya saray tasarla. Arsa, kat, oda, üslup, malzeme, cephe rengi, iç bezeme, bahçe, ustalar ve 12 özel bölüm arasından seç. Yalı ve iskele için kıyı arsası gerekir. İki oda aileye ayrılır. Keşif defterinde maliyeti, teslim yılını ve yıllık giderleri incele. Taslağın otomatik kaydolur. Başlatınca bedel şahsi kesenden peşin düşer. İnşaat yaş aldıkça ilerler. Yılda bir kez ek ekip tutarak son yıl hariç teslimi bir yıl öne alabilirsin.
 
@@ -87,10 +113,14 @@ js/
     mimar.js          mimar defteri ve cephe önizlemesi
     menu.js           menü, profil, ayarlar, ilişkiler listesi
   systems/
+    soz.js            ortak planlar ve kişiye göre güven
     npc.js            kişi üretimi, etkileşim menüsü, kişi kaynaklı olaylar
     egitim.js         bebeklik ve Enderun
     sancak.js         sancakbeyliği
     kafes.js          Kafes ve sürgün
+    idare.js          dönem kararları ve şehzadenin taht ahdi
+    vezir.js          hususi kabul, vazifeler, raporlar ve sicil
+    siyaset.js        yıllık tercihler, heyetler ve hanedan eğitimi
     royal.js          saltanat, hünkârlık, vezirler, eyaletler, kanunlar
     saglik.js         hekim sistemi
     economy.js        yıllık devlet hesabı
@@ -107,7 +137,8 @@ js/
     ozel.js           taht kavgası, cülus, isyanlar
     rastgele.js       her seferinde farklı üretilen olaylar
     bebek.js, enderun.js, sancak.js, saltanat.js, kafes.js, genel.js, yeni.js
-  main.js             yeni hayat, yıl döngüsü, açılış
+    donem.js          evreye ve mevsime göre kararlar
+  main.js             yeni hayat, dönem ve yıl döngüsü, açılış
 ```
 
 Yeni olay eklemek için ilgili `js/olaylar/*.js` dosyasına `EVS.push([...])` ile bir satır eklemek yeterli; biçim `motor.js` başında anlatılıyor.

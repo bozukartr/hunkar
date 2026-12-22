@@ -1,7 +1,7 @@
 /* render.js — üst çubuk, günlük, stat paneli, avatarlar, toast */
 let tab='kisi',lastLen=0;
 function snap(){const p=S.p,t=S.st;return{hp:p.hp,hap:p.hap,sm:p.sm,ch:p.ch,itb:p.itb,destek:p.destek,not:p.not,hz:t.hz,ha:t.ha,ord:t.ord,don:t.don,halk:t.halk,yen:t.yen,ulm:t.ulm,akce:p.akce}}
-function block(){S.log.push({a:S.p.age,y:S.year,l:[],s:snap()});if(S.log.length>120)S.log.shift()}
+function block(){S.log.push({a:S.p.age,y:S.year,ay:gecenAy(),l:[],s:snap()});if(S.log.length>120)S.log.shift()}
 function L(t,c,dl){S.log[S.log.length-1].l.push([t,c||'',dl&&dl.length?dl:0])}
 function face(o){
  const female=o.sex==='k',age=o.age??20,royal=o.ph==='padisah',baby=age<6;
@@ -35,12 +35,12 @@ function pav(x){return face({sex:x.sex,age:x.age,bg:x.alive===false?'#bbb':x.rel
 function render(){if(!S)return;const p=S.p;
  renderHud();
  const lg=$('log'),isNew=S.log.length!==lastLen;lastLen=S.log.length;
- const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.a===0?'Doğum':b.a+' yaşında'}<small>${b.y}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}</p>${x[2]?chips(x[2]):''}`).join('')}</div>`).join('');
+ const LG=S.log.slice(-40);lg.innerHTML=LG.map((b,i,a)=>`<div class="yr${isNew&&i===a.length-1?' new':''}"><h3>${b.ay?yasMetni(b.a,b.ay):b.a===0?'Doğum':b.a+' yaşında'}<small>${tarihMetni(b.y,b.ay)}</small></h3>${i<a.length-1?yilOzet(b.s,a[i+1].s):''}${b.l.map(x=>`<p class="${x[1]}">${esc(x[0])}</p>${x[2]?chips(x[2]):''}`).join('')}</div>`).join('');
  lg.scrollTop=lg.scrollHeight;
  save()}
 function toast(t,dl){const el=$('toast');el.innerHTML=esc(t)+chips(dl);el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2900)}
 
-/* biten her yılın başlığına o yılın özet değişimleri */
+/* biten her dönemin başlığına o dönemin özet değişimleri */
 const YO=[['hp','Sağlık'],['hap','Mutluluk'],['itb','İtibar'],['akce','Kese'],['ha','Hazine'],['halk','Halk'],['yen','Yeniçeri']];
 function yilOzet(a,b){if(!a||!b)return'';const para=l=>l==='Kese'||l==='Hazine';const dl=YO.map(([k,l])=>[l,(b[k]??0)-(a[k]??0)]).filter(x=>x[1]&&(x[0]!=='Hazine'&&x[0]!=='Halk'&&x[0]!=='Yeniçeri'||S.p.phase==='padisah')&&(para(x[0])?Math.abs(x[1])>=1000:Math.abs(x[1])>=2)).slice(0,5).map(([l,v])=>para(l)?[l,(v>0?'+':'−')+fA(Math.abs(v),1)]:[l,v]);
  return dl.length?`<div class="yo">${chips(dl)}</div>`:''}

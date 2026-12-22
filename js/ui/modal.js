@@ -33,9 +33,23 @@ function modal(o){/* o: {title,cat,text,html,btns:[{l,h,dis,p}],pick(i),tone} */
  const[col,ic]=catStyle(o.cat);card.style.setProperty('--cc',col);
  $('mIco').innerHTML=`<svg viewBox="0 0 24 24">${ICO[ic]}</svg>`;
  $('mT').textContent=o.title||title();$('mCat').textContent=o.cat==='Enderun'?edu():(o.cat||'Olay');
- $('mB').innerHTML=o.html||esc(o.text||'');
+ const tarih=curEv&&ayli()?`<small class="olay-tarih">${tarihMetni(S.year,gecenAy())} · ${yasMetni(S.p.age,gecenAy())}</small>`:'';
+ $('mB').innerHTML=tarih+(o.html||esc(o.text||''));
  $('mC').className='cc';
  $('mC').innerHTML=o.btns.map((b,i)=>`<button data-o="${i}" style="--i:${i}" class="${b.p?'p':''}" ${b.dis?'disabled':''}>${esc(b.l)}${b.h?`<small>${esc(b.h)}</small>`:''}</button>`).join('');
+ const alt=$('mAlt');alt.hidden=!o.karar;alt.innerHTML='';alt.onclick=null;
+ if(o.karar){
+  alt.innerHTML=`<details><summary>Olası sonuçları gör</summary>${o.karar.ozet}<small>Huylar ve zorluk etkileri değiştirebilir.</small></details>`+
+   (o.karar.beklet?'<button type="button">Kararı beklet<small>Bu tur içinde altın ünlemle geri dön.</small></button>':'');
+  const detay=alt.querySelector('details');
+  detay.addEventListener('toggle',()=>{
+   if(detay.open&&detay.isConnected)detay.scrollIntoView({block:'nearest'})
+  });
+  alt.onclick=e=>{
+   if(!e.target.closest('button')||_mLock||m.classList.contains('closing'))return;
+   _mLock=true;o.karar.beklet()
+  }
+ }
  $('mC').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled||_mLock||m.classList.contains('closing'))return;_mLock=true;tap(true);
   const i=+b.dataset.o;b.classList.add('picked');$('mC').classList.add('chosen');setTimeout(()=>o.pick(i),o.btns.length>1?190:60)};
  card.classList.remove('good','bad','swap','enter');void card.offsetWidth;

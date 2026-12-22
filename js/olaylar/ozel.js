@@ -6,7 +6,7 @@ function resolveThrone(bonusFn){const p=S.p,r=rivals();const bonus=bonusFn();
  best.status='sultan';S.ruler=best.name;chain({id:'kaybettin',d:{r:best.name}});return`${best.name} payitahta senden önce ulaştı.`}
 SP.tahtBos={cat:'Taht',t:()=>{const r=rivals();return`Baban Sultan ${S.father.name} Han vefat etti. Taht boş!${r.length?` Kardeşlerin ${r.map(b=>b.name).join(', ')} de harekete geçti.`:' Karşında rakip yok.'}`},o:()=>{const r=rivals();
  if(!r.length)return[{l:'Tahta çık',fn:()=>{becomeSultan();return`Kılıç kuşandın. ${title()} olarak tahta çıktın!`}}];
- return[{l:'Payitahta at sür',hint:'Sancağın payitahta ne kadar yakınsa o kadar iyi',fn:()=>resolveThrone(()=>(S.p.sancak?sancakNear(S.p.sancak):0)+R(0,15))},
+ return [...hamiYolu(),{l:'Payitahta at sür',hint:'Sancağın payitahta ne kadar yakınsa o kadar iyi',fn:()=>resolveThrone(()=>(S.p.sancak?sancakNear(S.p.sancak):0)+R(0,15))},
   {l:'Yeniçerilere cülus bahşişi vaat et',f:'hz-15',fn:()=>resolveThrone(()=>{FX('yen+10 hz-15');return 14})},
   {l:'Annenin harem desteğini iste',hint:'Annenle yakınlığın belirler',fn:()=>resolveThrone(()=>S.mother.alive?Math.round(S.mother.rel/5)+R(0,6):0)},
   {l:'Ulemadan fetva al',hint:'İtibarın belirler',fn:()=>resolveThrone(()=>Math.round(S.p.itb/6)+R(0,6))},

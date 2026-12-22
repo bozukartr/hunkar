@@ -1,6 +1,6 @@
 /* kafes.js — Kafes hayatı, kaçış mini oyunu ve sürgün */
 function kafesScr(){const p=S.p;return{t:'Kafes',right:'Destek '+p.destek,note:`Kardeşin Sultan ${esc(S.ruler)} hüküm sürüyor. Taraftar desteğin <b>${p.destek}</b>.`,items:[
- {sec:'Günler'},
+ ...sehzadeSatirlar(),{sec:'Günler'},
  A({k:'kfkitap',t:'Kitaplara gömül',s:'Zekâ',f:'sm+3',r:'Kafes\'in loş odasında eski bir tarih kitabını bitirdin.'}),
  A({k:'kfmusiki',t:'Ney üfle',s:'Musiki, mutluluk',f:'hu.musiki+4 hap+2',r:'Ney sesin Kafes\'in duvarlarında yankılandı.'}),
  A({k:'kfhat',t:'Hat meşk et',s:'Hat',f:'hu.hat+4',r:'Bir levha yazıp duvara astın.'}),
@@ -13,7 +13,7 @@ function kafesScr(){const p=S.p;return{t:'Kafes',right:'Destek '+p.destek,note:`
   else{FX('destek-10 hap-10 hp-5');t='Bostancılar seni yakaladı. Kafes\'in kapısına iki nöbetçi daha kondu.'}
   L(t,ok?'g':'b',DL.slice());toast(t,DL.slice());afterAct()});return undefined}}),
  A({k:'kfdarbe',t:'Darbe girişiminde bulun',s:'Destek 60+ olmalı',dis:p.destek<60,fn:()=>{S.q.push({id:'darbe'});return null}})]}}
-function surgunScr(){const p=S.p;const al=S.nat.map((x,i)=>[x,i]).filter(([x])=>x.rel>-20);return{t:'Sürgün',right:'Destek '+p.destek,note:`Yabancı bir sarayda misafirsin. Kardeşin Sultan ${esc(S.ruler)} hüküm sürüyor.`,items:[
+function surgunScr(){const p=S.p;const al=S.nat.map((x,i)=>[x,i]).filter(([x])=>x.rel>-20);return{t:'Sürgün',right:'Destek '+p.destek,note:`Yabancı bir sarayda misafirsin. Kardeşin Sultan ${esc(S.ruler)} hüküm sürüyor.`,items:[...sehzadeSatirlar(),
  A({k:'sgmek',t:'Vatana gizli mektuplar yaz',s:'Taraftar desteği',f:'destek+5',r:'Mektupların Anadolu beylerine ulaştı.',p:.85,ff:'destek-3',fr:'Bir mektubun ele geçti.'}),
  A({k:'sgdil',t:'Yeni bir dil öğren',f:'sm+4',r:'Sarayın dilini öğrendin.'}),
  A({k:'sgyas',t:'Sürgünde huzurla yaşa',f:'hap+6',r:'Bir süreliğine tahtı düşünmedin.'}),

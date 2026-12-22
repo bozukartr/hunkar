@@ -2,6 +2,10 @@
    Satır: kalıcı anahtar, ad, fiyat, eylem, günlük metni, etki, ilk yıl, kuşanma gücü. */
 const TEZGAH={
  Silahlar:[
+ ['teber','Çift ağızlı teber',16,'Teberle nöbet talimi yap','Uzun sapı iki elinle çevirip nöbet sırasındaki yerini aldın.','hu.kilic+2 hp+2',0,4],
+ ['pust','Bozdoğan topuzu',11,'Topuzla denge çalış','At üstünde topuzu kaldırırken ağırlığını üzengilere verdin.','hp+2 hu.kilic+1',0,3],
+ ['siperyay','Siper yayı',9,'Siperden kısa ok at','Kısa oku siperin oluğundan çıkarıp kütüğün ortasına sapladın.','hu.ok+3 sm+1',0,3],
+ ['mec','Kabzası işlemeli meç',24,'Meçle hamle çalış','Ustanın bıraktığı açıklığı görüp tek adımda karşısına geçtin.','hu.kilic+3 ch+1',1600,4],
  ['pala','Rumeli palası',6,'Pala talimi yap','Palanla tek hamlede hasır demetini ikiye ayırdın.','hu.kilic+3',0,3],
  ['kilic','Bursa çeliği kılıç',14,'Ustayla vuruş çalış','Bursalı ustayla akşama kadar vuruş çalıştın.','hu.kilic+4',0,4],
  ['gaddare','Gaddâre',18,'Kesme talimi yap','Gaddâreyle talim ederken bileğin güçlendi.','hu.kilic+3 hp+1',0,4],
@@ -9,6 +13,10 @@ const TEZGAH={
  ['tir','Tatar yayı',7,'At üstünde nişan al','Atın dörtnala giderken hedefi tutturdun.','hu.ok+3',0,2],
  ['yatag','Gümüş saplı yatağan',28,'Yatağanla gösteri yap','Gümüş saplı yatağanınla meydana çıktın.','hu.kilic+2 ch+2',1500,5]],
  Giyim:[
+ ['dolama','Kırmızı çuha dolama',4,'Cirit alayına öncülük et','Kırmızı dolamanla meydanı ilk sen döndün.','ch+2 hp+1'],
+ ['ferace','Sincap kürklü ferace',18,'Kış kabulüne katıl','Karlı avludan geçerken feracenin kürklü yakasını kaldırdın.','hp+2 itb+1'],
+ ['mintan','Bürümcük mintan',.9,'Yazlık köşede serinle','İnce mintanınla pencere önünde serin bir öğle geçirdin.','hap+2'],
+ ['selimi','Selimî kavuk',10,'Alayda kavuk kuşan','Sarıklı kavuğunun kıvrımlarını düzelttirip alay kapısına çıktın.','itb+2 ch+1',1520],
  ['sal','Keşmir şalı',4,'Kış meclisinde kuşan','Keşmir şalına sarınıp kış meclisine katıldın.','ch+2 hp+1'],
  ['cepken','Sırmalı cepken',2,'Cirit meydanında giy','Cirit meydanında sırmalı cepkenin dikkat çekti.','ch+2'],
  ['bini','Çuhadan biniş',3,'Alaya katıl','Çuha binişinle alayın başında yer aldın.','itb+1 ch+1'],
@@ -16,6 +24,10 @@ const TEZGAH={
  ['kemer','İşlemeli kuşak',2.5,'Bayramda bağla','Bayram sabahı işlemeli kuşağını bağladın.','ch+1 hap+2'],
  ['seraser','Seraser hilat',35,'Kabul merasiminde giy','Konuklarını seraser hilatinle karşıladın.','itb+2 ch+2']],
  Mücevher:[
+ ['necef','Necef taşı kolye',9,'Işığı taşta kır','Taşı döndürdükçe duvarda gezen ışık lekelerini izledin.','hu.kuyum+2 sm+1'],
+ ['mercant','Mercan taneli bileklik',6,'Mercan diz','Kırmızı mercanların arasına küçük gümüş halkalar geçirdin.','hu.kuyum+2 hap+1'],
+ ['elmasdugme','Elmas düğme takımı',38,'Kaftanını süslet','Kandiller yanınca kaftanının elmas düğmeleri parladı.','ch+3 itb+1'],
+ ['yadigar','Safir kapaklı muska kabı',26,'Safir yuvasını işle','Safirin kenarına bir sıra ince altın tel yatırdın.','hu.kuyum+3 itb+1'],
  ['akik','Akik mühür yüzüğü',7,'Mührünle mektup gönder','Mektubunun balmumuna akik mührünü bastın.','itb+2'],
  ['firuze','Firuze iğne',3,'Sarığına iliştir','Firuze iğneyi sarığının kıvrımına tutturdun.','ch+2'],
  ['incidizi','Basra incileri',22,'İncileri sergile','Basra incilerini mecliste sergiledin.','itb+1 ch+2'],
@@ -30,6 +42,10 @@ const TEZGAH={
  ['bendir','Kasnaklı bendir',.6,'Ritim tut','Bendirinle faslın ritmini tuttun.','hu.musiki+1 hap+1'],
  ['kemence','Yaylı kemençe',3,'Fasla eşlik et','Kemençenle saz heyetine katıldın.','hu.musiki+2 ch+1']],
  Kitaplar:[
+ ['pend','Pendnâme',4,'Nasihatleri yorumla','Yolculuk üzerine bir nasihati kendi sözlerinle yeniden yazdın.','sm+1 hu.siir+2'],
+ ['sahname','Minyatürlü Şehnâme',35,'Destan meclisi kur','Rüstem’in hikâyesini okurken her sayfada başka bir resmi gösterdin.','hu.siir+2 ch+2'],
+ ['ruzname','Müneccim ruznamesi',7,'Takvim cetvelini oku','Cetvelde günlerin nasıl sıralandığını çözdün.','sm+2 hu.hat+1'],
+ ['cihan','Resimli Cihannümâ',42,'Şehir tasvirlerini karşılaştır','İki uzak şehrin pazarlarını ve limanlarını yan yana çizdin.','sm+3 hu.hat+1',1732],
  ['mesnevi','Mesnevî nüshası',8,'Beyitleri yorumla','Mesnevî’den birkaç beyti hocanla yorumladın.','hu.siir+3 sm+1'],
  ['siyaset','Siyasetnâme',12,'Hükümdar öğütlerini oku','Siyasetnâme’nin kenarına kendi notlarını düştün.','sm+2 itb+1'],
  ['tib','Resimli tıp risalesi',11,'Şifalı bitkileri araştır','Tıp risalesindeki otları bahçende aradın.','hp+2 sm+1'],
@@ -103,6 +119,10 @@ const TEZGAH={
  ['top','Meşin top',.2,'Avluda top oyna','Avluda meşin topla oynadın.','hp+1 hap+1'],
  ['ucurtma','İpek uçurtma',.3,'Uçurtma uçur','İpek uçurtmanı çatıların üzerine çıkardın.','hap+2']],
  Kiler:[
+ ['ayva','Ayva murabbası',.28,'Murabbayı bölüş','Ayva dilimlerinin sonuncusunu da sofradakilerle paylaştın.','hap+2'],
+ ['helva','Susamlı helva',.36,'Helva sohbeti aç','Sıcak helva elden ele gezerken çocukluğundan bir anı anlattın.','ch+1 hap+1'],
+ ['demirhindi','Demirhindi şerbeti',.46,'Yolculara şerbet ver','Yolcular avluya girer girmez soğuk şerbet dağıttın.','itb+1 hap+1'],
+ ['pestil','Cevizli üzüm pestili',.18,'Yol azığını ye','Yokuşun başında bir parça pestil yiyip güç topladın.','hp+1'],
  ['bal','Karakovan balı',.25,'Bal ye','Kahvaltıda karakovan balını yedin.','hp+2'],
  ['lokum','Güllü lokum',.35,'Lokum ikram et','Güllü lokumu konuklarına ikram ettin.','ch+2',1770],
  ['macun','Baharatlı macun',.5,'Macundan tat','Baharatlı macundan bir kaşık tattın.','hp+2 hap+1'],
@@ -112,7 +132,73 @@ const TEZGAH={
  ['kaymak','Manda kaymağı',.25,'Kahvaltıya katıl','Sıcak ekmeğin üzerine manda kaymağı sürdün.','hap+2'],
  ['sorbe','Vişne şerbeti',.2,'Şerbet iç','Soğuk vişne şerbetini içtin.','hp+1 hap+1'],
  ['kahveci','Yemen kahvesi kesesi',.65,'Kahve kavur','Yemen kahvesini ağır ateşte kavurdun.','sm+1 hap+2',1555],
- ['badem','Badem ezmesi',.4,'Tatlı ikram et','Badem ezmesini misafirlerine ikram ettin.','ch+1 hap+2']]
+ ['badem','Badem ezmesi',.4,'Tatlı ikram et','Badem ezmesini misafirlerine ikram ettin.','ch+1 hap+2']],
+ Divan:[
+ ['tugra','Tuğra meşk levhası',6,'Tuğra çekmeyi dene','Tuğranın uzun çizgilerini tek nefeste çektin.','hu.hat+3 sm+1'],
+ ['arz','Arzuhal mahfazası',3,'Dilekçeleri ayır','Birbirinden habersiz iki köyün aynı köprü için yazdığını fark ettin.','sm+2 itb+1'],
+ ['muhurdar','Mühürdar kesesi',1.4,'Mühür sayımı yap','Her mührü bezine sarıp kesenin ayrı bir gözüne yerleştirdin.','sm+2'],
+ ['maliyedef','Siyakat defteri',8,'Gelir kayıtlarını çöz','Kâtibin iç içe yazdığı rakamları okuyup eksik satırı buldun.','sm+3'],
+ ['berat','Altın yaldızlı berat kabı',13,'Berat sunumunu hazırla','Yaldızlı kabı açıp belgenin kıvrılan köşelerini düzelttin.','itb+2 hu.hat+1'],
+ ['kumluk','Pirinç yazı kumluğu',.4,'Yazıyı kurut','İnce kumu silkeleyince mürekkebin kâğıda yayılmadığını gördün.','hu.hat+1'],
+ ['evrak','Ceviz evrak sandığı',4,'Arşivi düzenle','Eski yazışmaları yıllarına göre ayırıp her desteye bir işaret koydun.','sm+2 hap+1'],
+ ['elci','Elçi kabul defteri',5,'Hitap biçimlerini çalış','Elçi unvanlarını ezberleyip kâtibinle bir kabul provası yaptın.','ch+2 sm+1'],
+ ['mektupkap','Gümüş mektup silindiri',10,'Davet mektubu hazırla','İnce kâğıdı rulo yapıp gümüş mahfazaya yerleştirdin.','hu.hat+2 itb+1'],
+ ['kanel','Lake yazı çekmecesi',16,'Kâtiplerle meşk et','Çekmecenin gözlerini açıp kâtiplere farklı kalemler dağıttın.','hu.hat+2 ch+2']],
+ Denizcilik:[
+ ['iskandil','Kurşun iskandil',1.6,'Koyun derinliğini ölç','İpteki düğümleri sayarak koyun en derin yerini buldun.','sm+2'],
+ ['portolan','Parşömen portolan',14,'Sığınacak koyları işaretle','Kıyı çizgisinin yanına fırtınada girilebilecek koyları çizdin.','sm+2 hu.hat+2'],
+ ['yelken','Keten latin yelkeni',6,'Rüzgâra göre yelken aç','Rüzgâr dönünce yelkeni gevşettin ve kayık yeniden hızlandı.','hp+2 sm+1'],
+ ['kurek','Dişbudak kürek çifti',1.2,'Karşı kıyıya kürek çek','Kıyıdaki söğüde kadar akıntıya karşı kürek çektin.','hp+2'],
+ ['kalyon','Kesitli kalyon maketi',21,'Güverteleri incele','Maketi açıp yük ambarından üst güverteye çıkan yolları inceledin.','sm+3 hap+1',1650],
+ ['kandil','Gemi feneri',3,'Gece işaretlerini öğren','Karşı kayıktaki reis ışıkla verdiğin işarete cevap verdi.','sm+1 ch+1'],
+ ['halat','Kendir halat demeti',.45,'Denizci düğümü bağla','Reisin gösterdiği bağı gözlerini kapatarak tekrarladın.','sm+1 hp+1'],
+ ['dumen','Oyma dümen yekesi',4,'Dar geçitte dümen tut','Dümeni akıntıya kırıp iki kayalığın arasından geçtin.','ch+2 sm+1'],
+ ['seyir','Reisin seyir jurnali',7,'Seyir kaydı tut','Gün batarken rüzgârı, akıntıyı ve kıyıda gördüğün kuleyi kaydettin.','hu.hat+2 sm+1'],
+ ['sancakflama','İpek işaret flamaları',5,'Filo işaretlerini çalış','Üç renkli flamayla karşı teknedeki leventlere haber verdin.','ch+2 itb+1']],
+ Sefer:[
+ ['matara','Kalaylı sefer matarası',.7,'Yürüyüşe su ayır','Yokuşun başında matarandan bir yudum alıp tırmanışı tamamladın.','hp+2'],
+ ['menzil','Menzil haritası',5,'Konaklar arası yol çiz','Haritada iki han arasındaki kestirme patikayı işaretledin.','sm+2 hu.hat+1'],
+ ['heybe','Çift gözlü deri heybe',1,'Yükü dengele','Eyerin iki yanındaki yükü dengeleyince atın rahatladı.','sm+1 hp+1'],
+ ['eger','Gümüş kaşlı eyer',20,'At üstünde ok at','Eyerin üstünde doğrulup geride bıraktığın hedefe ok saldın.','hu.ok+3 ch+1'],
+ ['uzengi','Demir üzengi çifti',2,'Atlı kılıç talimi yap','Üzengide doğrulup direğe asılı halkaya kılıcını geçirdin.','hu.kilic+2 hp+1'],
+ ['tug','At kuyruğu tuğ',15,'Yürüyüş koluna yol göster','Yüksek tuğu izleyen maiyetin sisin içinden dağılmadan geçti.','itb+2 ch+1'],
+ ['catma','Katlanır sefer taburesi',1.7,'Mola ver','Çamların altında tabureni açıp ayaklarını dinlendirdin.','hap+1 hp+1'],
+ ['ocaklik','Taşınır bakır mangal',3.4,'Gece nöbetinde ısın','Nöbet değişiminde közleri karıştırıp üşüyen ellerini ısıttın.','hp+2 hap+1'],
+ ['okluk','Deri sadak',2.8,'Hareketli hedefe atış yap','Sadaktan art arda çektiğin okları sallanan kabağa attın.','hu.ok+3'],
+ ['nevbet','Sefer nakkâresi',6,'Yürüyüş usulü vur','Davulun vuruşlarına uyan maiyetin aynı adımla yürüdü.','hu.musiki+2 ch+1']],
+ Hamam:[
+ ['tas','Dövme bakır hamam tası',.65,'Kurnada yıkan','Bakır tasla omuzlarından aşağı ılık su döktün.','hp+1 hap+1'],
+ ['nalin','Sedefli nalın',3,'Sıcaklıkta dolaş','Nalınların mermerde çıkardığı ses kubbede yankılandı.','hap+2 ch+1'],
+ ['kese','Kıl kese',.14,'Kese yaptır','Tellak omuzlarını keseledikten sonra serinliğe çıktın.','hp+1'],
+ ['havlu','Bursa işi havlu',.8,'Soğuklukta dinlen','Havluya sarılıp açık pencerenin önünde dinlendin.','hp+1 hap+1'],
+ ['buhur','Tombak buhurdan',8,'Buhur yak','İnce duman kubbenin gözlerinden süzülen ışığa karıştı.','hap+3'],
+ ['tarak','Şimşir tarak',.35,'Saçını düzelt','Saçlarını tarayıp kavuğunun altında topladın.','ch+1'],
+ ['ayna','Gümüş el aynası',11,'Kabul için hazırlan','Aynanın arkasındaki kabartmayı inceleyip sarığını düzelttin.','ch+2 hu.kuyum+1'],
+ ['sabunluk','Delikli pirinç sabunluk',1.2,'Hamam takımını düzenle','Sabunluğun kapağını kapatıp takımını bohçana dizdin.','hap+2'],
+ ['koku','Kristal ıtriyat şişesi',7,'Koku harmanla','Bir damla miskle gül kokusunu şişede birleştirdin.','ch+2 hap+1'],
+ ['hurc','Kadife hamam hurcu',3.8,'Hamam daveti düzenle','Hurcundan işlemeli havlular çıkarıp konuklarına dağıttın.','itb+1 hap+2']],
+ Zanaat:[
+ ['kesk','Çelik oyma kalemleri',3.2,'Ahşaba rumi oy','İnce yaprak kıvrımlarını ceviz levhaya oydun.','hu.hat+2 hap+1'],
+ ['orstu','Kuyumcu örsü',4,'Gümüş levha döv','Küçük örsün üzerinde gümüşü eşit kalınlığa getirdin.','hu.kuyum+3'],
+ ['hadde','Tel çekme haddesi',6,'Altın teli incelt','Teli her seferinde daha dar bir gözden geçirerek incelttin.','hu.kuyum+2 sm+1'],
+ ['sedef','Sedef kakma kutusu',8,'Sedef yıldız yerleştir','Sedef parçalarını birleştirince küçük bir yıldız ortaya çıktı.','hu.kuyum+2 hu.hat+1'],
+ ['cark','Çömlekçi çarkı',5,'Çanak biçimlendir','Dönen çamuru avuçlarının arasında ince kenarlı bir çanağa çevirdin.','hap+2 sm+1'],
+ ['cini','Çini desen kalıbı',2,'Karanfil deseni aktar','Delikli kalıptan geçen kömür tozu çiniye karanfil biçimini verdi.','hu.hat+2'],
+ ['mengene','Küçük el mengenesi',1.8,'Yüzük yuvasını sıkıştır','Oynayan taşı sabitleyip yüzüğün tırnaklarını düzelttin.','hu.kuyum+2'],
+ ['iplik','Ceviz kirmen',.4,'Yün eğir','Kirmen döndükçe yün liflerini tek iplikte topladın.','hap+1 sm+1'],
+ ['gergef','Akçaağaç gergef',1.6,'Çevreye nakış işle','Gergin ketene bir sıra mavi sümbül işledin.','hu.hat+1 hap+2'],
+ ['mimar','Mimarın ölçü arşını',2.5,'Avluyu ölç','Avlunun iki köşegenini ölçerek çizimdeki hatayı buldun.','sm+2 hu.hat+1']],
+ Seyirlik:[
+ ['perde','Gölge oyunu perdesi',3,'Gölge sahnesi kur','Beyaz perdeyi gerip fitilin ışığını arkasına düşürdün.','hap+2 ch+1',1550],
+ ['tasvir','Deri gölge tasvirleri',4,'Tasvirleri konuştur','Kayıkçıyla müşterisinin pazarlığını iki ayrı sesle canlandırdın.','ch+2 hu.siir+1',1550],
+ ['kukla','İpli ahşap kukla',2.8,'Kuklayı yürüt','Kuklanın selam verirken düşürdüğü şapka izleyenleri güldürdü.','ch+1 hap+2'],
+ ['meddah','Meddah değneği',.6,'Han hikâyesi anlat','Değneğin bir an kapı tokmağı, bir an yolcunun bastonu oldu.','ch+2'],
+ ['defter','Bilmece mecmuası',2.2,'Bilmece yarışması aç','Son bilmecenin cevabını kafiyeli bir dizeye sakladın.','sm+1 hu.siir+2'],
+ ['topac','Şimşir topaç',.15,'Topaç çevir','Topacın avlu taşlarının arasından geçip dimdik döndü.','hap+1'],
+ ['canbaz','Cambaz denge sırığı',1.8,'Alçak kirişte denge kur','Kollarını açıp sırıkla kirişin sonuna kadar yürüdün.','hp+2 ch+1'],
+ ['oyuncak','Boyanmış minyatür çarşı',12,'Pazar yerini canlandır','Küçük dükkânları dizip her esnafa ayrı bir ses verdin.','hap+2 ch+2'],
+ ['fanus','Döner hayal feneri',9,'Duvara resim yansıt','Fenerin çevrilen yüzlerinde bir kervan duvar boyunca ilerledi.','sm+1 hap+2',1750],
+ ['zil','Pirinç parmak zilleri',.7,'Oyuna ritim kat','Zillerinle oyuncuların hızlanan adımlarına eşlik ettin.','hu.musiki+2']]
 };
 for(const [c,rows] of Object.entries(TEZGAH)){
  if(!ITEMCAT.includes(c))ITEMCAT.push(c);
@@ -121,3 +207,37 @@ for(const [c,rows] of Object.entries(TEZGAH)){
   ITEMS.push({k:'mal_'+id,c,t,p,action,sonuc,use,y0,guc,tek,s:action+(tek?' · tek kullanımlık':'')});
  }
 }
+
+/* İki parçayı birlikte kullanmak her ikisinin de yıllık hakkını harcar. */
+const TAKIMLAR=[
+ ['mal_tugra','mal_berat',
+  ['Berata kendi tuğranı çek','hu.hat+4 itb+2','Tuğranın altın çizgileri beratın kenar süsüyle birleşti.'],
+  ['Kâtiplere örnek levha hazırla','sm+3 hu.hat+3','Kâtipler çektiğin tuğrayı satır satır kopyaladı.']],
+ ['mal_portolan','mal_iskandil',
+  ['Güvenli demir yeri bul','sm+2 itb+3','İskandille ölçtüğün derinliği reise bildirdin. Tekneler geceyi koyda geçirdi.'],
+  ['Kıyı haritasını geliştir','sm+3 hu.hat+3','Kıyı boyunca ölçtüğün sığlıkları kırmızı mürekkeple çizdin.']],
+ ['mal_menzil','mal_heybe',
+  ['Hızlı bir ulak yolu dene','hp+3 itb+2','Heybeyi hafifletip ilk menzile güneş doğmadan ulaştın.'],
+  ['Uzun yol için erzak planla','sm+3 hap+2','Her konak için ayrı azık hazırladın. Dönüşte hiç erzak artmadı.']],
+ ['mal_buhur','mal_koku',
+  ['Kokulu bir kabul düzenle','ch+4 itb+2','Misafirler bahçeye kadar yayılan kokunun sırrını sordular.'],
+  ['Kendine bir dinlenme saati ayır','hap+4 hp+2','Kokusunu kendin seçtiğin buhurla avluda dinlendin.']],
+ ['mal_orstu','mal_hadde',
+  ['Telkâri bir rozet işle','hu.kuyum+4 ch+2','İnce gümüş telleri örste biçimlendirip yakana bir rozet yaptın.'],
+  ['Çıraklara tel çekmeyi öğret','hu.kuyum+2 sm+2 itb+2','Çıraklar ilk düzgün gümüş tellerini sana gösterdi.']],
+ ['mal_perde','mal_tasvir',
+  ['Doğaçlama bir oyun sergile','ch+4 hap+2','Perdenin ardında seyircinin seslendiği kişileri sırayla canlandırdın.'],
+  ['Kafiyeli bir muhavere yaz','hu.siir+4 sm+2','İki tasvirin atışmasını herkes ezberleyene kadar tekrarladın.']],
+ ['mal_eger','mal_okluk',
+  ['At üstünde ardışık ok at','hu.ok+5 hp+1','Atın hızını kesmeden sadaktan üç ok çekip hedefleri vurdun.'],
+  ['Atlı okçuluk gösterisi düzenle','hu.ok+2 ch+2 itb+2','Meydanda atını döndürüp havaya atılan kabağı vurdun.']],
+ ['mal_sahname','mal_firca',
+  ['Destanı resimle','hu.hat+3 hu.siir+3','Destandaki dağ geçidini samur fırçanla sayfanın kenarına işledin.'],
+  ['Resimli bir okuma günü düzenle','ch+3 itb+2','Şiir bittiğinde konukların en beğendikleri sahneyi yeniden çizmeni istedi.']],
+ ['mal_mengene','mal_yakut',
+  ['Tokanın taşını yeniden oturt','hu.kuyum+4 sm+1','Tokayı mengeneye alıp yakutun yuvasını yeniden biçimlendirdin.'],
+  ['Toka üzerine motif işle','hu.kuyum+2 hu.hat+2 ch+1','Yakutun çevresini ince bir sarmaşık motifiyle süsledin.']],
+ ['mal_zil','mal_bendir',
+  ['Zille bendire karşılık ver','hu.musiki+3 hap+2','Bendirin her vuruşunu ince bir zil sesiyle yanıtladın.'],
+  ['Meydan faslını yönet','hu.musiki+2 ch+2 itb+1','Zili susturduğunda meydandaki herkes aynı anda ritim tuttu.']]
+];

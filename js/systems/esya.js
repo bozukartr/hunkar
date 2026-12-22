@@ -7,11 +7,42 @@ const OMUR={kisrak:24,at:24,kohlan:22,yetis:26,tay:30,sahin:12,kedi:16,aslan:15}
 const AT_GUC={kisrak:2,at:4,kohlan:6,yetis:5},SILAH_GUC={sam:4,hancer:2,yay:2};
 const itm=k=>ITEMS.find(i=>i.k===k)||S?.konutlar?.[k];
 const silahGucu=k=>SILAH_GUC[k]||itm(k)?.guc||1;
-function esyaKullan(i){
- if(!S.own.includes(i.k)||S.done['kullan_'+i.k]||(!i.tek&&!esD(i.k).dur))return;
- FX(i.use);
+const takimBul=i=>TAKIMLAR.find(([a,b])=>a===i.k||b===i.k);
+function takimEsi(i){
+ const t=takimBul(i);
+ return t&&itm(i.k===t[0]?t[1]:t[0])
+}
+function takimSatirlari(i){
+ const es=takimEsi(i);
+ if(!es)return [];
+ const baslik={sec:'Birlikte kullan'};
+ if(!S.own.includes(es.k)){
+  const neden=S.rehin?.[es.k]?'Rehinde':!satisAcik(es)?es.y0+' yılında açılır':'';
+  return [baslik,{t:es.t,s:neden||'İkinci parçayı çarşıda incele',ic:malIkon(es.c),dis:!!neden,go:()=>urunScr(es)}]
+ }
+ const engel=()=>{
+  for(const x of [i,es]){
+   if(!S.own.includes(x.k))return x.t+' sandıkta yok';
+   if(!esD(x.k).dur)return x.t+' onarım bekliyor';
+   if(S.done['kullan_'+x.k])return x.t+' bu yıl kullanıldı'
+  }
+  return ''
+ };
+ const neden=engel();
+ return [baslik,{t:es.t,s:neden||'İki eşyanın da yıllık kullanım hakkını harcar.',ic:malIkon(es.c)},
+  ...takimBul(i).slice(2).map(([t,f,r])=>({t,s:fxOzet(f),dis:!!neden,fn:()=>{
+   if(engel())return;
+   kullanimiKaydet(i);kullanimiKaydet(es);FX(f);return r
+  }}))]
+}
+function kullanimiKaydet(i){
+ S.done['kullan_'+i.k]=1;
  if(i.tek)esCikar(i.k);
  else{const d=esD(i.k);d.dur=Math.max(0,d.dur-2)}
+}
+function esyaKullan(i){
+ if(!S.own.includes(i.k)||S.done['kullan_'+i.k]||(!i.tek&&!esD(i.k).dur))return;
+ FX(i.use);kullanimiKaydet(i);
  return i.sonuc;
 }
 function esD(k){S.esya=S.esya||{};if(!S.esya[k]){const c=(itm(k)||{}).c;S.esya[k]={yas:k==='tay'?0:c==='Atlar'?R(3,6):c==='Hayvanlar'?R(0,2):0,bag:k==='yetis'?70:20,dur:100}}return S.esya[k]}
@@ -51,7 +82,7 @@ function esyaScr(k){return()=>{const i=itm(k),d=esD(k),c=i.c,p=S.p,dn=S_DON(),ke
  }
  if(c==='Mücevher'){
   if(!i.use)it.push(A({k:key('tk'),t:k==='tespih'?'Tespihle zikret':'Tak, meclise çık',ic:k==='tespih'?'book':'star',icc:'var(--gold)',fn:()=>{FX(k==='tespih'?'hap+3 ulm+1':'itb+1 hap+2');return k==='tespih'?'Kehribar taneleri parmaklarında, gönlün ferahladı.':`${i.t} meclisteki herkesin gözünü aldı.`}}));
-  if(i.p>=5)it.push({t:'Rehin bırak',s:`${fA(kA(i.p*.6))} alırsın · üç yıl içinde %20 fazlasıyla geri alabilirsin`,ic:'coins',icc:'var(--gold)',fn:()=>{const a=kA(i.p*.6);(S.rehin=S.rehin||{})[k]={a:Math.round(a*1.2),y:S.year+3};esCikar(k);p.akce+=a;DL.push(['Kese','+'+fA(a,1)]);pop();return`${i.t} bir sarrafa rehin bırakıldı; ${fA(a)} aldın.`}});
+  if(i.p>=5)it.push({t:'Rehin bırak',s:`${fA(kA(i.p*.6))} alırsın · üç yıl içinde %20 fazlasıyla geri alabilirsin`,ic:'coins',icc:'var(--gold)',fn:()=>{const a=kA(i.p*.6);(S.rehin=S.rehin||{})[k]={a:Math.round(a*1.2),y:S.year+3,ay:gecenAy()};esCikar(k);p.akce+=a;DL.push(['Kese','+'+fA(a,1)]);pop();return`${i.t} bir sarrafa rehin bırakıldı; ${fA(a)} aldın.`}});
  }
  if(c==='Musiki'){
   if(!i.use)it.push(A({k:key('cal'),t:k==='ney'?'Ney üfle':'Ud çal',ic:'lyre',icc:'var(--tur)',fn:()=>{FX(`hu.musiki+${R(2,3)} hap+3`);return k==='ney'?'Neyin iniltisi gecenin sessizliğine karıştı.':'Uşşak makamında bir peşrev çaldın.'}}));
@@ -92,7 +123,7 @@ function esyaScr(k){return()=>{const i=itm(k),d=esD(k),c=i.c,p=S.p,dn=S_DON(),ke
   const a=kA(i.p*.1);
   it.push({t:'Ustaya onart',s:tamAkce(a),dis:p.akce<a,ic:'tune',fn:()=>{p.akce-=a;d.dur=100;DL.push(['Kese','−'+fA(a,1)]);return i.t+' onarıldı.'}});
  }
- it.push({sec:'Diğer'});
+ it.push(...takimSatirlari(i),{sec:'Diğer'});
  if(ESYA_AD[c]||c==='Atlar')it.push({t:d.ad?'Adını değiştir':'Ad koy',s:d.ad||'',ic:'pen',icc:'var(--mute)',go:()=>adKoyScr(k)});
  if(!['Hayvanlar'].includes(c)&&k!=='tay')it.push({t:'Vakfet',s:'Bir camiye ya da medreseye bağışla · itibar',ic:'palace',icc:'var(--tur)',fn:()=>{esCikar(k);FX(`itb+${Math.min(6,2+Math.round(i.p/40))} ulm+2 hap+1`);pop();return`${i.t} vakfedildi.`}});
  if(!itm(k).gizli||k==='yetis')it.push({t:'Sat',e:fA(kA(i.p/2),1),ic:'coins',icc:'var(--mute)',fn:()=>{esCikar(k);S.p.akce+=kA(i.p/2);FX('hap-1');DL.push(['Kese','+'+fA(kA(i.p/2),1)]);pop();return`${i.t} satıldı.`}});
@@ -107,5 +138,7 @@ function esyaYil(){S.own.slice().forEach(k=>{const i=itm(k);if(!i)return;const d
  if(k==='tay'&&d.yas>=3){const ad=d.ad,bag=d.bag;esCikar('tay');if(!S.own.includes('yetis')){S.own.push('yetis');const n=esD('yetis');n.ad=ad;n.bag=Math.max(bag,60);n.yas=3;L(`Tayın ${ad?ad+' ':''}büyüdü; artık binilecek bir at.`,'g')}}
  });
  konutYil();
- if(S.rehin)Object.entries(S.rehin).forEach(([k,r])=>{if(S.year>r.y){delete S.rehin[k];L(`${itm(k).t} rehin süresi doldu; sarrafın oldu.`,'b')}})}
-function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,s:`${r.y} yılına kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}
+ rehinKontrol()}
+function rehinKontrol(){
+ if(S.rehin)Object.entries(S.rehin).forEach(([k,r])=>{if(kalanAy(r.y,r.ay??11)<0){delete S.rehin[k];L(`${itm(k).t} rehin süresi doldu; sarrafın oldu.`,'b')}})}
+function rehinScr(){return{t:'Rehindekiler',items:Object.entries(S.rehin||{}).map(([k,r])=>({t:itm(k).t,s:`${tarihMetni(r.y,r.ay??11)} sonuna kadar`,e:fA(r.a,1),dis:S.p.akce<r.a,fn:()=>{S.p.akce-=r.a;delete S.rehin[k];S.own.push(k);DL.push(['Kese','−'+fA(r.a,1)]);pop();return`${itm(k).t} rehinden kurtarıldı.`}}))}}

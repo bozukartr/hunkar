@@ -5,6 +5,7 @@ function natYear(){S.nat.forEach((x,i)=>{x.rel+=x.rel>0?-1:x.rel<0?1:0;x.pw=Math
  if(x.rel<-40&&!x.ally&&chance(.07))S.q.push({id:'baskin',d:{n:i}})})}
 function natsScr(){return{t:'Dış ilişkiler',note:'Düşman devletler sınıra baskın yapabilir. Haraçgüzarlar her yıl hazineye katkı yapar; müttefikler savaşta yardım eder.',items:S.nat.map((x,i)=>({t:x.n,s:`${relWord(x.rel)} (${x.rel}) · ${pwWord(x.pw)}${x.trib?' · haraç veriyor':''}${x.ally?' · müttefik':''} · ${x.p.length} eyalet`,e:relWord(x.rel),en:x.rel<-15,ic:'flag',icc:x.rel<-15?'var(--red)':x.rel>15?'var(--tur)':'var(--mute)',go:()=>natScr(i)}))}}
 function natScr(i){const x=S.nat[i],k='nt'+i,D={n:i};return{t:x.n,note:`İlişki <b>${x.rel}</b> · Güç <b>${pwWord(x.pw)}</b>${x.p.length?' · Fethedilebilir: '+x.p.join(', '):''}`,items:[
+ {t:'Özel heyet gönder',s:'Takas, tutsaklar, gümrük ve sınır',ic:'scroll',go:()=>devletHeyet(i)},
  {sec:'Barış yolu'},
  A({k:k+'e',t:'Elçi gönder',s:'İlişki iyileşir',fn:()=>{FX('nrel+'+R(6,12),D);return`${x.n} sarayına elçi gönderdin.`}}),
  A({k:k+'h',t:'Hediye gönder',s:'İlişki çok iyileşir',dis:S.st.hz<6,e:'−'+fA(6*birim(),1),en:1,fn:()=>{FX('hz-6 nrel+15',D);return`${x.n} hükümdarına değerli hediyeler gönderdin.`}}),
