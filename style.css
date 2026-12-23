@@ -626,3 +626,21 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .card:has(.cephe-panel) .cc button{padding:10px 12px}
 .scr:has(.harp) .snote{margin-bottom:10px}
 @media(max-width:360px){.harp-adet,.harp-hesap{font-size:11px}.harp-plan,.cephe-panel{padding:10px}.harp-hesap b{font-size:13px}.harp-plan select{font-size:13px}}
+
+/* Sefer meclisi · üç kol ve destek emri */
+.kumanda{margin-top:8px;font-size:13px;line-height:1.35}
+.kumanda label{display:flex;align-items:center;gap:8px;justify-content:space-between;font-weight:750;color:var(--mute)}
+.kumanda select{max-width:75%;font:inherit;color:var(--cobt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;min-height:42px}
+.kumanda small,.kumanda p{display:block;color:var(--mute);font-size:12px;margin:4px 0 7px}
+.kumanda p{border-left:3px solid #cc9134;padding:5px 9px;background:var(--soft);border-radius:4px;color:var(--ink)}
+.hat-cetvel{background:#13254a;color:#f6f8ff;padding:9px;border-radius:14px;font-size:12px;line-height:1.4;margin:5px 0}
+.hat-cetvel>div{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.hat-cetvel small{font-size:12px;font-weight:650;margin:0;color:#ffcca1}
+.hat-kollar{margin-top:6px}
+.hat-kollar>*{flex:1;min-width:0;display:block;background:#243b65;color:white;border:1.5px solid transparent;padding:5px 3px 7px;border-radius:9px;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.hat-kollar [aria-pressed=true]{border-color:#ffd07b;background:#394d6b;box-shadow:inset 0 0 0 1px #ffd07b}
+.hat-kollar b{font-size:12px;display:block;font-weight:800;color:#d6e4ff}
+.hat-kollar i{display:block;margin:4px 4px 0;height:5px;border-radius:5px;background:linear-gradient(to right,#40dac3 var(--pay),#f17b71 var(--pay))}
+.card:has(.kumanda) .cc button{animation-delay:calc(var(--i)*22ms)}
+.emre-git{float:right;min-height:40px;margin:-5px -5px 0 5px;border-radius:9px;padding:4px 9px;background:var(--card);color:var(--cobt);font-size:12px;font-weight:800}
+.cephe-panel .harp-karsi{clear:both}

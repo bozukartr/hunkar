@@ -48,7 +48,10 @@ Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanı
 - **Hazırlık** ekranında serdarı, ordu büyüklüğünü, güzergâhı, ikmali ve varsa müttefik desteğini belirle. Sipahi, topçu ve ihtiyat oranlarını değiştirebilirsin. Piyadeye en az %20 pay ayır. Sandığındaki uygun sekiz eşyadan birini seferde kullanmak o eşyanın yıllık kullanım hakkını tüketir.
 - **Karargâh** üzerinden zaman ilerlet veya ana ekrandaki zaman düğmesini kullan. Bir tur 3, 4 veya 12 aylık karar süresi verir. Emirler en çok iki ay sürer. Bir aşama bittiğinde veya mühimmat azaldığında yeniden emir verirsin. Serdara bırakırsan yalnız o turun kalan aylarını yönetir ve gerekirse hazineden ikmal satın alır. Barış şartlarına sen karar verirsin.
 - **Muharebe** sırasında ordu mevcudu, birlik oranları, komuta, hava, arazi, keşif, moral, yorgunluk, sefer düzeni ve müttefik desteği birlikte değerlendirilir. Rakip son emrine ve cepheye göre tutum seçer. Keşif 40'a ulaşınca tutumu, 65'e ulaşınca tahmini güç oranını görürsün. 100 denk güç demektir. Bu oran bir kazanma yüzdesi değildir.
-- **Kuşatma** için önce meydan kazanılmalı. Denizden yapılan fetihte önce donanmayla geçiş açılır. Surları dövebilir, lağım kazdırabilir, kaleyi tecrit edebilir veya gediğe hücum edebilirsin. Erzak tükenirse moral ve asker kaybı artar. Dinlenirken yaralılar döner ancak rakip de toparlanır.
+- **Kol komutası** kara ve deniz savaşlarında sol, merkez ve sağ hattı ayrı izler. Bir kola dokununca kuvvetin yarısını oraya, dörtte birini diğer kolların her birine gönderirsin. Tekrar dokunmak kuvvetleri eşit dağıtır. 50 dengedir. 72 ve üstünde komşu hatta destek başlar, 28 ve altında komşu hat zayıflar. 78 ve üzeri rakibin, 22 ve altı senin kayıplarını artırır. Becerikli rakip son yığınağını karşılayabilir. 65 keşiften itibaren emirlerin altındaki kol tahminlerinde 100 eşit gücü gösterir.
+- **Destek** menüsündeki gözcüler keşfi artırır, kervan muhafızları baskın ihtimalini düşürür. İkisi de cepheden güç çeker. İhtiyatı sürmek ilk muharebe ayında moral ve güç sağlar, yedeğin yarısını kalıcı olarak piyadeye aktarır.
+- **Kervan** aynı ay başka emir vermene izin verir. Mesafe ve deniz geçişine göre 1–3 ayda ulaşır. Her baskında o sırada taşınan yükün yaklaşık %35’i kaybolur. Depo en fazla 165 erzak ve 120 mühimmat alır. Acil ikmal ise o ayki emrini kullanır.
+- **Kuşatma** için önce meydan kazanılmalı. Denizden yapılan fetihte önce donanmayla geçiş açılır. Surları dövebilir, lağım kazdırabilir, kaleyi tecrit edebilir veya gediğe hücum edebilirsin. Dördüncü kuşatma ayında kaleye yardım gelir. Tecrit emri yardımın %30’unu, yol kesmek %70’ini engeller. Toplam %100 olursa garnizon yardım alamaz ve morali düşer. Erzak tükenirse moral ve asker kaybı artar. Dinlenirken yaralılar döner ancak rakip de toparlanır.
 - **Sonuç** üstünlük, moral, mevcudun korunması ve kuşatmada surların durumuna bağlıdır. 18. ayın sonunda sonuçlanmayan sefer çıkmaza girer. Ateşkes 6–36 ay sürer. Yerel beyleri korumak huzursuzluğu azaltır, doğrudan yönetim daha fazla gelir sağlar. **Ordu → Sefer defteri** son sekiz seferi saklar. Kayıp veya yaralı varsa ilgili kayıttan gaziler ve aileleri için bir karar alabilirsin.
 
 Atlas çizgisi yaklaşık ilerlemeyi gösterir. Asker ve gemi sayıları, mesafeler ve denge katsayıları oyun modeline aittir. Kayıttaki cephe kendi rastgele sayı dizisini saklar. Aynı koşullarda aynı emir, kayıt yeniden açıldığında aynı sonucu verir. Eski sürümde başlatılmış ve karar kuyruğunda kalan savaşlar eski akışla biter.
@@ -138,6 +141,7 @@ js/
     economy.js        yıllık devlet hesabı
     diplomasi.js      komşu devletler
     cephe.js          aylık muharebe, hava, taktikler ve kayıp hesabı
+    meydan.js         üç kolun dengesi, kervanlar ve kuşatma yardımı
     harp.js           ordu planı, ekonomi, takvim, komuta ve barış
     karargah.js       sefer hazırlığı, karar kartları ve sefer defteri
     sefer.js          sefer hedefleri ve eski kayıt geçişi

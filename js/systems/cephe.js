@@ -44,20 +44,22 @@ const EMIRLER={
  siper:['Siper hattı kur','Az kayıp, hücuma karşı etkili',2,9,6,-3,0],
  batarya:['Surları döv','Topçular gedik açar',2,12,17,5,0],
  lagim:['Lağım kazdır','Mühendisler sur altına ilerler',2,11,3,7,1],
- abluka:['Kaleyi tecrit et','Kale erzağını tüket, teslimi bekle',2,9,0,2,0],
+ abluka:['Kaleyi tecrit et','Kale erzağı −24 · Tecrit +30',2,9,0,2,0],
  hucum:['Gediğe hücum et','Sağlam surlarda çok ağır kayıp',1,14,6,14,0],
  kamp:['Ordugâhta dinlen','Yaralıların bir kısmı döner, düşman toparlanır',1,7,0,-24,0],
- ikmal:['İkmal kervanı çağır','Erzak +65, mühimmat +50',1,0,0,-6,2],
+ yolkes:['Yardım yolunu kes','Tecrit +70 · Sur hasarı yok, sipahi ve keşif etkili',1,12,4,7,0],
+ ikmal:['Acil ikmal satın al','Erzak +65, mühimmat +50',1,0,0,-6,2],
  yerel:['Yerinden erzak topla','Erzak +32, halk −3, itibar −2',1,0,0,3,0],
  cekil:['Orduyu geri çek','Kalan birlikleri koru, yenilgiyi kabul et',1,0,0,0,0]
 };
-const EVRE_EMIR={yol:['yuruyus','hizli','kesif'],deniz:['salvo','aborda','hilal'],alan:['merkez','kanat','ricat','siper'],sur:['batarya','lagim','abluka','hucum']};
+const EVRE_EMIR={yol:['yuruyus','hizli','kesif'],deniz:['salvo','aborda','hilal'],alan:['merkez','kanat','ricat','siper'],sur:['batarya','lagim','abluka','hucum','yolkes']};
 function emirListe(c){return c.evre==='son'?[]:[...EVRE_EMIR[c.evre],'ikmal','kamp','yerel','cekil']}
 function emirMaliyet(c,k){return Math.round(c.birim*EMIRLER[k][6])}
 function emirEngel(c,k,para){
  if(!emirListe(c).includes(k))return 'Bu aşamaya uygun değil';
  if(emirMaliyet(c,k)>Math.max(0,para))return 'Hazine yetmiyor';
  if(c.topMermi<EMIRLER[k][4])return 'Mühimmat yetersiz';
+ if(k==='yolkes'&&(c.yardimGeldi||c.tecrit>=100))return 'Yardım kolu artık tehdit değil';
  if(k==='kesif'&&c.kesif>=90)return 'Güzergâh keşfedildi';
  if(k==='hizli'&&c.yorgun>=85)return 'Önce dinlen';
  return ''
@@ -83,14 +85,15 @@ function cepheGuc(c,k){
   kanat:.74+pay(s)*.85+(ova ? 0.25:-.08)-(hamle==='Sıkı savunma' ? 0.14:0),
   ricat:.47+c.kesif/220+c.komuta/285+(hamle==='Merkez hücumu' ? 0.3:0),
   siper:hamle==='Merkez hücumu'?1.25:.87,
-  salvo:.91+pay(t)*1.65-(hamle==='Borda baskını' ? 0.24:0),
-  aborda:.82+pay(p)*.69-(hamle==='Uzak atış' ? 0.09:0),
-  hilal:.69+c.kesif/170+(acik ? 0.24:0),
-  batarya:.87+pay(t)*1.9,lagim:.86+c.komuta/255,abluka:1,hucum:1.43-c.duvar/120
+  salvo:.87+pay(t)*1.5-(hamle==='Borda baskını' ? 0.24:0),
+  aborda:.79+pay(p)*.65-(hamle==='Uzak atış' ? 0.09:0),
+  hilal:.72+c.kesif/205+(acik ? 0.15:0),
+  yolkes:.78+pay(s)*.8+c.kesif/240,batarya:.87+pay(t)*1.9,lagim:.86+c.komuta/255,abluka:1,hucum:1.43-c.duvar/120
  }[k]||1;
- const destek=1+(c.duzen+c.muttefik)/100;
+ const plan=hatSavasi(c)&&EVRE_EMIR[c.evre].includes(k)?hatPlani(c,k):null;
+ const destek=(1+(c.duzen+c.muttefik)/100)*destekGucu(c)*(plan?.etki||1);
  const biz=taban*disiplin*hal*arazi*taktik*destek,onlar=rakip*dusman;
- return {biz:Math.round(biz),onlar:Math.round(onlar),oran:biz/Math.max(onlar,1),hamle}
+ return {plan,biz:Math.round(biz),onlar:Math.round(onlar),oran:biz/Math.max(onlar,1),hamle}
 }
 // Kayıplar birliklerin mevcuduyla sınırlı. Kesirler son kalan birliğe taşınır.
 function cepheKayip(c,n,k){
@@ -113,7 +116,16 @@ function cepheKayip(c,n,k){
 function cepheAy(c,k){
  const tarih=cepheTarih(c),evre=c.evre,hava=c.hava,emir=EMIRLER[k];
  const once=mevcutOrdu(c.biz),ilkRakip=c.rakip,ilkGemi=c.gemi,ilkSur=c.duvar;
- const {oran,hamle}=cepheGuc(c,k);
+ const {oran,hamle,plan}=cepheGuc(c,k);
+ const gorev=c.gorev||'saf';
+ let rapor={},donen=0,yedek=0;
+ if(gorev==='gozcu'){c.kesif=cl(c.kesif+18);c.yorgun=cl(c.yorgun+3)}
+ if(gorev==='yedek'){
+  yedek=Math.ceil(c.biz[3]/2);
+  c.biz[3]-=yedek;c.biz[0]+=yedek;
+  c.moral=cl(c.moral+Math.min(8,Math.round(yedek*90/once)));
+  c.gorev='saf'
+ }
  const oynak=(cepheZar(c)+cepheZar(c)-1)*(.42-c.kesif*.0016);
  const fark=cepheSinir((oran-1)/(oran+1)*1.65+oynak,-.82,.82);
  const deniz=evre==='deniz',sur=evre==='sur';
@@ -124,13 +136,13 @@ function cepheAy(c,k){
  if(k==='cekil'){c.sonuc='ricat';not='Ordu geri çağrıldı.'}
  else if(['ikmal','yerel','kamp'].includes(k)){
   if(k==='kamp'){
-   const donen=Math.ceil(c.yarali*.38);
+   donen=Math.ceil(c.yarali*.38);
    c.yarali-=donen;c.biz[0]+=donen;c.moral=cl(c.moral+7);
    not=donen+' yaralı saflara döndü.'
   }else{
    c.erzak=Math.min(165,c.erzak+(k==='ikmal'?65:32));
    if(k==='ikmal')c.topMermi=Math.min(120,c.topMermi+50);
-   not=k==='ikmal'?'Kervan ordugâha ulaştı.':'Yöre halkından erzak toplandı.'
+   not=k==='ikmal'?'Acil ikmal satın alındı.':'Yöre halkından erzak toplandı.'
   }
   if(evre!=='yol'){
    c.rakipMoral=cl(c.rakipMoral+5);c.ustun=cl(c.ustun-6);
@@ -148,19 +160,25 @@ function cepheAy(c,k){
   const sertlik=({siper:.47,abluka:.26,batarya:.45,lagim:.57,hucum:1.9,aborda:1.42,salvo:.68,merkez:1.15})[k]||1;
   const basari=fark>=0;
   tut=(.043-.036*fark)*sertlik*(sur&&k==='hucum'?1+c.duvar/100:1);
-  const darbe=(.055+.049*fark)*Math.min(1.35,sertlik);
-  c.rakip=Math.max(0,c.rakip-Math.ceil(c.rakip*darbe));
+  if(plan){
+   rapor=hatIlerle(c,plan,oran,oynak);
+   tut+=rapor.kirilan*.008
+  }
+  const darbe=(rapor.yarilan||0)*.008+(.055+.049*fark)*Math.min(1.35,sertlik);
+  // Deniz savaşında karadaki garnizonun tamamı gemilerde değildir.
+  c.rakip=Math.max(0,c.rakip-Math.ceil(c.rakip*darbe*(deniz ? .64:1)));
   c.moral=cl(c.moral+fark*14-sertlik*1.5);
   c.rakipMoral=cl(c.rakipMoral-fark*15-2);
-  c.ustun=cl(c.ustun+fark*32+(basari?6:-2));
-  not=basari?'Hat ilerledi.':'Düşman ilerledi.';
+  if(!plan)c.ustun=cl(c.ustun+fark*32+(basari?6:-2));
+  not=rapor.satir||'';
   if(deniz){
    if(hamle==='Abluka')c.erzak=Math.max(0,c.erzak-4);
    c.gemi=Math.max(0,c.gemi-Math.ceil(c.gemi*tut*(hava===3?2.2:1.35)));
-   c.rakipGemi=Math.max(0,c.rakipGemi-Math.ceil(c.rakipGemi*darbe*1.7))
+   c.rakipGemi=Math.max(0,c.rakipGemi-Math.ceil(c.rakipGemi*darbe*1.7));
+   tut*=.58
   }
   if(sur){
-   const hasar=k==='batarya'?15+55*c.biz[2]/Math.max(1,once):k==='lagim'?17:k==='hucum'?10:3;
+   const hasar=k==='yolkes'?0:k==='batarya'?15+55*c.biz[2]/Math.max(1,once):k==='lagim'?17:k==='hucum'?10:3;
    c.duvar=cl(c.duvar-hasar*(1+fark*.56)*(hava===1&&k==='batarya' ? 0.75:1));
    c.kaleGida=cl(c.kaleGida-(k==='abluka'?24:7));
    if(!c.kaleGida)c.rakipMoral=cl(c.rakipMoral-22);
@@ -168,8 +186,14 @@ function cepheAy(c,k){
    if(hamle==='Gedikleri kapatma'&&c.duvar&&k!=='hucum')c.duvar=cl(Math.min(ilkSur,c.duvar+4));
    if(hamle==='Oyalama')c.erzak=Math.max(0,c.erzak-3);
    if(k==='hucum'&&ilkSur<=35&&fark>-.08)c.duvar=0;
-   not='Sur −'+(ilkSur-c.duvar)+' · Kale erzağı '+c.kaleGida
+   not='Sur −'+(ilkSur-c.duvar)+' · Kale erzağı '+c.kaleGida+'.'
   }
+ }
+ const dusmanKayip=ilkRakip-c.rakip;
+ if(!c.sonuc){
+  if(sur)not=[not,kusatmaYardim(c,k)].filter(Boolean).join(' ');
+  if(c.kervan)not+=' '+kervanAy(c);
+  if(yedek)not+=' '+yedek+' ihtiyat piyadeye katıldı.'
  }
  if(!c.erzak&&!c.sonuc){tut+=.035;c.moral=cl(c.moral-12);not+=' Erzak tükendi.'}
  if(c.yorgun>=85&&k!=='cekil'){tut+=.012;c.moral=cl(c.moral-5)}
@@ -178,18 +202,24 @@ function cepheAy(c,k){
  if(!c.sonuc){
   if(!c.moral||mevcutOrdu(c.biz)<c.ilk*.44||c.ustun<=10||(deniz&&!c.gemi))c.sonuc='bozgun';
   else if(sur&&(!c.duvar||!c.rakipMoral||!c.rakip))c.sonuc='zafer';
-  else if(!sur&&evre!=='yol'&&(c.ustun>=82||c.rakipMoral<18||c.rakip<c.ilkRakip*.62||(deniz&&!c.rakipGemi))){
+  else if(plan&&(c.ustun>=(deniz?76:82)||c.rakipMoral<18||c.rakip<(c.meydanIlk||c.ilkRakip)*.62||(deniz&&c.rakipGemi<c.gemi*.48))){
    if(deniz&&c.hedef==='fetih'){
-    c.evre='alan';c.ustun=57;c.rakipMoral=Math.max(40,c.rakipMoral);not='Deniz yolu açıldı. Çıkarma başladı.'
+    c.evre='alan';c.ustun=57;c.meydanIlk=c.rakip;
+    c.rakipMoral=Math.max(49,c.rakipMoral);not+=' Deniz yolu açıldı. Çıkarma başladı.'
    }else if(c.hedef==='fetih'){
-    c.evre='sur';c.ustun=55;c.rakipMoral=Math.max(40,c.rakipMoral);not='Meydan kazanıldı. Garnizon kaleye çekildi.'
+    c.evre='sur';c.ustun=55;c.rakipMoral=Math.max(40,c.rakipMoral);not+=' Meydan kazanıldı. Garnizon kaleye çekildi.'
    }else c.sonuc='zafer'
   }
   if(!c.sonuc&&c.ay>=SEFER_AY_SINIRI)c.sonuc='cikmaz'
  }
  if(c.sonuc)c.evre='son';
- const farkBiz=once-mevcutOrdu(c.biz);
- c.kayit.push({tarih,evre,hava,hamle,k,biz:Math.max(0,farkBiz),donen:Math.max(0,-farkBiz),rakip:ilkRakip-c.rakip,gemi:ilkGemi-c.gemi,not,
+ if((gorev==='koru'&&!c.kervan)||(gorev==='gozcu'&&c.kesif>=100))c.gorev='saf';
+ if(evre!==c.evre){
+  c.eksen=-1;
+  if(!c.sonuc)c.hatlar=[50,50,50]
+ }
+ const farkBiz=once+donen-mevcutOrdu(c.biz);
+ c.kayit.push({tarih,evre,hava,hamle,k,biz:Math.max(0,farkBiz),donen,gorev,yedek,...rapor,rakip:dusmanKayip,gemi:ilkGemi-c.gemi,not,
   guc:evre!=='yol'&&EVRE_EMIR[evre].includes(k)?Math.round(oran*100):null,
   moral:c.moral,yorgun:c.yorgun,erzak:c.erzak,mermi:c.topMermi});
  if(!c.sonuc)c.hava=cepheHava(c)

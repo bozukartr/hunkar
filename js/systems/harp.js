@@ -89,7 +89,7 @@ function seferBaslat(d){
  const x=nat(d.n),savunma=d.hedef==='savunma',dost=S.nat[d.yardim];
  const rakip=Math.round((5000+x.pw*360)*(1+(DIFF[S.diff][1]-1)*.34));
  const c={...d,ad:x.n,yer:a.hedef,merkez:a.merkez,varis:a.varis,cikis:pay(),arazi:a.arazi,duvar:a.duvar,kaleGida:100,
-  bas:harpTakvim(),ay:0,tohum:R(1,2147483646),vakit:0,kayit:[],savunma,deniz:a.deniz,
+  bas:harpTakvim(),ay:0,eksen:-1,gorev:'saf',hatlar:[50,50,50],tohum:R(1,2147483646),vakit:0,kayit:[],savunma,deniz:a.deniz,
   evre:savunma?(a.deniz?'deniz':'alan'):'yol',km:a.km,kalan:savunma?0:a.km,
   birim:birim(),masraf:a.masraf,serdar:a.serdar.ad,kim:a.serdar.kim,komuta:a.serdar.beceri,
   ilk:a.ilk,biz:a.biz,ilkGemi:a.gemi,gemi:a.gemi,ilkRakip:rakip,rakip,rakipGemi:a.deniz?Math.round(6+x.pw*.67):0,
@@ -140,12 +140,40 @@ function seferVakti(){
  if(c.dost&&!S.nat[c.yardim]?.ally){c.dost=null;c.muttefik=0;L('Müttefik kuvvetleri cepheden ayrıldı.','b')}
  S.q.unshift({id:'cepheEmri'})
 }
+// Kervan ayrı bir sevk emridir. Yola çıkması bir muharebe ayını tüketmez.
+function sevkEngel(c){
+ const {sure,bedel}=kervanPlan(c);
+ if(c.kervan)return 'Zaten yolda';
+ if(c.sonuc||!c.vakit||c.ay+sure>SEFER_AY_SINIRI)return 'Yetişemez';
+ if(S.st.ha<bedel)return 'Hazine yetmiyor';
+ return ''
+}
+function kervanSevk(c){
+ if(c!==S.cephe||sevkEngel(c))return false;
+ const {sure,bedel}=kervanPlan(c);
+ S.st.ha-=bedel;c.masraf+=bedel;
+ c.kervan={kalan:sure,erzak:54,mermi:36};
+ return true
+}
+function serdarDuzeni(c){
+ c.gorev='saf';c.eksen=-1;
+ const {sure,risk}=kervanPlan(c);
+ if(c.erzak>=24&&c.erzak<=22+sure*14&&c.ay+sure<SEFER_AY_SINIRI)kervanSevk(c);
+ if(c.kervan&&risk>=26)c.gorev='koru';
+ else if(c.kesif<45&&c.evre==='yol')c.gorev='gozcu';
+ else if(hatSavasi(c)&&c.biz[3]>c.ilk*.04&&(c.ustun<30||c.moral<33))c.gorev='yedek';
+ if(hatSavasi(c)&&c.kesif>=40){
+  const h=hatDurum(c),enZayif=h.indexOf(Math.min(...h));
+  if(h[enZayif]<32&&rakipEkseni(c)===enZayif)c.eksen=enZayif
+ }
+}
 // Serdarın emri yalnızca mevcut evrede ve yeterli kaynakla uygulanabilir.
 function serdarEmri(c,para){
  const sec=(...liste)=>liste.find(k=>!emirEngel(c,k,para));
- if(c.erzak<24)return sec('ikmal','yerel');
+ if(c.erzak<24&&(!c.kervan||c.kervan.kalan>1||c.erzak<12))return sec('ikmal','yerel');
  if(c.yorgun>=68)return 'kamp';
  if(c.evre==='yol')return sec('yuruyus');
+ if(c.evre==='sur'&&!c.yardimGeldi&&c.kusatmaAy===3&&c.duvar>48&&(c.tecrit||0)<60)return sec('yolkes','abluka');
  if(c.evre==='sur')return sec(...(c.duvar<30?['hucum']:[]),'batarya','lagim','abluka');
  const hamle=EVRE_EMIR[c.evre].filter(k=>!emirEngel(c,k,para));
  return hamle.sort((a,b)=>cepheGuc(c,b).oran-cepheGuc(c,a).oran)[0]||sec('ikmal','yerel')
@@ -156,8 +184,11 @@ function cepheEmret(c,k,tekAy=false){
  S.st.ha-=tutar;c.masraf+=tutar;
  if(k==='yerel')FX('halk-3 itb-2');
  const evre=c.evre;
+ if(!EVRE_EMIR[evre].includes(k)&&c.gorev==='yedek')c.gorev='saf';
  for(let i=0;i<(tekAy?1:EMIRLER[k][2])&&c.vakit&&evre===c.evre&&c.topMermi>=EMIRLER[k][4];i++){
-  cepheAy(c,k);c.vakit--
+  const haber=c.kervan?.kalan===1||evre==='sur'&&c.kusatmaAy===3;
+  cepheAy(c,k);c.vakit--;
+  if(haber)break
  }
  return true
 }
@@ -166,6 +197,7 @@ function seferKarar(k){
  if(!c)return;
  const ilk=c.ay,otomatik=k==='vekil';
  do{
+  if(otomatik)serdarDuzeni(c);
   if(!cepheEmret(c,otomatik?serdarEmri(c,S.st.ha):k,otomatik))break
  }while(otomatik&&c.vakit&&!c.sonuc);
  if(c.sonuc||c.vakit)chain({id:'cepheEmri'});
@@ -202,7 +234,7 @@ function seferBitir(c,id){
  if(ord)FX('ord-'+ord);if(don)FX('don-'+don);
  let mesaj=sec.t;
  if(zafer){
-  S.f.zafer++;FX('itb+4 yen+3');x.pw=Math.max(20,x.pw-Math.max(3,Math.round(30*(1-c.rakip/c.ilkRakip))));
+  S.f.zafer++;FX('itb+4 yen+3');x.pw=Math.max(20,x.pw-Math.max(3,Math.round(30*(1-c.rakip/(c.ilkRakip+(c.takviye||0))))));
   if(id==='imtiyaz'||id==='ilhak'){
    x.p.splice(x.p.indexOf(c.yer),1);addProv(c.yer);
    Object.assign(S.prov.at(-1),id==='imtiyaz'?{u:24,w:3}:{u:72,w:6});

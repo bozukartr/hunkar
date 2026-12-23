@@ -192,3 +192,117 @@ test('Eski kayıtların sonuç ekranı tekrar açıldığında zafer ve fark kor
  karargah()(`const d={n:0,m:0,lead:'p',win:false,diff:-23};
  Math.random=()=>.99;SP.savas3.t(d);assert.equal(d.win,false);assert.equal(d.diff,-23)`)
 });
+
+test('Kanada yığınak diğer kolları zayıflatır, rakip son aya cevap verir',()=>{
+ karargah()(`const c=basla(1);c.evre='alan';c.arazi='Nehir';c.vakit=5;c.hava=0;c.tohum=41;
+ const ilk=kopya(c);const agir=hatPlani({...c,eksen:2},'kanat');
+ assert.deepEqual(hatDagilim(2),[.25,.25,.5]);
+ assert(agir.agirlik[2]>agir.agirlik[0]);assert.equal(agir.rakip,-1);
+ assert.deepEqual(kopya(c),ilk);
+ const dengeli=kopya(c);cepheAy(dengeli,'kanat');
+ c.eksen=2;cepheEmret(c,'kanat',true);
+ assert(c.hatlar[2]>dengeli.hatlar[2]);
+ assert(c.hatlar[0]<dengeli.hatlar[0]);
+ assert.equal(rakipEkseni(c),2);
+ const ay=c.kayit[0].hatlar.slice();
+ c.eksen=1;cepheEmret(c,'merkez',true);
+ assert.deepEqual(c.kayit[0].hatlar,ay);
+ assert.equal(c.kayit[1].rakipEksen,2);kontrol(c)`)
+});
+
+test('İhtiyat bir kez sevk edilir, gözcü ve koruma farklı bedeller taşır',()=>{
+ karargah()(`const c=basla(1);c.evre='alan';c.vakit=5;c.kesif=48;
+ const guc=cepheGuc(c,'merkez').oran,ilk=c.biz[3];
+ c.gorev='gozcu';assert(cepheGuc(c,'merkez').oran<guc);
+ cepheEmret(c,'siper',true);assert.equal(c.kesif,66);
+ const yedek=c.biz[3];c.gorev='yedek';cepheEmret(c,'merkez');
+ assert.equal(c.gorev,'saf');assert(c.biz[3]<=ilk/2);
+ assert.equal(c.kayit[1].yedek,Math.ceil(yedek/2));
+ assert.equal(c.kayit[2]?.yedek||0,0);kontrol(c)`)
+});
+
+test('Kervan ay harcamadan yola çıkar, kayıt ve teslimatta çift ödeme olmaz',()=>{
+ karargah()(`const c=basla(0);c.km=900;c.vakit=5;c.erzak=56;c.topMermi=30;
+ S.q=[{id:'cepheEmri'},{id:'sonraki'}];
+ const para=S.st.ha,bedel=kervanPlan(c).bedel;
+ sec('Menzilden kervan');assert.equal(c.ay,0);assert.equal(c.vakit,5);
+ assert.deepEqual(S.q.map(o=>o.id),['cepheEmri','sonraki']);
+ assert(!kervanSevk(c));assert.equal(S.st.ha,para-bedel);
+ assert.equal(c.kervan.kalan,3);
+ c.gorev='koru';c.kesif=100;
+ cepheEmret(c,'kamp');save();const kayit=kopya(c);
+ cepheEmret(c,'kamp');cepheEmret(c,'kamp');
+ assert.equal(c.topMermi,66);assert(!c.kervan);
+ S=loadSave();hazineBagla();assert.deepEqual(S.cephe,kayit);
+ cepheEmret(S.cephe,'kamp');cepheEmret(S.cephe,'kamp');
+ assert.deepEqual(S.cephe,kopya(c));assert.equal(S.st.ha,para-bedel);
+ S.st.ha=0;assert(!kervanSevk(S.cephe));kontrol(c)`)
+});
+
+test('Baskın yalnız yoldaki yükü azaltır, muhafız riski düşürür',()=>{
+ karargah()(`const c=basla(0);c.km=1200;c.vakit=4;c.yol=0;c.hava=3;c.kesif=0;
+ c.tohum=1;assert(kervanSevk(c));const guvenli=kopya(c);
+ guvenli.gorev='koru';assert(kervanPlan(guvenli).risk<kervanPlan(c).risk);
+ const gida=c.erzak;
+ assert(kervanAy(c).includes('baskın'));kervanAy(guvenli);
+ assert(c.kervan.erzak<guvenli.kervan.erzak);
+ assert(c.kervan.mermi<guvenli.kervan.mermi);
+ assert.equal(c.erzak,gida);assert.equal(c.kervan.kalan,2)`)
+});
+
+test('Kuşatmanın dördüncü ayında tecrit yardım kolunu durdurur, takviye kayıp sayılmaz',()=>{
+ karargah()(`const c=basla(0);c.evre='sur';c.vakit=8;c.yorgun=0;
+ const acik=kopya(c);
+ cepheEmret(c,'yolkes');cepheEmret(c,'abluka',true);
+ assert.equal(c.tecrit,100);assert(emirEngel(c,'yolkes',1e8));
+ cepheEmret(c,'kamp');cepheEmret(c,'kamp');
+ assert(c.yardimGeldi);assert(!c.takviye);assert(c.kayit[3].not.includes('geri döndü'));
+ S.cephe=acik;for(let i=0;i<5;i++)cepheEmret(acik,'kamp');
+ assert.equal(acik.rakip,acik.ilkRakip+acik.takviye);
+ assert(acik.takviye>0);assert(acik.kayit.every(z=>z.rakip===0));kontrol(acik)`)
+});
+
+test('Deniz aşamasındaki üstünlük yeni meydanın hatlarına aktarılmaz',()=>{
+ karargah()(`const c=basla(0);c.evre='deniz';c.vakit=4;c.eksen=2;
+ c.rakipGemi=1;c.hatlar=[75,85,65];c.rakip=Math.round(c.ilkRakip*.59);
+ assert(cepheEmret(c,'salvo'));assert.equal(c.evre,'alan');
+ assert.equal(c.meydanIlk,c.rakip);assert.equal(c.eksen,-1);
+ assert.deepEqual(c.hatlar,[50,50,50]);assert.equal(c.ay,1);
+ cepheEmret(c,'kamp');assert.equal(c.evre,'alan');kontrol(c)`)
+});
+
+test('Önceki sürümün devam eden seferi yeni alanlar olmadan oynanır',()=>{
+ karargah()(`const c=basla(1);c.vakit=3;c.evre='alan';
+ delete c.hatlar;delete c.eksen;delete c.gorev;
+ assert(SP.cepheEmri.t().includes('Dengeli'));
+ assert(cepheEmret(c,'merkez',true));assert.equal(c.hatlar.length,3);
+ assert.equal(c.kayit[0].gorev,'saf');kontrol(c)`)
+});
+
+test('520 karma seferde aylık kuvvet, masraf, kervan ve hat kayıtları tutarlıdır',()=>{
+ karargah()(`for(let i=0;i<520;i++){
+  S.cephe=null;S.done={};S.st.hz=130;S.st.ord=35+i%63;S.st.don=48+i%48;
+  S.st.yen=55;S.p.itb=67;S.st.halk=70;
+  const n=i%2;nat(n).pw=28+i%61;
+  const butce=S.st.ha;
+  const c=basla(n,{boy:i%4,yol:i%3,yuk:(i+1)%3,top:5+(i%5)*5,yedek:5+(i%4)*5});
+  c.tohum=23913*(i+1);c.vakit=18;c.hava=i%5;
+  for(let j=0;j<18&&!c.sonuc;j++){
+   const once=mevcutOrdu(c.biz),rakip=c.rakip,takviye=c.takviye||0;
+   if((i+j)%3===0)kervanSevk(c);
+   if(hatSavasi(c))c.eksen=(i+j)%4-1;
+   c.gorev=c.kervan&&j%2?'koru':hatSavasi(c)&&j%3===0?'yedek':c.kesif<60?'gozcu':'saf';
+   const uygun=EVRE_EMIR[c.evre].filter(k=>!emirEngel(c,k,S.st.ha));
+   const k=c.erzak<22||!uygun.length?'ikmal':uygun[(i+j)%uygun.length];
+   assert(cepheEmret(c,k,true));kontrol(c);
+   const satir=c.kayit.at(-1);
+   assert.equal(once+satir.donen-satir.biz,mevcutOrdu(c.biz));
+   assert.equal(rakip+(c.takviye||0)-takviye-satir.rakip,c.rakip);
+   assert.equal(butce-S.st.ha,c.masraf);
+   assert(c.topMermi<=120&&c.erzak<=165);
+   assert(!c.kervan||c.kervan.kalan>0);
+   assert(c.hatlar.every(h=>Number.isInteger(h)&&h>=0&&h<=100))
+  }
+  assert(c.sonuc)
+ }`)
+});

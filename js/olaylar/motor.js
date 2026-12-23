@@ -67,5 +67,6 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
   if((karar||it.id==='sozVakti'||it.id==='vezirRapor'||it.id==='ahd'||it.id==='cepheEmri'||it.id==='baskin')&&S.p.hp>0)save();
   if(!out){modalClose();curEv=null;afterEvent();return}
   modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
+ e.mount?.($('mB'),d);
  render()}
 function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();if(S.q.length)setTimeout(()=>{if(!curEv)nextEvent()},260)}
