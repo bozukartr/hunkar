@@ -144,7 +144,7 @@ function vezirSatirlari(k){
  const o=S.of[k],e=emirBul(k);
  return [
   {t:'Hususi kabul',s:makamDosya(k)[0],ic:'chat',go:()=>makamGundemi(k)},
-  {t:e?'Emri izle':'Vazife ver',ic:'scroll',s:e?VAZIFE[k][e.is][0]+' · %'+emirOran(k,e):'Üç vazife · Yetki ve kaynak seç',go:()=>emirScr(k)},
+  {t:e?'Emri izle':'Vazife ver',ic:'scroll',dis:S.cephe?.kim===o.id,s:S.cephe?.kim===o.id?'Ordunun başında':e?VAZIFE[k][e.is][0]+' · %'+emirOran(k,e):'Üç vazife · Yetki ve kaynak seç',go:()=>emirScr(k)},
   {t:'Vezirle görüş',ic:'people',s:'Yakınlık kur, yetiştir veya yetkisini sınırla',go:()=>vezirIliskiScr(k)},
   {t:'Sicil defteri',ic:'book',s:esc(o.sicil?.[0]||'Henüz kayıt yok'),go:()=>({t:'Sicil defteri',hero:makamKart(k),items:(o.sicil||['Henüz kayıt yok']).map(t=>({t}))})},
   {sec:'Makam ve disiplin'}

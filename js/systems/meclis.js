@@ -21,7 +21,7 @@ function fxOzet(f,d){if(!f)return'';return String(f).split(/\s+/).map(t=>{const 
  if(k==='huz')return`Huzursuzluk ${sg}${n}`;if(k==='nrel')return`${d?nat(d.n).n:'Devlet'} ${sg}${n}`;
  const l=k.startsWith('hu.')?HU[k.slice(3)]:K[k];return l?`${l} ${sg}${n}`:''}).filter(Boolean).join(' · ')}
 function fxMasraf(f){let hz=0,ak=0;String(f||'').split(/\s+/).forEach(t=>{let m=t.match(/^hz-(\d+)$/);if(m)hz+=+m[1];m=t.match(/^akce-(\d+)$/);if(m)ak+=+m[1]});return{hz,ak}}
-function ferYeter(x){const c=fxMasraf(x.f);if(c.hz&&S.st.hz<c.hz)return'Hazine yetmiyor';if(c.ak&&S.p.akce<kA(c.ak))return'Kesende akçe yetmiyor';if(x.need&&!x.need(S))return x.nl||'Şartlar uygun değil';return''}
+function ferYeter(x,d){if(S.cephe&&S.cephe.n===d?.n&&['tehditF','ahidname'].includes(x.k))return 'Savaş sürüyor';const c=fxMasraf(x.f);if(c.hz&&S.st.hz<c.hz)return'Hazine yetmiyor';if(c.ak&&S.p.akce<kA(c.ak))return'Kesende akçe yetmiyor';if(x.need&&!x.need(S))return x.nl||'Şartlar uygun değil';return''}
 /* fermanı uygular; arz cevabı yıllık sayıdan düşmez */
 function ferUygula(x,d,arz){d=d||ferD();S.fcd=S.fcd||{};
  let txt;if(x.fn){txt=x.fn(d);if(txt==null)return'Ferman uygulanamadı.'}else{FX(x.f,d);txt=T(pick(x.r),d)}
@@ -37,7 +37,7 @@ function fermanScr(e={}){const d=e.hedef||ferD(),kal=ferKalan(),seg=(e&&e.seg)||
  return{t:'Ferman yaz',right:kal+' / '+FER_YIL,
   note:kal>0?`Bu yıl <b>${kal}</b> ferman daha verebilirsin. Hazine: <b>${fA(S.st.ha)}</b> · Kese: <b>${fA(S.p.akce)}</b>`:'Bu yıl ferman hakkın doldu. Divan yeni yılda toplanacak.',
   segs:FCAT.map(c=>[c,c]),
-  items:[...fermanHedefleri(e),{sec:seg+(seg==='Vezirlere'?' buyruk':'')},...(list.length?list.map(x=>{const why=ferYeter(x);return{t:T(x.t,d),ic:FICO[x.c],icc:'var(--cob)',nb:1,
+  items:[...fermanHedefleri(e),{sec:seg+(seg==='Vezirlere'?' buyruk':'')},...(list.length?list.map(x=>{const why=ferYeter(x,d);return{t:T(x.t,d),ic:FICO[x.c],icc:'var(--cob)',nb:1,
    s:T(x.s,d)+(x.f?'<br><span class="fx">'+esc(fxOzet(x.f,d))+'</span>':'')+(why?' · <b>'+why+'</b>':'')+(x.risk?' · <i>riskli</i>':''),
    dis:kal<=0||!!why,fn:()=>ferUygula(x,d)}}):[{t:'Bu dönemde bu alanda verilebilecek ferman yok'}]),
    ...((S.fcd&&FERMAN.some(x=>x.c===seg&&ferBekliyor(x)))?[{sec:'Yakında yeniden verilebilir'},...FERMAN.filter(x=>x.c===seg&&ferBekliyor(x)).map(x=>({t:T(x.t,d),s:tarihMetni(ferTarih(x).y,ferTarih(x).ay),ic:FICO[x.c],icc:'var(--line)'}))]:[])]}}
@@ -98,8 +98,8 @@ const ARZF=[
  ['Elçi','{n} elçisi kapıda; hükümdarı bir ahidname istiyor.','ahidname','hediyeF'],
  ['Kervan yolları','Tüccarlar yollarda konaklayacak yer olmadığından yakınıyor.','kervansaray','kopru'],
  ['Tersane','Kaptan-ı derya gemilerin çürüdüğünü, kereste kalmadığını bildiriyor.','kerestE','kadirga']];
-SP.arzFerman={cat:'Arz',t:d=>T(ARZF[d.i][1],d),o:d=>{const a=ARZF[d.i],o=[];[a[2],a[3]].forEach(k=>{const x=fer(k);if(!x||!ferOk(x))return;const why=ferYeter(x);
-  o.push({l:T(x.t,d),hint:why||fxOzet(x.f,d),need:()=>!ferYeter(x),nl:why,fn:()=>ferUygula(x,d,1)})});
+SP.arzFerman={cat:'Arz',t:d=>T(ARZF[d.i][1],d),o:d=>{const a=ARZF[d.i],o=[];[a[2],a[3]].forEach(k=>{const x=fer(k);if(!x||!ferOk(x))return;const why=ferYeter(x,d);
+  o.push({l:T(x.t,d),hint:why||fxOzet(x.f,d),need:()=>!ferYeter(x,d),nl:why,fn:()=>ferUygula(x,d,1)})});
  o.push(['Kadıya havale et','halk-2','Mesele kadıya havale edildi; halk sonuçtan pek umutlu değil.']);
  o.push(['Görmezden gel','halk-4 itb-2 huz+3','Arz cevapsız kaldı.']);return o}};
 function arzYil(){if(!chance(.6))return;const ok=ARZF.map((a,i)=>i).filter(i=>[ARZF[i][2],ARZF[i][3]].some(k=>{const x=fer(k);return x&&ferOk(x)}));if(!ok.length)return;

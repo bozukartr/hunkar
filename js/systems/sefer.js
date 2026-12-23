@@ -1,5 +1,8 @@
-/* sefer.js — sefer planı: hedef, komutan, ordu düzeni (sonra savas.js muharebeyi yürütür) */
-function seferScr(){return{t:'Sefer hedefi',note:`Ordu <b>${S.st.ord}</b> · Donanma <b>${S.st.don}</b> · Hazine <b>${S.st.hz}</b>`,items:S.nat.map((x,i)=>({t:x.n,s:`Güç: ${pwWord(x.pw)} · ${x.p.length?x.p.length+' fethedilebilir eyalet':'sadece ganimet'}${x.sea?' · deniz seferi':''}${x.ally?' · müttefikin!':''}`,e:pwWord(x.pw),en:x.pw>=65,fn:()=>{S.done.sefer=1;if(x.ally){x.ally=0;x.rel-=40;FX('itb-5')}S.q.push({id:'sefer',d:{n:i}});return null}}))}}
+function seferScr(){
+ return {t:'Sefer hedefi',note:`Ordu <b>${S.st.ord}</b> · Donanma <b>${S.st.don}</b> · Hazine <b>${fA(S.st.ha)}</b><br>Planı onaylayana kadar masraf çıkmaz ve ittifaklar korunur.`,
+  items:S.nat.map((_,n)=>seferHedefSatir(n)).sort((a,b)=>Number(b.t===S.nat[S.seferTeklif]?.n)-Number(a.t===S.nat[S.seferTeklif]?.n))}
+}
+/* Önceki sürümde kuyruğa alınmış seferler eski adımlarını tamamlar. */
 SP.sefer={cat:'Sefer',t:d=>{const x=nat(d.n);return`${x.n} üzerine sefer kararı verildi. ${x.sea?'Donanma ve ordu':'Ordu'} ${pay()} ordugâhında toplanıyor. Düşman gücü: ${pwWord(x.pw).toLowerCase()}. Kim komuta edecek?`},o:d=>{
  const go=(l,lead,h,m,pid)=>({l,hint:h,fn:()=>{chain({id:'seferOrdu',d:{n:d.n,lead,m:m||0,pid}});return null}});
  const o=[{...go('Bizzat komuta et','p','Karizma ve kılıç hünerin sayılır · tehlikeli'),need:s=>s.p.age>=16,nl:'Bu yaşta sefere bizzat çıkamazsın'},go(`Sadrazam ${S.of.sadr.name} serdar olsun`,'v',`Ehliyeti ${S.of.sadr.yet}`)];

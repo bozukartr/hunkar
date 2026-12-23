@@ -11,10 +11,10 @@ BitLife tarzında, metin tabanlı bir padişah hayat simülasyonu. Web tabanlı,
 - **Kişiler:** Her kişinin huyu ve kişilik statları var (sadakat, hırs, dindarlık, cömertlik, huysuzluk). Sohbet (konu seçerek), iltifat, vakit geçirme, birlikte etkinlik, hediye, sarılma, sır paylaşma, nasihat isteme, akçe isteme, şaka, tartışma, hakaret, güreş, dedikodu ve role özgü eylemler. Kişiler de kendiliğinden olay başlatır.
 - **Hünkârlık:** Halka hizmet, halkı hiçe sayma, unvan seçme, kanun tasarıları, siyaset fermanı, nedimler (ünlülerle tanışma). Hepsi **itibar** göstergesini etkiler.
 - **Devlet:** Divan, beş vezir makamı (aday seçimi), eyaletler (gelir ve huzursuzluk), vergi, 10 komşu devletle diplomasi, kanunlar.
-- **Sefer:** Hedef → komutan → ordu düzeni → öncü → meydan muharebesi → sonuç. Beş adımlı, her adımda karar.
+- **Sefer** sırasında her ay için intikal, muharebe, ikmal ve kayıp hesabı yapılır.
 - **Saray entrikası:** Yaramazlık, dedikodu, sahte mektup, casus, rüşvet, zimmet, zehir.
 - **Mini oyunlar:** Okçuluk ve kılıç (zamanlama), düello, Kafes'ten kaçış (labirent ve muhafız).
-- **Mülk:** 14 alışveriş kategorisi, 20 hazır konut, özel yapılar, kira, satış, vakıf ve hazine ile kese arası aktarım.
+- **Mülk:** 20 alışveriş kategorisi, 20 hazır konut, özel yapılar, kira, satış, vakıf ve hazine ile kese arası aktarım.
 - **Lakaplar:** 31 lakap ve hanedan şeceresi.
 
 ## Takvim ve olaylar
@@ -40,6 +40,21 @@ Tur bitmeden planı açarak hazırlık yap. Sonraki turda güvenli ya da riskli 
 Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanın hedefini seç veya sıradaki kanun için destek topla. Bütçe önceliği, sefer düzeni ve saray himayesi değiştirilene kadar sürer. Sefer gücü hemen, bütçe ve yıllık etkiler yıl değiştiğinde güncellenir.
 
 **Şehzade → Vezirlerle yazış** üzerinden olumlu cevap aldığın kişiden sonraki turda destek isteyebilirsin. Tek bir hami seçebilirsin. Rakiplerin varsa taht yarışında onun yardımına başvurabilirsin. Tahta çıkınca sözünü tutmak, kendi kesenden hediye vermek veya ahdinden dönmek sana kalır.
+
+## Sefer ve savaş
+
+**Saltanat → Ordu → Sefere çık** yoluyla veya yabancı devletin diplomasi ekranından bir plan aç. Fetihte doğrudan eyaleti seç. Haraç ve akın hedefleri toprak kazandırmaz. İttifak ve hazine ancak sefer başladığında değişir. Şehzadelikte yıllık sancak talimleriyle biriktirdiğin en çok 12 komuta puanı saltanatına taşınır.
+
+- **Hazırlık** ekranında serdarı, ordu büyüklüğünü, güzergâhı, ikmali ve varsa müttefik desteğini belirle. Sipahi, topçu ve ihtiyat oranlarını değiştirebilirsin. Piyadeye en az %20 pay ayır. Sandığındaki uygun sekiz eşyadan birini seferde kullanmak o eşyanın yıllık kullanım hakkını tüketir.
+- **Karargâh** üzerinden zaman ilerlet veya ana ekrandaki zaman düğmesini kullan. Bir tur 3, 4 veya 12 aylık karar süresi verir. Emirler en çok iki ay sürer. Bir aşama bittiğinde veya mühimmat azaldığında yeniden emir verirsin. Serdara bırakırsan yalnız o turun kalan aylarını yönetir ve gerekirse hazineden ikmal satın alır. Barış şartlarına sen karar verirsin.
+- **Muharebe** sırasında ordu mevcudu, birlik oranları, komuta, hava, arazi, keşif, moral, yorgunluk, sefer düzeni ve müttefik desteği birlikte değerlendirilir. Rakip son emrine ve cepheye göre tutum seçer. Keşif 40'a ulaşınca tutumu, 65'e ulaşınca tahmini güç oranını görürsün. 100 denk güç demektir. Bu oran bir kazanma yüzdesi değildir.
+- **Kol komutası** kara ve deniz savaşlarında sol, merkez ve sağ hattı ayrı izler. Bir kola dokununca kuvvetin yarısını oraya, dörtte birini diğer kolların her birine gönderirsin. Tekrar dokunmak kuvvetleri eşit dağıtır. 50 dengedir. 72 ve üstünde komşu hatta destek başlar, 28 ve altında komşu hat zayıflar. 78 ve üzeri rakibin, 22 ve altı senin kayıplarını artırır. Becerikli rakip son yığınağını karşılayabilir. 65 keşiften itibaren emirlerin altındaki kol tahminlerinde 100 eşit gücü gösterir.
+- **Destek** menüsündeki gözcüler keşfi artırır, kervan muhafızları baskın ihtimalini düşürür. İkisi de cepheden güç çeker. İhtiyatı sürmek ilk muharebe ayında moral ve güç sağlar, yedeğin yarısını kalıcı olarak piyadeye aktarır.
+- **Kervan** aynı ay başka emir vermene izin verir. Mesafe ve deniz geçişine göre 1–3 ayda ulaşır. Her baskında o sırada taşınan yükün yaklaşık %35’i kaybolur. Depo en fazla 165 erzak ve 120 mühimmat alır. Acil ikmal ise o ayki emrini kullanır.
+- **Kuşatma** için önce meydan kazanılmalı. Denizden yapılan fetihte önce donanmayla geçiş açılır. Surları dövebilir, lağım kazdırabilir, kaleyi tecrit edebilir veya gediğe hücum edebilirsin. Dördüncü kuşatma ayında kaleye yardım gelir. Tecrit emri yardımın %30’unu, yol kesmek %70’ini engeller. Toplam %100 olursa garnizon yardım alamaz ve morali düşer. Erzak tükenirse moral ve asker kaybı artar. Dinlenirken yaralılar döner ancak rakip de toparlanır.
+- **Sonuç** üstünlük, moral, mevcudun korunması ve kuşatmada surların durumuna bağlıdır. 18. ayın sonunda sonuçlanmayan sefer çıkmaza girer. Ateşkes 6–36 ay sürer. Yerel beyleri korumak huzursuzluğu azaltır, doğrudan yönetim daha fazla gelir sağlar. **Ordu → Sefer defteri** son sekiz seferi saklar. Kayıp veya yaralı varsa ilgili kayıttan gaziler ve aileleri için bir karar alabilirsin.
+
+Atlas çizgisi yaklaşık ilerlemeyi gösterir. Asker ve gemi sayıları, mesafeler ve denge katsayıları oyun modeline aittir. Kayıttaki cephe kendi rastgele sayı dizisini saklar. Aynı koşullarda aynı emir, kayıt yeniden açıldığında aynı sonucu verir. Eski sürümde başlatılmış ve karar kuyruğunda kalan savaşlar eski akışla biter.
 
 ## Mülk ve mimar defteri
 
@@ -125,7 +140,11 @@ js/
     saglik.js         hekim sistemi
     economy.js        yıllık devlet hesabı
     diplomasi.js      komşu devletler
-    sefer.js          sefer planı
+    cephe.js          aylık muharebe, hava, taktikler ve kayıp hesabı
+    meydan.js         üç kolun dengesi, kervanlar ve kuşatma yardımı
+    harp.js           ordu planı, ekonomi, takvim, komuta ve barış
+    karargah.js       sefer hazırlığı, karar kartları ve sefer defteri
+    sefer.js          sefer hedefleri ve eski kayıt geçişi
     savas.js          muharebe ve baskınlar
     harem.js          haseki ve doğumlar
     entrika.js        saray entrikası

@@ -591,3 +591,56 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .makam .mini{width:100%}
 .atlas-heyet{margin-top:10px;width:100%;min-height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--cobt);font-weight:800}
 @media(max-width:360px){.scr:has(.dash) .sseg button{font-size:12px}.dash b{font-size:15px}}
+
+/* Sefer divanı */
+.harp{display:grid;gap:10px;margin:4px 0 12px;font-size:14px}
+.harp-bas{background:#122450;border-radius:17px;overflow:hidden;color:white}
+.sefer-harita{display:block;width:100%;aspect-ratio:3.45;background:#276172}
+.harp-bas>div{padding:10px 15px 13px}
+.harp-bas h3{font-size:23px;line-height:1.2;margin:3px 0}
+.harp-bas small{font-size:13px;color:#ffda8b;font-weight:750}
+.harp-bas p{margin:0;color:#d5def3;font-size:13px}
+.harp-plan,.cephe-panel{border-radius:15px;background:var(--card);padding:12px 14px}
+.harp-plan label{display:grid;align-items:center;grid-template-columns:29% 71%;gap:0;min-height:44px;font-size:13px;font-weight:700;color:var(--mute)}
+.harp-plan>label+label{border-top:1px solid var(--line)}
+.harp-plan select{width:100%;min-height:42px;font:inherit;font-size:14px;font-weight:700;color:var(--cobt);background:var(--card);border:none;text-align:right;white-space:nowrap;text-overflow:ellipsis}
+.harp-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+.harp-pay label{display:flex;flex-direction:column;align-items:stretch}
+.harp-pay select{text-align:left;padding:5px;background:var(--grp);border-radius:8px}
+.harp-plan small{display:block;font-size:12px;margin-top:9px;color:var(--mute)}
+.harp-serit,.harp-denge{display:flex;overflow:hidden;border-radius:8px;height:8px;margin:9px 0 6px}
+.harp-serit i,.harp-denge i{background:#219c92}.harp-serit i:nth-child(2){background:#d79c29}.harp-serit i:nth-child(3){background:#c75249}.harp-serit i:nth-child(4){background:#6885cf}
+.harp-adet,.harp-hesap,.harp-karsi{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.harp-adet b,.harp-hesap b{display:block;font-size:15px;color:var(--ink)}
+.harp-hesap{border:1px solid var(--line);padding:9px 12px;border-radius:14px}
+.harp-hesap span:last-child{text-align:right}
+.cephe-panel{background:var(--soft);font-size:13px;margin-bottom:8px}
+.cephe-panel small{font-weight:800;font-size:13px;color:var(--cobt)}
+.harp-karsi{align-items:center;flex-wrap:wrap}
+.harp-karsi b{font-size:21px;color:var(--turt)}
+.harp-karsi b:last-child,.harp-adet b.harp-az{color:var(--redt)}
+.harp-denge{background:#c75249;margin:2px 0}
+.cephe-panel .harp-adet{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
+.cephe-panel p{margin:6px 0 0;font-size:12px;overflow-wrap:anywhere}
+.card:has(.cephe-panel) .cb{font-size:14px;padding:10px 12px 4px}
+.card:has(.cephe-panel) .cc button{padding:10px 12px}
+.scr:has(.harp) .snote{margin-bottom:10px}
+@media(max-width:360px){.harp-adet,.harp-hesap{font-size:11px}.harp-plan,.cephe-panel{padding:10px}.harp-hesap b{font-size:13px}.harp-plan select{font-size:13px}}
+
+/* Sefer meclisi · üç kol ve destek emri */
+.kumanda{margin-top:8px;font-size:13px;line-height:1.35}
+.kumanda label{display:flex;align-items:center;gap:8px;justify-content:space-between;font-weight:750;color:var(--mute)}
+.kumanda select{max-width:75%;font:inherit;color:var(--cobt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;min-height:42px}
+.kumanda small,.kumanda p{display:block;color:var(--mute);font-size:12px;margin:4px 0 7px}
+.kumanda p{border-left:3px solid #cc9134;padding:5px 9px;background:var(--soft);border-radius:4px;color:var(--ink)}
+.hat-cetvel{background:#13254a;color:#f6f8ff;padding:9px;border-radius:14px;font-size:12px;line-height:1.4;margin:5px 0}
+.hat-cetvel>div{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.hat-cetvel small{font-size:12px;font-weight:650;margin:0;color:#ffcca1}
+.hat-kollar{margin-top:6px}
+.hat-kollar>*{flex:1;min-width:0;display:block;background:#243b65;color:white;border:1.5px solid transparent;padding:5px 3px 7px;border-radius:9px;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.hat-kollar [aria-pressed=true]{border-color:#ffd07b;background:#394d6b;box-shadow:inset 0 0 0 1px #ffd07b}
+.hat-kollar b{font-size:12px;display:block;font-weight:800;color:#d6e4ff}
+.hat-kollar i{display:block;margin:4px 4px 0;height:5px;border-radius:5px;background:linear-gradient(to right,#40dac3 var(--pay),#f17b71 var(--pay))}
+.card:has(.kumanda) .cc button{animation-delay:calc(var(--i)*22ms)}
+.emre-git{float:right;min-height:40px;margin:-5px -5px 0 5px;border-radius:9px;padding:4px 9px;background:var(--card);color:var(--cobt);font-size:12px;font-weight:800}
+.cephe-panel .harp-karsi{clear:both}

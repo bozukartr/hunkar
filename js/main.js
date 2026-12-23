@@ -78,7 +78,7 @@ function ageUp(){if(!S||S.dead||S.q.length||curEv)return;
  if(!S.q.length)donemOlayi();
  adimBitir()}
 function adimBitir(){
- sozVakti();emirRaporlari();hedefCheck();if(S.dead)return;tap(true);if(!S.q.length)yearPop(S.p.age);nextEvent()}
+ sozVakti();emirRaporlari();seferVakti();hedefCheck();if(S.dead)return;tap(true);if(!S.q.length)yearPop(S.p.age);nextEvent()}
 
 function yearPop(a){const el=document.createElement('div');el.className='ypop';el.textContent=ayli()?yasMetni(a,gecenAy())+' · '+tarihMetni(S.year,gecenAy()):a+' yaşındasın';$('app').appendChild(el);setTimeout(()=>el.remove(),1300)}
 const PHSCR={bebek:bebekScr,cocuk:enderunScr,sancak:sancakScr,padisah:saltanatScr,kafes:kafesScr,surgun:surgunScr};

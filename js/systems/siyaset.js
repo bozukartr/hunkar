@@ -64,6 +64,7 @@ function eyaletHeyet(i){
   ].map(a=>hukumSatir('eyaletHeyet',a,{pv:v.n,pvIndex:i}))}
 }
 function devletHeyet(i){
+ if(S.cephe?.n===i)return karargahScr();
  const x=S.nat[i];
  return {t:x.n,note:'İlişki '+x.rel+' · Her tur bir devlete özel heyet gönderebilirsin.',
   items:[
@@ -77,6 +78,7 @@ function devletHeyet(i){
 function atlasHeyeti(layer,r){
  if(S.p.phase==='sancak'&&layer===2&&r.kind==='Sancağın')return meseleSatir('sancak');
  if(!isSultan())return;
+ if(layer===1&&S.cephe?.n===r.hedef)return;
  if(layer===2)return meseleSatir(r.kind==='Payitaht'?'merasim':'halk');
  if(r.hedef==null)return;
  return {t:'Heyet gönder',go:()=>layer===0?eyaletHeyet(r.hedef):devletHeyet(r.hedef)}
@@ -124,7 +126,7 @@ function hanedanDersi(){
  })}
 }
 function saltanatBagla(el){
- const ac=[hazineScr,meseleSatir('kara').go,meseleSatir('deniz').go,meseleSatir('halk').go,meseleSatir('ocak').go,meseleSatir('ulema').go];
+ const ac=[hazineScr,S.cephe?karargahScr:meseleSatir('kara').go,meseleSatir('deniz').go,meseleSatir('halk').go,meseleSatir('ocak').go,meseleSatir('ulema').go];
  const panel=el.querySelector('.dash');
  panel.onclick=e=>{
   const b=e.target.closest('[data-karar]');

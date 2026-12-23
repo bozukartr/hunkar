@@ -7,6 +7,7 @@ function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][
  const dash=`<div class="dash">${[['Hazine',st.hz,'coins',fA(st.ha,1)],['Ordu',st.ord,'shield'],['Donanma',st.don,'ship'],['Halk',st.halk,'kin'],['Yeniçeri',st.yen,'sword'],['Ulema',st.ulm,'scroll']].map(([l,v,i,x],j)=>`<button data-karar="${j}" style="--c:${color(v)}">${motif(i)}<b>${x||v}</b><small>${l}</small></button>`).join('')}</div>`;
  const T={
  devlet:[
+  ...(S.cephe?seferSatirlari().slice(0,1):[]),
   {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
   {t:'Divan-ı Hümâyun\'u topla',s:S.done.divan?'Olağanüstü divan ve vezirlerin gündemi':'Gündem seç · Olağan ve olağanüstü divan',ic:'palace',go:divanScr},
   {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)} · ${OFF.filter(([k])=>emirBul(k)).length} faal emir`,ic:'turban',go:officesScr},
@@ -16,8 +17,8 @@ function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][
   {t:'Ferman yaz',s:`${FERMAN.length} ferman ve buyruk · bu yıl ${ferKalan()} hak`,ic:'scroll',e:ferKalan()>0?String(ferKalan()):'',go:fermanScr},
   {t:'Kanunlar',s:`${S.laws.length} kanun yürürlükte · ${LAWS.filter(lawOk).length} tasarı hazır`,ic:'scales',go:kanunlarScr}],
  ordu:[
+  ...seferSatirlari(),
   siyasetSatir('ordu'),...['kara','deniz','ocak'].map(meseleSatir),{sec:'Sefer ve hazırlık'},
-  A({k:'sefer',t:'Sefere çık',s:'Hedef seç · hazine −'+fA(10*birim(),1),ic:'sword',icc:'var(--red)',nb:1,dis:st.hz<10,go:seferScr}),
   A({k:'asker',t:'Asker topla',s:'Kaç bin nefer yazılacağını sen seç',ic:'shield',icc:'var(--red)',nb:1,amt:{min:2,max:30,v:8,birim:v=>v+' bin nefer',on:v=>`Maliyet <b>${fA(Math.round(v*.8)*birim())}</b> · Ordu +${Math.round(v*.7)} · Halk −${Math.max(1,Math.round(v*.2))}`,fn:v=>{const c=Math.round(v*.8);if(S.st.hz<c)return'Hazine bu kadar askere yetmiyor.';FX(`hz-${c} ord+${Math.round(v*.7)} halk-${Math.max(1,Math.round(v*.2))}`);return`${v} bin yeni nefer yazıldı.`}}}),
   A({k:'tersane',t:'Tersanede gemi yaptır',s:'Kaç kadırga yapılacağını sen seç',ic:'ship',icc:'var(--red)',nb:1,amt:{min:5,max:60,step:5,v:20,birim:v=>v+' kadırga',on:v=>`Maliyet <b>${fA(Math.round(v*.25)*birim())}</b> · Donanma +${Math.round(v*.2)}`,fn:v=>{const c=Math.round(v*.25);if(S.st.hz<c)return'Hazine bu kadar gemiye yetmiyor.';FX(`hz-${c} don+${Math.round(v*.2)}`);return`${isIst()?'Haliç':'Gelibolu'} tersanesinden ${v} kadırga indi.`}}}),
   A({k:'bahsis2',t:'Yeniçerilere bahşiş',s:'Miktarı sen seç',ic:'coins',icc:'var(--red)',nb:1,amt:{min:2,max:20,v:8,birim:v=>fA(v*birim()),on:v=>`Yeniçeri sadakati +${Math.round(v*1.1)}`,fn:v=>{if(S.st.hz<v)return'Hazine yetmiyor.';FX(`hz-${v} yen+${Math.round(v*1.1)}`);return'Ocağa bahşiş dağıtıldı; kazanlar sevinçle vuruldu.'}}}),

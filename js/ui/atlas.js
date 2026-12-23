@@ -6,10 +6,10 @@ function atlasScreen(layer=0){
 function atlasRows(layer){
  const capital=pay(),p=S.p;
  if(layer===1)return S.nat.map((x,i)=>({
-  name:x.n,xy:statesGeo[x.n],icon:'flag',tone:x.ally?'ally':x.rel<=-15?'risk':'nation',
-  kind:x.ally?'Müttefik':x.trib?'Haraçgüzar':'Devlet',
+  name:x.n,xy:statesGeo[x.n],icon:S.cephe?.n===i?'sword':'flag',tone:S.cephe?.n===i?'risk':x.ally?'ally':x.rel<=-15?'risk':'nation',
+  kind:S.cephe?.n===i?'Savaş':x.ally?'Müttefik':x.trib?'Haraçgüzar':'Devlet',
   info:`${relWord(x.rel)} (${x.rel}) · Güç ${pwWord(x.pw)} · ${x.p.length} eyalet`,
-  hedef:i,action:'Diplomasi',go:()=>natScr(i)
+  hedef:i,action:S.cephe?.n===i?'Karargâh':'Diplomasi',go:()=>S.cephe?.n===i?karargahScr():natScr(i)
  }));
  if(layer===2){
   const rows=[{name:capital,xy:places[capital],kind:'Payitaht',icon:'palace',tone:'capital',info:ERA[S.era].t+' · '+S.year}];
@@ -113,7 +113,7 @@ function mountAtlas(el,cam){
     labels.push({x:center,y:y+offset,w});
    }
   }
-  for(const [i,label] of Array.from(paper.children).entries()){
+  for(const [i,label] of paper.querySelectorAll(':scope > em').entries()){
    const [x,y]=project(water[i].slice(1));
    label.hidden=s>41||s<13||[...labels,...used].some(p=>Math.abs(x-p.x)<(p.w+(water[i][0]===ship?2.5:5)*s)/2&&Math.abs(y-p.y)<16);
   }
@@ -164,6 +164,12 @@ function mountAtlas(el,cam){
  }
  borders.innerHTML=sinirSVG();
  paper.innerHTML=water.map(([t,lon,lat])=>`<em style="left:${(lon-9)*60}px;top:${(53-lat)*75}px">${t}</em>`).join('');
+ if(S.cephe){
+  const c=S.cephe;
+  const xy=([u,v])=>[(u-9)*60,(53-v)*75];
+  const [x,y]=xy(c.merkez),[x2,y2]=xy(c.varis),t=1-c.kalan/c.km;
+  paper.insertAdjacentHTML('beforeend',`<svg style="position:absolute;inset:0" width="2760" height="2100" aria-hidden="true"><path d="M${x} ${y}L${x2} ${y2}" stroke="#ffda7d" stroke-width="4" stroke-dasharray="9 5"/><circle cx="${x+(x2-x)*t}" cy="${y+(y2-y)*t}" r="8" fill="#cf2f30" stroke="#fff" stroke-width="3"/></svg>`)
+ }
  chooser.onchange=()=>{tap();select(+chooser.value,true)};
  panel.onclick=e=>{
   const b=e.target.closest('button');

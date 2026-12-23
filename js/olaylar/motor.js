@@ -19,7 +19,7 @@ function tok(k){
   c:()=>alive(S.kids).filter(x=>x.sex==='e'&&x.age>=14&&!x.kafes),cc:()=>alive(S.kids),dk:()=>alive(S.kids).filter(x=>x.sex==='k'&&x.age>=14&&!x.wed),
   x:()=>PEOPLE().filter(p=>p&&p.alive&&!p.gone&&p.age>=6&&p.id!=='f')}[k];
  if(sel){const a=sel();return a.length?pick(a).id:null}
- if(k==='n')return R(0,S.nat.length-1);if(k==='pv')return pick(S.prov).n;if(k==='y')return pick(MN);if(k==='z')return pick(FN);return undefined}
+ if(k==='n'){const sec=S.nat.map((_,i)=>i).filter(i=>i!==S.cephe?.n);return sec.length?pick(sec):null}if(k==='pv')return pick(S.prov).n;if(k==='y')return pick(MN);if(k==='z')return pick(FN);return undefined}
 const _tokCache={};
 function needToks(e){if(_tokCache[e.id])return _tokCache[e.id];const s=e.t+JSON.stringify(e.o.map(c=>Array.isArray(c)?[c[0],c[2],c[5]]:[c.l,c.r]));return _tokCache[e.id]=[...new Set([...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))]}
 function mkD(e){const d={};for(const k of needToks(e)){const v=tok(k);if(v===null)return null;if(v!==undefined)d[k]=v}return d}
@@ -64,8 +64,9 @@ function nextEvent(){if(!S||curEv||S.dead||!S.q.length){render();return}
   const out=runC(ops[i],d);const dl=DL.slice();S.q.shift();
   if(S.dead){curEv=null;modalClose();return}
   if(out)L(karar?T(ops[i].l,d)+' — '+out:out,'e',dl);
-  if((karar||it.id==='sozVakti'||it.id==='vezirRapor'||it.id==='ahd')&&S.p.hp>0)save();
+  if((karar||it.id==='sozVakti'||it.id==='vezirRapor'||it.id==='ahd'||it.id==='cepheEmri'||it.id==='baskin')&&S.p.hp>0)save();
   if(!out){modalClose();curEv=null;afterEvent();return}
   modal({cat:e.cat,html:esc(out)+chips(dl),tone:tone(dl),btns:[{l:'Tamam',p:1}],pick:()=>{modalClose();curEv=null;afterEvent()}})}});
+ e.mount?.($('mB'),d);
  render()}
 function afterEvent(){if(S.dead)return;if(S.p.hp<=0)return die('Ağır hastalık');render();if(S.q.length)setTimeout(()=>{if(!curEv)nextEvent()},260)}

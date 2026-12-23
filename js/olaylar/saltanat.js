@@ -12,7 +12,7 @@ EVS.push(
  {l:'Soruştur',fn:()=>{const v=S.of.sadr;if(v.sad<50){const o=v.name;S.of.sadr=newOff();FX('hz+10 halk+5');return`Suç sabit görüldü. ${o}'nın malına el konuldu.`}FX('vsad-8');return'Paşa temize çıktı ama gücendi.'}},
  ['Görmezden gel','hz-5 halk-3','Dedikodular sürüyor; hazineden akçe eksiliyor.']]],
 ['sinir','p',0,99,'Ordu','{n} sınır kalelerine baskın yaptı.',[
- {l:'Sefer ilan et',fn:d=>{chain({id:'sefer',d:{n:d.n}});return'Ordu sefere hazırlanıyor.'}},
+ {l:'Sefer ilan et',need:()=>!S.cephe&&!S.done.sefer,nl:'Ordu meşgul',fn:d=>seferDavet(d.n)},
  ['Elçi gönder','nrel+10','Elçin ustaca konuştu; tazminat alındı.','sm','halk-4 nrel-10','Elçilik sonuçsuz kaldı. Sınır boyu tedirgin.'],
  ['Sınır kalelerini tahkim et','hz-8 ord+3','Kaleler güçlendirildi.']]],
 ['kanun','p',0,99,'Ulema','Ulema, son kanunnamenin bazı maddelerinin şer\'e aykırı olduğunu söylüyor.',[
@@ -63,7 +63,7 @@ EVS.push(
  ['Tazminat iste','hz+10','Venedik tazminatı ödedi.','sm','ch-3','Venedik cevap bile vermedi.'],
  ['Sineye çek','don-2 ch-2','Denizlerde itibarın sarsıldı.']]],
 ['hakaret','p',0,99,'Diplomasi','{n} hükümdarı sana hakaret dolu bir mektup gönderdi.',[
- {l:'Savaş ilan et',fn:d=>{chain({id:'sefer',d:{n:d.n}});return'Sefer ilan edildi!'}},
+ {l:'Savaş ilan et',need:()=>!S.cephe&&!S.done.sefer,nl:'Ordu meşgul',fn:d=>seferDavet(d.n)},
  ['Daha ağır bir mektupla cevap ver','ch+4 nrel-10','Mektubun dillere destan oldu.','sm','ch-2','Mektubun pek etkili olmadı.'],
  ['Görmezden gel','yen-4 ch-2','Yeniçeriler bu sessizliği beğenmedi.']]],
 ['yenEvlilik','p',0,99,'Ordu','Yeniçeriler evlenmek ve çarşıda esnaflık yapmak için izin istiyor.',[
@@ -122,7 +122,7 @@ EVS.push(
  ['Vakıf bağışla','hz-10 ulm+10 sm+1','Medreseler sana dua ediyor.'],
  ['Bütçe yok','ulm-5','Müderrisler küstü.']]],
 ['gaza','p',0,99,'Ulema','Ulema, {n} üzerine gaza fetvası verdi.',[
- {l:'Sefere hazırlan',fn:d=>{FX('ulm+5');chain({id:'sefer',d:{n:d.n}});return'Sefer hazırlıkları başladı.'}},
+ {l:'Sefere hazırlan',fn:d=>{if(!seferKilit(d.n))FX('ulm+5');return seferDavet(d.n)}},
  ['Barışı koru','ulm-6 nrel+5','Ulema hoşnutsuz.']]],
 ['esir','p',0,99,'Diplomasi','{n} esir değişimi teklif ediyor.',[
  ['Kabul et','halk+4 nrel+10','Esirler ailelerine kavuştu.'],
@@ -146,7 +146,7 @@ EVS.push(
  ['Ödül koy','hz-3 halk+4 hap+3','Başpehlivana altın kemer verdin.'],
  ['Kendin güreş','ch+6 halk+5','Rakibini sırtüstü getirdin!','hp','hp-10 ch-3','Rakibin seni yere serdi; herkes sustu.']]],
 ['seferIsrar','p',0,99,'Devlet','{v}, {n} üzerine sefer açılmasında ısrar ediyor.',[
- {l:'Kabul et',fn:d=>{chain({id:'sefer',d:{n:d.n}});return'Sefer kararı alındı.'}},
+ {l:'Kabul et',need:()=>!S.cephe&&!S.done.sefer,nl:'Ordu meşgul',fn:d=>seferDavet(d.n)},
  ['Reddet','vsad-8','Sadrazam küstü.']]],
 ['suKemeri','p',0,99,'Halk','{payL} su sıkıntısı var.',[
  {l:'Su kemeri yaptır',fn:()=>{FX('hz-15 halk+10');addBuild('Su Kemeri');return'Mimarlar yeni bir su kemeri yaptı.'},need:s=>s.st.hz>=15,nl:'Hazine 15 gerekiyor'},
@@ -156,7 +156,7 @@ EVS.push(
  ['Asker gönder','yen+2','Kalabalık dağıtıldı.','ord','halk-8','Asker halka karşı ağır davrandı; öfke büyüdü.'],
  ['Görmezden gel','','Hareket kendiliğinden söndü.',.5,'halk-6 ulm-4','Hareket büyüdü; iki kasaba ayaklandı.']]],
 ['komsuOlum','p',0,99,'Diplomasi','{n} hükümdarı öldü; yerine genç ve tecrübesiz oğlu geçti.',[
- {l:'Fırsatı değerlendir: sefer!',fn:d=>{nat(d.n).pw=Math.max(20,nat(d.n).pw-15);chain({id:'sefer',d:{n:d.n}});return'Ordu harekete geçti.'}},
+ {l:'Fırsatı değerlendir: sefer!',fn:d=>{if(!seferKilit(d.n))nat(d.n).pw=Math.max(20,nat(d.n).pw-15);return seferDavet(d.n)}},
  ['Taziye gönder','nrel+15','Genç hükümdar nezaketini unutmayacak.']]],
 ['kafesAf','p',0,99,'Aile','Kafes\'teki kardeşin {kk} affını istiyor.',[
  {l:'Affet, sancağa gönder',fn:d=>{sib(d.kk).status='sancak';FX('krel+20 halk+3');return'{kk} sancağına gönderildi.'}},
