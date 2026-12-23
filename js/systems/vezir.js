@@ -87,7 +87,7 @@ function yuzlesmeScr(k){
    const ok=chance(oran/100);
    makamEtki(a,ok?2:-5,ok?3:0);makamEtki(b,ok?1:-4,0);FX(ok?'itb+2 sm+1':'itb-2');
    const mesaj=ok?'İki makam ortak bir karara vardı.':'Görüşme karşılıklı suçlamalara döndü.';
-   sicile(a,b.name+' · '+mesaj);sicile(b,a.name+' · '+mesaj);
+   bagDegis(a,b,ok?13:-17);sicile(a,b.name+' · '+mesaj);sicile(b,a.name+' · '+mesaj);
    return mesaj
   },`${t} · %${oran} uzlaşma · Aksi halde ikisinin de sadakati düşer.`)
  })}
@@ -95,7 +95,7 @@ function yuzlesmeScr(k){
 function vezirIliskiScr(k){
  const o=S.of[k],h=makamHuyu(o);
  const yol=(t,f,sad,yet,m)=>hukumSatir('sohbet'+k,[t,f,`${o.name} · ${m}`],{},()=>{
-  makamEtki(o,sad,yet);sicile(o,m)
+  makamEtki(o,sad,yet);hatirla(o,t,sad);sicile(o,m)
  },`Sadakat ${isaret(sad)}${yet?' · Ehliyet '+isaret(yet):''}`);
  return {t:'Vezirle görüş',hero:makamKart(k),note:'Huyu, vereceği karşılığı etkiler. Bu görüşmeden sonra yine görev verebilirsin.',items:[
   yol('Ailesinin hatırını sor','hap+1',['Sadık','Neşeli','Utangaç'].includes(h)?6:3,0,'Özel ilgini unutmayacağını söyledi.'),
@@ -114,7 +114,7 @@ const EMIR_USUL={
 function emirOran(k,e,sad=S.of[k].sad){
  const o=S.of[k],bonus=EMIR_USUL[e.usul][2];
  const uyum=({Sadık:'serbest',Hırslı:'acele',Kurnaz:'heyet',Cömert:'heyet',Sofu:'serbest',Neşeli:'serbest',Utangaç:'serbest',Hırçın:'acele',Kibirli:'acele',Cimri:'heyet'})[makamHuyu(o)]===e.usul;
- return Math.min(95,Math.round(10+o.yet*.52+sad*.3+bonus+(uyum?6:0)+(e.hazir||0)))
+ return Math.max(1,Math.min(95,Math.round(10+sarayPay(o)+o.yet*.52+sad*.3+bonus+(uyum?6:0)+(e.hazir||0))))
 }
 function emirVerScr(k,is){
  const o=S.of[k],a=VAZIFE[k][is];
@@ -124,7 +124,7 @@ function emirVerScr(k,is){
    const satir=hukumSatir('emir'+k,[t,c?'hz-'+c:'',`${o.name} şu emri aldı. “${a[0]}.”`],{},()=>{
     (S.emirler??={})[k]=e;makamEtki(o,sad,0);sicile(o,a[0]+' · '+t)
    },aciklama);
-   satir.e='%'+oran;satir.dis=!!emirBul(k)||satir.dis;return satir
+   satir.e='%'+oran;satir.dis=!!emirBul(k)||!!ozelEmir(k)||S.cephe?.kim===o.id||satir.dis;return satir
   })
  ]}
 }
@@ -144,7 +144,9 @@ function vezirSatirlari(k){
  const o=S.of[k],e=emirBul(k);
  return [
   {t:'Hususi kabul',s:makamDosya(k)[0],ic:'chat',go:()=>makamGundemi(k)},
-  {t:e?'Emri izle':'Vazife ver',ic:'scroll',dis:S.cephe?.kim===o.id,s:S.cephe?.kim===o.id?'Ordunun başında':e?VAZIFE[k][e.is][0]+' · %'+emirOran(k,e):'Üç vazife · Yetki ve kaynak seç',go:()=>emirScr(k)},
+  {t:e?'Emri izle':'Vazife ver',ic:'scroll',dis:!!ozelEmir(k)||S.cephe?.kim===o.id,s:ozelEmir(k)?'Özel bir dosya üzerinde çalışıyor':S.cephe?.kim===o.id?'Ordunun başında':e?VAZIFE[k][e.is][0]+' · %'+emirOran(k,e):'Üç vazife · Yetki ve kaynak seç',go:()=>emirScr(k)},
+  talimatSatir(k),
+  {t:'Saraydaki bağları',ic:'people',s:'Güven '+sarayKisi(o).guven+' · '+MAHFIL[sarayKisi(o).grup][0],go:()=>hatiraScr(k)},
   {t:'Vezirle görüş',ic:'people',s:'Yakınlık kur, yetiştir veya yetkisini sınırla',go:()=>vezirIliskiScr(k)},
   {t:'Sicil defteri',ic:'book',s:esc(o.sicil?.[0]||'Henüz kayıt yok'),go:()=>({t:'Sicil defteri',hero:makamKart(k),items:(o.sicil||['Henüz kayıt yok']).map(t=>({t}))})},
   {sec:'Makam ve disiplin'}
@@ -169,7 +171,7 @@ function raporSec(d){
   need:()=>!hukumEngel(f),nl:'Hazine yetmiyor',fn:()=>{
    if(o.id!==kim||hukumEngel(f))return 'Talimat uygulanamadı.';
    if(odul)hukumEtki(a[2]);hukumEtki(f);makamEtki(o,sad,yet);
-   sicile(o,a[0]+' · '+l);
+   hatirla(o,l,sad);sicile(o,a[0]+' · '+l);
    return o.name+' · '+metin
   }
  });

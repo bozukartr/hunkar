@@ -41,6 +41,18 @@ Altı gösterge ilgili karar ekranını açar. Haritadan heyet gönder, fermanı
 
 **Şehzade → Vezirlerle yazış** üzerinden olumlu cevap aldığın kişiden sonraki turda destek isteyebilirsin. Tek bir hami seçebilirsin. Rakiplerin varsa taht yarışında onun yardımına başvurabilirsin. Tahta çıkınca sözünü tutmak, kendi kesenden hediye vermek veya ahdinden dönmek sana kalır.
 
+## Saray siyaseti
+
+**Saltanat → Devlet → Saray siyaseti** ve **Sancak → Saray siyaseti** ekranlarında üç sekme bulunur.
+
+- **Çevreler** sekmesinde Divan kalemi, İlmiye, Ocak ileri gelenleri ve Loncalarla görüş. Destek 60 olunca bir kısmını kullanarak yardım isteyebilirsin. Her tur bir çevreyle görüşebilir ve iki vezirin ilişkisine aracılık edebilirsin. Vezirler yılda bir kendi aralarında yakınlaşabilir, itiraz toplayabilir ve taraf değiştirebilir.
+- **Emirler** sekmesinde görevliyi ve hedefi seç. Zimmet soruşturması, gizli bağları araştırma, arabuluculuk, aşevi ve ticaret yolu için yöntem, bütçe, 3/6/12 ay süre, yetki ve rapor biçimini belirle. Masrafı başta ödersin. Görevli aynı anda serdar olamaz veya ikinci bir vazife alamaz. Bir kez denetçi gönderebilir ya da üç ay daha süre tanıyabilirsin. Görev değişimi dosyayı kapatır. Hedef beylerbeyi ise eyalet ekranındaki **Saraydaki bağları** ile de başlayabilirsin.
+- **Geçmiş** sekmesi son 36 gelişmeyi ve bekleyen meseleleri gösterir. Bir itiraz 12 ay, bir iyiliğin karşılığı 24 ay sonra gelebilir. Vade hangi turda dolarsa karar o turda açılır. Aynı hesabın açığı iki kez tahsil edilmez.
+
+Şehzadeyken **Ricalar** sekmesinden olumlu yazıştığın bir kişiye kendi kesenden başvur. Gizli bağları araştırabilir, arabulucu isteyebilir veya aşevi kurdurabilirsin. Açık rapor ve tam yetki padişaha aittir.
+
+Vezirlerin ve beylerbeylerinin sana güveni, aralarındaki bağ ve son on kişisel hatıra aynı hayat boyunca kişiyi izler. Başkasını o makama atamak eski hatıraları devretmez. Güven ve çevre desteği olağan vazifelerle mektup yanıtlarını da etkiler. Özel emirlerde sonuç için kullanılan zarlar mühürle birlikte kaydedilir.
+
 ## Sefer ve savaş
 
 **Saltanat → Ordu → Sefere çık** yoluyla veya yabancı devletin diplomasi ekranından bir plan aç. Fetihte doğrudan eyaleti seç. Haraç ve akın hedefleri toprak kazandırmaz. İttifak ve hazine ancak sefer başladığında değişir. Şehzadelikte yıllık sancak talimleriyle biriktirdiğin en çok 12 komuta puanı saltanatına taşınır.
@@ -135,6 +147,9 @@ js/
     kafes.js          Kafes ve sürgün
     idare.js          dönem kararları ve şehzadenin taht ahdi
     vezir.js          hususi kabul, vazifeler, raporlar ve sicil
+    mahfil.js         kişisel hafıza, ilişkiler ve saray çevreleri
+    talimat.js        serbest emirler, özel ricalar ve gecikmeli sonuçlar
+    mahfil-ui.js      çevreler, emir hazırlığı, takip ve geçmiş
     siyaset.js        yıllık tercihler, heyetler ve hanedan eğitimi
     royal.js          saltanat, hünkârlık, vezirler, eyaletler, kanunlar
     saglik.js         hekim sistemi

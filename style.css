@@ -644,3 +644,14 @@ svg.motif{display:inline-block;width:21px;height:21px;flex:none;fill:none;stroke
 .card:has(.kumanda) .cc button{animation-delay:calc(var(--i)*22ms)}
 .emre-git{float:right;min-height:40px;margin:-5px -5px 0 5px;border-radius:9px;padding:4px 9px;background:var(--card);color:var(--cobt);font-size:12px;font-weight:800}
 .cephe-panel .harp-karsi{clear:both}
+
+/* Saray çevreleri */
+.ag-cetvel{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:6px 0 14px}
+.ag-cetvel button{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;text-align:left;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:800;line-height:1.2}
+.ag-cetvel button:active{border-color:var(--cobt)}
+.ag-cetvel span:not(.mini){display:grid;place-items:center;color:var(--cobt)}
+.ag-cetvel svg{width:23px;height:23px}
+.ag-cetvel b,.ag-cetvel .mini,.ag-cetvel small{grid-column:1/-1}
+.ag-cetvel b{font-size:24px;font-variant-numeric:tabular-nums}
+.ag-cetvel .mini{width:100%;margin:0}
+.ag-cetvel small{color:var(--mute);font-size:12px}

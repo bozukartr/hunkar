@@ -113,7 +113,7 @@ function sehzadeSatirlar(){
 }
 function mektupScr(){
  return {t:'Vezirlerle yazış',note:'Tur başına bir mektup. Sadakat, zekâ ve itibar yanıtı etkiler. Olumlu yanıt alırsan sonraki turda aynı kişiden taht için destek isteyebilirsin.',items:OFF.map(([k,t])=>{
-  const o=S.of[k],a=VEZIR_DERS[k],oran=Math.min(95,Math.round(22+o.sad*.46+S.p.itb*.16+S.p.sm*.14));
+  const o=S.of[k],a=VEZIR_DERS[k],oran=Math.min(95,Math.round(22+sarayPay(o)+o.sad*.46+S.p.itb*.16+S.p.sm*.14));
   return {t:o.name,ic:'turban',s:t+' · '+a[0]+(S.yazisma?.[k]===o.id?' · Yazıştınız':''),e:'%'+oran,go:()=>({t,hero:makamKart(k),note:esc(a[0]),items:[
    ...[['Kendi elinle yaz',0,''],['Hediyeyle gönder',18,'akce-1'],['Kefil bul',10,'hap-1']].map(([ad,ek,f])=>{
     const sans=Math.min(98,oran+ek);
@@ -163,6 +163,6 @@ SP.ahd={cat:'Taht ahdi',t:()=>{
   ['Kendi kesenden hediye ver','akce-5',2,'Hediyeyi kabul etti, defteri kapattı.'],
   ['Ahdinden dön','itb-3',-18,'Mektubu yırttı. Divan verdiğin sözden döndüğünü öğrendi.']
  ].map(([l,fx,sad,metin])=>({l,hint:fxOzet(fx)+' · Sadakat '+isaret(sad),need:()=>!hukumEngel(fx),nl:hukumEngel(fx),fn:()=>{
-  hukumEtki(fx);makamEtki(o,sad,0);sicile(o,l);delete S.ahd;return metin
+  hukumEtki(fx);makamEtki(o,sad,0);hatirla(o,l,sad);sicile(o,l);delete S.ahd;return metin
  }}))
 }}
