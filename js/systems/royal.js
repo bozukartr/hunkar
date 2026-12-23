@@ -10,7 +10,8 @@ function saltanatScr(e){const p=S.p,st=S.st,vt=['','Düşük','Orta','Yüksek'][
   ...(S.cephe?seferSatirlari().slice(0,1):[]),
   {t:'Hünkâr Atlası',s:pay()+' · '+S.prov.length+' eyalet',ic:'atlas',go:atlasScreen()},
   {t:'Divan-ı Hümâyun\'u topla',s:S.done.divan?'Olağanüstü divan ve vezirlerin gündemi':'Gündem seç · Olağan ve olağanüstü divan',ic:'palace',go:divanScr},
-  {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)} · ${OFF.filter(([k])=>emirBul(k)).length} faal emir`,ic:'turban',go:officesScr},
+  {t:'Vezirler',s:`Sadrazam ${esc(S.of.sadr.name)} · ${OFF.filter(([k])=>emirBul(k)||ozelEmir(k)).length} faal emir`,ic:'turban',go:officesScr},
+  mahfilSatir(),
   {t:'Eyaletler',s:`${S.prov.length} eyalet · gelir ${fA(gelirTaban(),1)}`,ic:'castle',go:provsScr},
   {t:'Dış ilişkiler',s:`${S.nat.filter(n=>n.trib).length} haraçgüzar · ${S.nat.filter(n=>n.ally).length} müttefik`,ic:'flag',go:natsScr},
   {t:'Hazine-i Âmire',s:`Bakiye ${fA(st.ha,1)} · vergi ${vt.toLowerCase()}`,ic:'coins',go:hazineScr},
@@ -53,11 +54,11 @@ function divanScr(){const g=(t,s,fx,r,extra)=>({t,s,dis:!!S.done.divan||!!hukumE
  g('Eyaletleri teftiş ettir','Bütün eyaletlerde huzursuzluk azalır','hz-5','Müfettişler bütün eyaletleri dolaştı.',()=>{S.prov.forEach(v=>v.u=Math.max(0,v.u-6));DL.push(['Huzursuzluk',-6])}),
  g('Şeyhülislâma danış','Ulema desteği','ulm+6','Şeyhülislâmla devlet işlerini istişare ettin.'),
  g('Hazine hesaplarını incele','Defterdarın kaçağını yakala','hz+6 sm+1','Defterlerdeki açığı bizzat buldun.')]}}
-function officesScr(){return{t:'Vezirler',note:'Ehliyetli bir defterdar hazineyi, kaptan donanmayı, ağa ocağı, şeyhülislâm ulemayı besler. Sadrazam seferlerde serdar olur.',items:OFF.map(([k,t])=>{const o=S.of[k];return{t:o.name,s:`${t} · Sadakat ${o.sad} · Ehliyet ${o.yet}`+mini(o.yet,'var(--tur)'),e:emirBul(k)?'Görevde':'',ic:'turban',go:()=>officeScr(k)}})}}
+function officesScr(){return{t:'Vezirler',note:'Ehliyetli bir defterdar hazineyi, kaptan donanmayı, ağa ocağı, şeyhülislâm ulemayı besler. Sadrazam seferlerde serdar olur.',items:OFF.map(([k,t])=>{const o=S.of[k];return{t:o.name,s:`${t} · Sadakat ${o.sad} · Ehliyet ${o.yet}`+mini(o.yet,'var(--tur)'),e:emirBul(k)||ozelEmir(k)?'Görevde':'',ic:'turban',go:()=>officeScr(k)}})}}
 function officeScr(k){const o=S.of[k],t=OFF.find(x=>x[0]===k)[1],suf=k==='seyh'?'Efendi':k==='aga'?'Ağa':'Paşa';return{t:o.name,hero:makamKart(k),items:[...vezirSatirlari(k),
- A({k:'of'+k+'h',dis:!!hukumEngel('hz-3'),t:'Hil\'at ve hediye ver',s:'Sadakat artar',e:'−'+fA(3*birim(),1),en:1,fn:()=>{FX('hz-3');o.sad=cl(o.sad+R(8,14));DL.push([o.name,'+']);return`${o.name}'ya samur kürk giydirdin.`}}),
- A({k:'of'+k+'d',t:'Azarla',s:'Ehliyet artar, sadakat düşer',fn:()=>{o.yet=cl(o.yet+R(3,7));o.sad=cl(o.sad-R(4,9));return`${o.name}'yı divanda herkesin önünde azarladın.`}}),
- A({k:'of'+k+'t',t:'Görevini denetle',s:'Kaçak varsa yakalarsın',fn:()=>{if(o.sad<45&&chance(.6)){FX('hz+8 itb+2');o.sad=cl(o.sad+5);return`${o.name}'nın hesaplarında kaçak buldun ve geri aldın.`}FX('sm+1');return`${o.name}'nın işleri yolunda çıktı.`}}),
+ A({k:'of'+k+'h',dis:!!hukumEngel('hz-3'),t:'Hil\'at ve hediye ver',s:'Sadakat artar',e:'−'+fA(3*birim(),1),en:1,fn:()=>{FX('hz-3');hatirla(o,'Hil’at giydirdi.',6);o.sad=cl(o.sad+R(8,14));DL.push([o.name,'+']);return`${o.name}'ya samur kürk giydirdin.`}}),
+ A({k:'of'+k+'d',t:'Azarla',s:'Ehliyet artar, sadakat düşer',fn:()=>{hatirla(o,'Divanda herkesin önünde azarladı.',-8);o.yet=cl(o.yet+R(3,7));o.sad=cl(o.sad-R(4,9));return`${o.name}'yı divanda herkesin önünde azarladın.`}}),
+ A({k:'of'+k+'t',t:'Görevini denetle',s:'Kaçak varsa yakalarsın',fn:()=>{if(acikTahsil(o)){hatirla(o,'Hesap açığını tahsil etti.',-5);FX('itb+2');o.sad=cl(o.sad+5);return`${o.name}'nın hesaplarında kaçak buldun ve geri aldın.`}FX('sm+1');return`${o.name}'nın işleri yolunda çıktı.`}}),
  {t:'Azlet, yerine dilediğini ata',s:'Adaylar, yakın çevren ya da becayiş',ic:'turban',icc:'var(--cob)',nb:1,go:()=>atamaScr(k)},
  A({k:'of'+k+'i',t:'Siyaseten idam ettir',s:naibli()?'Naiplik sürerken verilemez':'Malları hazineye geçer · diğer vezirler korkar',dis:naibli(),fn:()=>{S.f.idam++;FX('hz+'+R(6,16)+' itb-4');OFF.forEach(([x])=>{if(x!==k)S.of[x].sad=cl(S.of[x].sad-6)});if(k==='aga')FX('yen-10');if(k==='seyh')FX('ulm-15');if(has('Merhametli'))FX('hap-10');const nm=o.name;S.of[k]=newOff(suf);pop();return`${nm} idam edildi; malları müsadere edildi. Yerine ${S.of[k].name} geldi.`}})]}}
 function provsScr(){return{t:'Eyaletler',note:`Yıllık vergi geliri <b>${fA(gelirTaban())}</b>. Huzursuzluk 80'i geçerse isyan çıkabilir.`,items:S.prov.map((v,i)=>({t:v.n,ic:'castle',s:`Gelir ${fA(provGelir(v),1)} · Huzursuzluk ${v.u}`+mini(v.u,v.u>70?'var(--red)':v.u>40?'var(--gold)':'var(--tur)'),e:v.u>70?'isyan riski':'',en:1,go:()=>provScr(i)}))}}

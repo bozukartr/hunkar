@@ -19,7 +19,7 @@ function serdarlar(n){
  if(p.age>=16&&!naibli())a.push({id:'ben',ad:title(),beceri:cl(.45*p.sm+.32*p.ch+.23*p.hu.kilic+(has('Cesur')?8:0)+donGuc()+(p.komuta||0))});
  for(const k of ['sadr','aga',...(nat(n).sea?['kap']:[])]){
   const o=S.of[k];
-  a.push({id:k,kim:o.id,ad:OFFK(k)+' · '+o.name,beceri:cl(.78*o.yet+.22*o.sad+(k==='kap'?7:0)),mesgul:!!emirBul(k)})
+  a.push({id:k,kim:o.id,ad:OFFK(k)+' · '+o.name,beceri:cl(.78*o.yet+.22*o.sad+(k==='kap'?7:0)),mesgul:!!emirBul(k)||!!ozelEmir(k)})
  }
  for(const o of S.kids.filter(x=>x.alive&&!x.gone&&!x.kafes&&x.sex==='e'&&x.age>=16))
   a.push({id:'ogul_'+o.id,kim:o.id,ad:'Şehzade '+o.name,beceri:cl((o.sm??50)*.75+o.rel*.25+(o.seferTecrube||0))});

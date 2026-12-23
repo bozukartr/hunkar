@@ -5,7 +5,7 @@ function sancakStart(){const p=S.p,av=sancaklar(),n=av.length;const i=Math.max(0
  L(`Baban seni ${p.sancak} sancağına sancakbeyi olarak gönderdi.${sancakNear(p.sancak)>9?' Payitahta yakın; büyük avantaj!':''}`,'g');setHekim('Şehzade hekimi','Baban yanına bir hekim verdi:')}
 function sancakScr(){const p=S.p,rv=rivals();return{t:p.sancak+' Sancağı',right:'Destek '+p.destek,
  note:`Taht desteğin <b>${p.destek}</b>${rv.length?' · Rakipler: '+rv.map(b=>`${esc(b.name)} <b>${b.destek}</b>`).join(', '):''}. Baban vefat edince en güçlü şehzade tahtı alır.`,items:[
- ...sehzadeSatirlar(),sancakTalim(),{sec:'Yönetim'},
+ ...sehzadeSatirlar(),mahfilSatir(),sancakTalim(),{sec:'Yönetim'},
  A({k:'adalet',t:'Sancakta adalet dağıt',s:'Destek, itibar',f:'destek+3 itb+2',r:'Kadıyla birlikte şikâyetleri dinledin.'}),
  A({k:'imar',t:'Sancağı imar et',s:fK(120)+' · kalıcı destek',e:fA(kA(120),1),dis:p.akce<kA(120),f:'akce-120 destek+5 itb+2',r:'Bir çeşme ve bir köprü yaptırdın.'}),
  A({k:'ziyafet',t:'Beylere ziyafet ver',s:fK(40),e:fA(kA(40),1),dis:p.akce<kA(40),fn:()=>{FX('akce-40 destek+4 hap+2');S.beyler.forEach(b=>b.rel=cl(b.rel+4));DL.push(['Beyler',4]);return'Beyler sofrandan memnun kalktı.'}}),
